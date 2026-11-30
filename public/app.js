@@ -30,41 +30,29 @@ function playAscii(el, frames, intervalMs) {
   new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(el);
 }
 
-// ---- hero: river gauge flood monitor ----
-function floodFrames() {
+// ---- hero: the saccade — an eye jumping between fixations over a scene ----
+function sceneFrames() {
   const W = 38;
-  const rows = [
-    '          /\\',
-    '         /  \\      ____',
-    '        /    \\    | .o |',
-    '   ____/      \\___|____|__',
-    '  (      bank          )',
-    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  const pupilAt = [
+    '  ~o~          ',
+    '      ~o~      ',
+    '          ~o~  ',
+    '      ~o~      ',
   ];
-  const statuses = [
-    ['0.2m', 'NORMAL', 0],
-    ['0.8m', 'NORMAL', 0],
-    ['1.9m', 'WARNING', 1],
-    ['3.1m', 'DANGER', 2],
-    ['4.4m', 'EVACUATE', 3],
-    ['4.4m', 'EVACUATE', 3],
+  const caps = [
+    'SCANNING SCENE ....... 100%',
+    'SACCADE -> FIXATION 1',
+    'SACCADE -> FIXATION 2',
+    'WATER MASK: 43.7%  VERIFIED',
   ];
-  return statuses.map(([g, status, h], idx) => {
-    const head = ` RIVER GAUGE ${g.padEnd(9)} STATUS: ${status.padEnd(8)}`;
-    const bar = ' ' + '|'.repeat(2 + h).padEnd(10, '.') + '|' + '~'.repeat(0);
-    const waterRows = Array.from({ length: h }, () => ' ' + '~'.repeat(W));
-    const landRows = rows.slice(0, rows.length - h);
-    const waterline = ' ' + '~'.repeat(W);
-    const pad = (s) => s.padEnd(W).slice(0, W);
-    return [
-      head,
-      idx % 2 === 0 && status === 'EVACUATE' ? ' [!][!][!] EVACUATE ZONE [!][!][!]' : ' ' + '·'.repeat(W - 2),
-      bar,
-      '',
-      ...waterRows.map((r) => r),
-      ...landRows.map(pad),
-      waterline,
-    ].join('\n');
+  return caps.map((cap, i) => {
+    const eye =
+      '     .-~~~~~~~~~~~~-.     \n' +
+      '    /                \\    \n' +
+      '   (    ' + pupilAt[i % pupilAt.length].slice(0, 14) + '    )   \n' +
+      '    \\                /    \n' +
+      '     `-~~~~~~~~~~~~~-`     ';
+    return [' ' + cap, '', eye, '', ' ' + '·'.repeat(W - 2)].join('\n');
   });
 }
 
@@ -432,30 +420,6 @@ document.querySelectorAll('.bench-filter').forEach((btn) => {
   });
 });
 
-// ---------- live flood watch (NOAA/NWS, no key, edge-cached) ----------
-async function loadFloodWatch() {
-  const head = $('#flood-headline');
-  const detail = $('#flood-detail');
-  const list = $('#flood-list');
-  try {
-    const res = await fetch('/api/floods');
-    const j = await res.json();
-    if (!res.ok) throw new Error(j?.error || `floods ${res.status}`);
-    head.textContent =
-      j.active_warnings > 0
-        ? `${j.active_warnings} active flood warning${j.active_warnings === 1 ? '' : 's'} right now.`
-        : 'No active flood warnings right now.';
-    const states = (j.top_states || []).map((s) => `${s.state} (${s.warnings})`).join(' · ');
-    detail.textContent = `Sourced live from NOAA/NWS at ${new Date(j.updated).toISOString().slice(11, 16)} UTC · ${j.areas_affected} counties/areas affected${states ? ' · worst-hit: ' + states : ''}. This is the ground truth Saccade benchmarks models against.`;
-    list.innerHTML = (j.top_states || [])
-      .map((s) => `<span class="flood-chip">${escapeHtml(s.state)} — ${s.warnings}</span>`)
-      .join('');
-  } catch (err) {
-    head.textContent = 'Live flood watch unavailable.';
-    detail.textContent = String(err?.message || err);
-  }
-}
-
 // ============================================================
 // leaderboard
 // ============================================================
@@ -496,11 +460,11 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ============================================================
-// task-set selection (flood / derma / all)
+// task-set selection (synthetic / derma / all)
 // ============================================================
 function tasksForSet(set) {
   if (set === 'derma') return state.tasks.filter((t) => t.meta?.source === 'isic-2018');
-  if (set === 'flood') return state.tasks.filter((t) => t.meta?.source !== 'isic-2018');
+  if (set === 'synthetic') return state.tasks.filter((t) => t.meta?.source !== 'isic-2018');
   return state.tasks;
 }
 
@@ -589,14 +553,13 @@ async function initOrgPanel() {
 // init
 // ============================================================
 (async function init() {
-  playAscii($('#ascii-hero'), floodFrames(), 900);
+  playAscii($('#ascii-hero'), sceneFrames(), 900);
   playAscii($('#ascii-method'), pipelineFrames(), 1700);
   const res = await fetch('/tasks.json');
   const data = await res.json();
   state.tasks = data.tasks;
   renderBenchmark();
   loadLeaderboard();
-  loadFloodWatch();
   $('#run-form').addEventListener('submit', runEval);
   $('#taskset').addEventListener('change', (e) => { state.set = e.target.value; renderBenchmark(); });
   initOrgPanel();

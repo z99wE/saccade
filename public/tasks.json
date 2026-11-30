@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-30T19:32:58.030Z",
+  "generated_at": "2026-11-30T21:48:07.740Z",
   "seed": 20260512,
   "synthetic_count": 44,
-  "sentinel2_count": 5,
+  "sentinel2_count": 0,
   "isic2018_count": 31,
-  "count": 80,
+  "count": 75,
   "tasks": [
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261512,
@@ -22,7 +22,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261519,
@@ -36,7 +36,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261526,
@@ -50,7 +50,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261533,
@@ -64,7 +64,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261540,
@@ -78,7 +78,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261547,
@@ -92,7 +92,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261554,
@@ -106,7 +106,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261561,
@@ -120,7 +120,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261568,
@@ -134,7 +134,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261575,
@@ -148,7 +148,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261582,
@@ -162,7 +162,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261589,
@@ -176,7 +176,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261596,
@@ -190,7 +190,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261603,
@@ -204,7 +204,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261610,
@@ -218,7 +218,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261617,
@@ -232,7 +232,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "no",
       "meta": {
         "seed": 20261624,
@@ -246,7 +246,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261631,
@@ -260,7 +260,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261638,
@@ -274,7 +274,7 @@
     },
     {
       "type": "detection",
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
         "seed": 20261645,
@@ -288,7 +288,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 12.6,
       "tolerance": 8,
       "meta": {
@@ -303,7 +303,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 21.2,
       "tolerance": 8,
       "meta": {
@@ -318,7 +318,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 11.9,
       "tolerance": 8,
       "meta": {
@@ -333,7 +333,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 17.7,
       "tolerance": 8,
       "meta": {
@@ -348,7 +348,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 44.9,
       "tolerance": 8,
       "meta": {
@@ -363,7 +363,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 36.4,
       "tolerance": 8,
       "meta": {
@@ -378,7 +378,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 14.4,
       "tolerance": 8,
       "meta": {
@@ -393,7 +393,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 6.7,
       "tolerance": 8,
       "meta": {
@@ -408,7 +408,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 42,
       "tolerance": 8,
       "meta": {
@@ -423,7 +423,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 12.1,
       "tolerance": 8,
       "meta": {
@@ -438,7 +438,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 28.1,
       "tolerance": 8,
       "meta": {
@@ -453,7 +453,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 28.7,
       "tolerance": 8,
       "meta": {
@@ -468,7 +468,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 11.7,
       "tolerance": 8,
       "meta": {
@@ -483,7 +483,7 @@
     },
     {
       "type": "extent",
-      "question": "This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.",
+      "question": "This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
       "answer": 46.9,
       "tolerance": 8,
       "meta": {
@@ -668,85 +668,77 @@
     },
     {
       "id": "t054",
-      "type": "extent",
+      "type": "triage",
       "images": [
         "/tasks/t054.png"
       ],
-      "question": "This is a real Sentinel-2 satellite image of the Ganges delta. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
-      "answer": 25.3,
-      "tolerance": 8,
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
       "meta": {
-        "source": "sentinel-2",
-        "tile": "S2A_45QYF_20240119_0_L2A",
-        "date": "2024-01-19",
-        "cloud_pct": 1.06,
-        "mask_iou": 0.511,
-        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+        "source": "isic-2018",
+        "isic_id": "ISIC_0024310",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
       "id": "t055",
-      "type": "detection",
+      "type": "triage",
       "images": [
-        "/tasks/t054.png"
+        "/tasks/t055.png"
       ],
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
-        "source": "sentinel-2",
-        "tile": "S2A_45QYF_20240119_0_L2A",
-        "date": "2024-01-19",
-        "mask_iou": 0.511,
-        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+        "source": "isic-2018",
+        "isic_id": "ISIC_0025316",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
       "id": "t056",
-      "type": "extent",
+      "type": "triage",
       "images": [
         "/tasks/t056.png"
       ],
-      "question": "This is a real Sentinel-2 satellite image of the Ganges delta. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
-      "answer": 25,
-      "tolerance": 8,
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
       "meta": {
-        "source": "sentinel-2",
-        "tile": "S2A_45QYE_20240126_0_L2A",
-        "date": "2024-01-26",
-        "cloud_pct": 0.29,
-        "mask_iou": 0.87,
-        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+        "source": "isic-2018",
+        "isic_id": "ISIC_0026516",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
       "id": "t057",
-      "type": "detection",
+      "type": "triage",
       "images": [
-        "/tasks/t056.png"
+        "/tasks/t057.png"
       ],
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
       "meta": {
-        "source": "sentinel-2",
-        "tile": "S2A_45QYE_20240126_0_L2A",
-        "date": "2024-01-26",
-        "mask_iou": 0.87,
-        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+        "source": "isic-2018",
+        "isic_id": "ISIC_0027436",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
       "id": "t058",
-      "type": "detection",
+      "type": "triage",
       "images": [
         "/tasks/t058.png"
       ],
-      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
-      "answer": "no",
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
       "meta": {
-        "source": "sentinel-2",
-        "tile": "S2A_45QYF_20240119_0_L2A",
-        "date": "2024-01-19",
-        "method": "ESA SCL block with water fraction < 0.5%"
+        "source": "isic-2018",
+        "isic_id": "ISIC_0028505",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
@@ -759,7 +751,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0024310",
+        "isic_id": "ISIC_0029591",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -774,7 +766,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0025316",
+        "isic_id": "ISIC_0030784",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -789,7 +781,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0026516",
+        "isic_id": "ISIC_0032017",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -804,7 +796,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0027436",
+        "isic_id": "ISIC_0032672",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -819,7 +811,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0028505",
+        "isic_id": "ISIC_0033073",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -834,7 +826,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0029591",
+        "isic_id": "ISIC_0033477",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -849,7 +841,7 @@
       "answer": "yes",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0030784",
+        "isic_id": "ISIC_0033901",
         "dx": "melanoma",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -861,11 +853,11 @@
         "/tasks/t066.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "yes",
+      "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0032017",
-        "dx": "melanoma",
+        "isic_id": "ISIC_0024306",
+        "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
@@ -876,11 +868,11 @@
         "/tasks/t067.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "yes",
+      "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0032672",
-        "dx": "melanoma",
+        "isic_id": "ISIC_0025135",
+        "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
@@ -891,11 +883,11 @@
         "/tasks/t068.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "yes",
+      "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0033073",
-        "dx": "melanoma",
+        "isic_id": "ISIC_0025938",
+        "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
@@ -906,11 +898,11 @@
         "/tasks/t069.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "yes",
+      "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0033477",
-        "dx": "melanoma",
+        "isic_id": "ISIC_0026739",
+        "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
@@ -921,11 +913,11 @@
         "/tasks/t070.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "yes",
+      "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0033901",
-        "dx": "melanoma",
+        "isic_id": "ISIC_0027564",
+        "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
@@ -939,7 +931,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0024306",
+        "isic_id": "ISIC_0028368",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -954,7 +946,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0025135",
+        "isic_id": "ISIC_0029182",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -969,7 +961,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0025938",
+        "isic_id": "ISIC_0030003",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -984,7 +976,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0026739",
+        "isic_id": "ISIC_0030787",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -999,7 +991,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0027564",
+        "isic_id": "ISIC_0031605",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -1014,7 +1006,7 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0028368",
+        "isic_id": "ISIC_0032402",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
@@ -1029,91 +1021,16 @@
       "answer": "no",
       "meta": {
         "source": "isic-2018",
-        "isic_id": "ISIC_0029182",
-        "dx": "nevus (benign)",
-        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
-      }
-    },
-    {
-      "id": "t078",
-      "type": "triage",
-      "images": [
-        "/tasks/t078.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "no",
-      "meta": {
-        "source": "isic-2018",
-        "isic_id": "ISIC_0030003",
-        "dx": "nevus (benign)",
-        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
-      }
-    },
-    {
-      "id": "t079",
-      "type": "triage",
-      "images": [
-        "/tasks/t079.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "no",
-      "meta": {
-        "source": "isic-2018",
-        "isic_id": "ISIC_0030787",
-        "dx": "nevus (benign)",
-        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
-      }
-    },
-    {
-      "id": "t080",
-      "type": "triage",
-      "images": [
-        "/tasks/t080.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "no",
-      "meta": {
-        "source": "isic-2018",
-        "isic_id": "ISIC_0031605",
-        "dx": "nevus (benign)",
-        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
-      }
-    },
-    {
-      "id": "t081",
-      "type": "triage",
-      "images": [
-        "/tasks/t081.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "no",
-      "meta": {
-        "source": "isic-2018",
-        "isic_id": "ISIC_0032402",
-        "dx": "nevus (benign)",
-        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
-      }
-    },
-    {
-      "id": "t082",
-      "type": "triage",
-      "images": [
-        "/tasks/t082.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
-      "answer": "no",
-      "meta": {
-        "source": "isic-2018",
         "isic_id": "ISIC_0033335",
         "dx": "nevus (benign)",
         "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
       }
     },
     {
-      "id": "t083",
+      "id": "t078",
       "type": "extent",
       "images": [
-        "/tasks/t083.png"
+        "/tasks/t078.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 60.3,
@@ -1126,10 +1043,10 @@
       }
     },
     {
-      "id": "t084",
+      "id": "t079",
       "type": "extent",
       "images": [
-        "/tasks/t084.png"
+        "/tasks/t079.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 52,
@@ -1142,10 +1059,10 @@
       }
     },
     {
-      "id": "t085",
+      "id": "t080",
       "type": "extent",
       "images": [
-        "/tasks/t085.png"
+        "/tasks/t080.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 7.7,
@@ -1158,10 +1075,26 @@
       }
     },
     {
-      "id": "t086",
+      "id": "t081",
       "type": "extent",
       "images": [
-        "/tasks/t086.png"
+        "/tasks/t081.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 38.1,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0010571",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t082",
+      "type": "extent",
+      "images": [
+        "/tasks/t082.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 68.5,
@@ -1174,10 +1107,10 @@
       }
     },
     {
-      "id": "t087",
+      "id": "t083",
       "type": "extent",
       "images": [
-        "/tasks/t087.png"
+        "/tasks/t083.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 2.5,
@@ -1190,26 +1123,10 @@
       }
     },
     {
-      "id": "t088",
+      "id": "t084",
       "type": "extent",
       "images": [
-        "/tasks/t088.png"
-      ],
-      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
-      "answer": 16.6,
-      "tolerance": 10,
-      "meta": {
-        "source": "isic-2018",
-        "isic_id": "ISIC_0014211",
-        "dx": "melanoma",
-        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
-      }
-    },
-    {
-      "id": "t089",
-      "type": "extent",
-      "images": [
-        "/tasks/t089.png"
+        "/tasks/t084.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 78.8,

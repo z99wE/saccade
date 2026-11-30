@@ -24,18 +24,12 @@ curl -X POST https://saccade.festiya.workers.dev/api/verify \
 }
 ```
 
-Semantics: water = pixels darker than the Otsu threshold (SAR backscatter
-convention). `unimodal: true` means the image has no separable water/land
-classes — the engine reports 0 rather than inventing a threshold.
+Semantics: water = pixels darker than the Otsu threshold (synthetic scenes render
+water darker than land, so the classifier is directly comparable to the
+constructed mask). `unimodal: true` means the image has no separable
+water/land classes — the engine reports 0 rather than inventing a threshold.
 Rate limit: 60 req/min/IP.
 
-## GET /api/floods — live flood warnings
-
-Active NOAA/NWS Flood Warnings, no key, edge-cached 10 minutes.
-
-```bash
-curl https://saccade.festiya.workers.dev/api/floods
-```
 
 ## GET /api/runs — leaderboard
 

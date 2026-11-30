@@ -1,8 +1,9 @@
-# Saccade — vision evals for climate imagery
+# Saccade — the eye exam for AI vision
 
-A BYOK eval harness for vision-language models on flood imagery. Every reference
-answer is computed by deterministic geometry (not labeled, not judged by a model)
-and cross-checked by an independent pixel classifier (IoU ≥ 0.995) before shipping.
+A BYOK eval harness for vision-language models on synthetic scenes and medical
+imagery. Every reference answer is computed by deterministic geometry or taken
+from expert annotation (not labeled ad hoc, not judged by a model) and
+cross-checked by an independent pixel classifier (IoU ≥ 0.995) before shipping.
 
 **Free tier only:** Cloudflare Workers + D1 + Workers AI. No GPUs anywhere —
 frontier-model inference runs in the user's browser with their own API key
@@ -10,15 +11,15 @@ frontier-model inference runs in the user's browser with their own API key
 
 ## Stack
 
-- `scripts/generate-tasks.mjs` — deterministic benchmark generator. Renders SAR-like
-  256×256 scenes from seeded geometry (blobs/rivers), derives the water mask by
+- `scripts/generate-tasks.mjs` — deterministic benchmark generator. Renders
+  256×256 scenes from seeded geometry (blobs/channels), derives the water mask by
   construction, cross-checks it against a brightness-threshold classifier, and emits
-  80 tasks: 44 synthetic flood-vision (20 detection · 14 extent · 10 change),
-  5 real Sentinel-2 (2 extent · 3 detection), 31 healthcare dermoscopy from
-  ISIC 2018 (24 melanoma-triage · 7 expert-mask extent) + mask overlays.
-  Real tasks are generated keylessly from Sentinel-2 L2A COGs on AWS Open Data
-  (`scripts/fetch-sentinel2.mjs`): reference masks come from ESA's scene
-  classification (SCL water class), cross-checked against MNDWI (Green−SWIR).
+  44 synthetic tasks (20 detection · 14 extent · 10 change) + mask overlays.
+- `scripts/fetch-isic.mjs` — 31 healthcare tasks from the ISIC 2018 challenge
+  archive (public S3, keyless, CC BY-NC 4.0): 24 melanoma-triage (dermatologist-
+  curated labels) + 7 lesion-coverage extents (expert segmentation masks).
+  Reads only the images it ships, via `scripts/lib/ziprange.mjs` (ZIP + ZIP64
+  range-reader) out of multi-GB remote archives.
 - `public/` — static UI (vanilla HTML/CSS/JS, built from DESIGN.md) + frozen
   benchmark (`tasks.json`, `tasks/*.png`).
 - `src/worker/index.ts` — Worker API: `POST/GET /api/runs` (D1 leaderboard) and
@@ -41,18 +42,6 @@ npm run db:init           # remote D1 schema (once)
 npm run deploy
 ```
 
-## Real data (free, in order of setup cost)
-
-- **Tier 1 — NASA GIBS (no account at all):** `npm run fetch:real` pulls real
-  MODIS true-color tiles (WMTS, no key) for a bbox + date, auto-scanning a
-  14-day window for the best-covered day. Note: optical layers are genuinely
-  black during monsoon season over South Asia — cloud kills optical sensing,
-  which is the reason this pipeline is SAR-first.
-- **Tier 2 — Sentinel-1 SAR (one free registration):** `npm run fetch:sar`
-  searches Copernicus Data Space for GRD products over the flood zone. Needs a
-  free account (`CDSE_USERNAME`/`CDSE_PASSWORD` env vars). The downloaded GRD
-  tiles feed the same Otsu water-mask math as the synthetic generator, giving
-  deterministic ground truth on real events.
 
 ## Security posture (honest)
 

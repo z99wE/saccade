@@ -1,4 +1,4 @@
-// Saccade Worker — leaderboard API + VeriMask verification + live flood watch.
+// Saccade Worker — leaderboard API + VeriMask verification + free baseline.
 //
 // Frontier-model evals run IN THE USER'S BROWSER with their own key (BYOK):
 // keys never touch our servers. The Worker stores results — and *trust-tests*
@@ -287,45 +287,6 @@ export default {
       await env.DB.prepare('UPDATE org_keys SET revoked = 1 WHERE id = ? AND org_id = ?')
         .bind(keyRevoke[2], keyRevoke[1]).run();
       return json({ ok: true });
-    }
-
-    // ---- GET /api/floods — live flood warnings (NOAA/NWS, no key, edge-cached 10 min) ----
-    if (url.pathname === '/api/floods' && req.method === 'GET') {
-      const cache = caches.default;
-      const cached = await cache.match(req);
-      if (cached) return cached;
-      try {
-        const nws = await fetch('https://api.weather.gov/alerts/active?event=Flood%20Warning', {
-          headers: { 'user-agent': 'saccade-evals/0.1 (github.com/z99wE/saccade)', accept: 'application/geo+json' },
-        });
-        if (!nws.ok) return json({ error: `NWS ${nws.status}` }, 502);
-        const data: any = await nws.json();
-        const features = data.features ?? [];
-        const byState = new Map<string, number>();
-        let areas = 0;
-        for (const f of features) {
-          const desc: string = f.properties?.areaDesc ?? '';
-          for (const a of desc.split(';')) {
-            areas++;
-            const st = a.trim().split(',').pop()?.trim();
-            if (st) byState.set(st, (byState.get(st) ?? 0) + 1);
-          }
-        }
-        const top = [...byState.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6)
-          .map(([state, n]) => ({ state, warnings: n }));
-        const payload = json({
-          source: 'NOAA/NWS api.weather.gov (no key)',
-          active_warnings: features.length,
-          areas_affected: areas,
-          top_states: top,
-          updated: new Date().toISOString(),
-        });
-        payload.headers.set('cache-control', 'public, max-age=600');
-        await cache.put(req, payload.clone());
-        return payload;
-      } catch (err: any) {
-        return json({ error: String(err?.message ?? 'upstream failed') }, 502);
-      }
     }
 
     // ---- POST /api/baseline — free Workers AI vision model (no key needed) ----

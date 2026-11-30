@@ -253,7 +253,7 @@ while (made < N_DETECT) {
   const t = {
     type: 'detection',
     question:
-      'This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.',
+      'This is a synthetic aerial-style scene. Does it contain any standing water (a lake, pond, or channel)? Answer with exactly one word: yes or no.',
     answer: wantWater ? 'yes' : 'no',
     meta: { seed, water_fraction: +fraction(s.mask).toFixed(4), mask_iou: +agreement.toFixed(4) },
   };
@@ -279,7 +279,7 @@ while (made < N_EXTENT) {
   const t = {
     type: 'extent',
     question:
-      'This is a satellite image of a region. Approximately what percentage of the image area is covered by standing water? Answer with a single number only (0-100), no other text.',
+      'This is a synthetic aerial-style scene. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.',
     answer: +(f * 100).toFixed(1),
     tolerance: 8,
     meta: { seed, water_fraction: +f.toFixed(4), mask_iou: +agreement.toFixed(4) },
