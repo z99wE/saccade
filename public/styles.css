@@ -120,19 +120,64 @@ img { max-width: 100%; display: block; }
 
 /* ---------- nav ---------- */
 .top-nav {
-  height: 56px; background: var(--canvas); color: var(--ink);
+  height: 60px; background: var(--canvas); color: var(--ink);
   display: flex; align-items: center; gap: var(--s-xl);
   padding: 0 var(--s-xl); border-bottom: 1px solid var(--hairline-soft);
   position: sticky; top: 0; z-index: 10;
 }
-.wordmark { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--ink); text-decoration: none; }
-.nav-links { display: flex; gap: var(--s-lg); flex: 1; }
-.nav-links a {
-  color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 330; letter-spacing: -0.14px;
+/* wordmark: lowercase, bold; the middle "a" carries the single raspberry
+   accent — the saccade mark. Hover nudges it up (the eye-jump). */
+.wordmark {
+  font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--ink);
+  text-decoration: none; display: inline-flex; align-items: baseline; gap: 0;
 }
-.nav-links a:hover { text-decoration: underline; }
-@media (max-width: 720px) { .nav-links { display: none; } }
+.wordmark-jump { color: var(--accent-magenta); position: relative; top: 0; transition: top 120ms ease; }
+.wordmark:hover .wordmark-jump { top: -2px; }
+.wordmark-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--accent-magenta); align-self: center; }
+.nav-links { display: flex; gap: var(--s-md); flex: 1; }
+.nav-links a {
+  color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 400; letter-spacing: -0.1px;
+  padding: 6px 12px; border-radius: var(--r-full);
+}
+.nav-links a:hover { background: var(--surface-soft); text-decoration: none; }
+.nav-cta { margin-left: auto; }
 
+/* mobile menu: no-JS <details>, fully-rounded icon button, drop sheet */
+.nav-menu { position: relative; display: none; }
+.nav-menu summary { list-style: none; cursor: pointer; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.btn-icon {
+  width: 40px; height: 40px; border-radius: 9999px; background: var(--surface-soft);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.menu-bars, .menu-bars::before, .menu-bars::after {
+  display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); content: '';
+}
+.menu-bars { position: relative; }
+.menu-bars::before { position: absolute; top: -5px; }
+.menu-bars::after { position: absolute; top: 5px; }
+.nav-menu[open] .menu-bars { background: transparent; }
+.nav-menu[open] .menu-bars::before { top: 0; transform: rotate(45deg); }
+.nav-menu[open] .menu-bars::after { top: 0; transform: rotate(-45deg); }
+.nav-menu-sheet {
+  position: absolute; right: 0; top: 52px; min-width: 220px;
+  background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+  padding: var(--s-md); display: flex; flex-direction: column; gap: var(--s-xs);
+  box-shadow: 0 12px 40px rgba(22, 24, 26, 0.12);
+}
+.nav-menu-sheet a { color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 400; padding: 10px 14px; border-radius: var(--r-md); }
+.nav-menu-sheet a:hover { background: var(--surface-soft); }
+.nav-menu-sheet .btn { text-align: center; margin-top: var(--s-xs); }
+.nav-menu-sheet .btn-primary { color: var(--on-primary); background: var(--primary); }
+
+/* anchors land below the sticky bar, not under it */
+section, header.hero { scroll-margin-top: 72px; }
+
+@media (max-width: 860px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-menu { display: block; margin-left: auto; }
+  .nav-menu-sheet .btn { display: block; }
+}
 /* ---------- hero ---------- */
 .hero { padding: var(--s-section) var(--s-xl) var(--s-xl); max-width: 1200px; margin: 0 auto; }
 .hero .eyebrow { margin-bottom: var(--s-lg); }

@@ -42,12 +42,12 @@ function floodFrames() {
     '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
   ];
   const statuses = [
-    ['GAUGE 0.2m', 'NORMAL', 0],
-    ['GAUGE 0.8m', 'NORMAL', 0],
-    ['GAUGE 1.9m', 'WARNING', 1],
-    ['GAUGE 3.1m', 'DANGER', 2],
-    ['GAUGE 4.4m', 'EVACUATE', 3],
-    ['GAUGE 4.4m', 'EVACUATE', 3],
+    ['0.2m', 'NORMAL', 0],
+    ['0.8m', 'NORMAL', 0],
+    ['1.9m', 'WARNING', 1],
+    ['3.1m', 'DANGER', 2],
+    ['4.4m', 'EVACUATE', 3],
+    ['4.4m', 'EVACUATE', 3],
   ];
   return statuses.map(([g, status, h], idx) => {
     const head = ` RIVER GAUGE ${g.padEnd(9)} STATUS: ${status.padEnd(8)}`;
