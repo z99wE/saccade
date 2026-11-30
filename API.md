@@ -50,5 +50,5 @@ against VeriMask and whether they matched.
 ## CI: run the benchmark as a regression suite
 
 Copy `workflows/eval.yml` into your repo, add `OPENAI_API_KEY` as a repo
-secret. The action runs the full 44-task set against your configured model on
+secret. The action runs the full 49-task set against your configured model on
 every push and fails if overall accuracy drops below `MIN_ACCURACY`.

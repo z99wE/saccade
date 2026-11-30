@@ -40,7 +40,7 @@ function rateLimited(key: string, max: number, windowMs: number): boolean {
 const clientIp = (req: Request) => req.headers.get('cf-connecting-ip') ?? 'unknown';
 
 // ---- frozen benchmark, served from static assets ----
-type Task = { id: string; type: string; answer: number | string; tolerance?: number; images: string[]; question: string };
+type Task = { id: string; type: string; answer: number | string; tolerance?: number; images: string[]; question: string; meta?: Record<string, unknown> };
 let taskCache: Map<string, Task> | null = null;
 async function loadTasks(env: Env): Promise<Map<string, Task>> {
   if (taskCache) return taskCache;
@@ -114,7 +114,9 @@ export default {
         const tasks = await loadTasks(env);
         const extentResponses = responses
           .filter((r: any) => r && typeof r.id === 'string' && typeof r.response === 'string')
-          .filter((r: any) => tasks.get(r.id)?.type === 'extent')
+          // real Sentinel-2 tasks are graded against ESA SCL water, not Otsu on
+          // the true-color pixels — VeriMask spot-checks synthetic tasks only
+          .filter((r: any) => tasks.get(r.id)?.type === 'extent' && tasks.get(r.id)?.meta?.source !== 'sentinel-2')
           .slice(0, 2);
         if (extentResponses.length) {
           verifiedTotal = extentResponses.length;

@@ -359,15 +359,22 @@ function renderBenchmark() {
     .map(
       (t) => `
     <div class="bench-card">
-      <span class="task-chip">${t.type}</span>
+      <div class="chip-row">
+        <span class="task-chip">${t.type}</span>
+        ${t.meta?.source === 'sentinel-2'
+          ? `<span class="task-chip chip-real" title="Real Sentinel-2 pixels — reference mask from ESA's scene classification, cross-checked against MNDWI (Green−SWIR)">REAL · SENTINEL-2</span>`
+          : ''}
+      </div>
       <button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
         aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
-        <img src="${t.images[0]}" alt="Satellite scene for ${t.type} task ${t.id}" loading="lazy">
+        <img src="${t.images[0]}" alt="${t.meta?.source === 'sentinel-2' ? 'Real Sentinel-2 satellite scene' : 'Synthetic satellite scene'} for ${t.type} task ${t.id}" loading="lazy">
       </button>
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
-      <button type="button" class="btn btn-secondary btn-sm verify-btn" data-task="${t.id}">Verify with VeriMask</button>
-      <p class="a caption verify-out" data-out="${t.id}" hidden></p>
+      ${t.meta?.source === 'sentinel-2'
+        ? `<p class="a caption src-note">ESA SCL water reference${t.meta.mask_iou != null ? ` · MNDWI cross-check IoU ${t.meta.mask_iou}` : ''} · ${t.meta.date ?? ''}</p>`
+        : `<button type="button" class="btn btn-secondary btn-sm verify-btn" data-task="${t.id}">Verify with VeriMask</button>
+      <p class="a caption verify-out" data-out="${t.id}" hidden></p>`}
     </div>`
     )
     .join('');

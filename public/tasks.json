@@ -1,7 +1,9 @@
 {
-  "generated_at": "2026-11-30T15:45:11.169Z",
+  "generated_at": "2026-11-30T18:24:47.286Z",
   "seed": 20260512,
-  "count": 44,
+  "synthetic_count": 44,
+  "real_count": 5,
+  "count": 49,
   "tasks": [
     {
       "type": "detection",
@@ -662,6 +664,89 @@
         "/tasks/t053.png",
         "/tasks/t054.png"
       ]
+    },
+    {
+      "id": "t054",
+      "type": "extent",
+      "images": [
+        "/tasks/t054.png"
+      ],
+      "question": "This is a real Sentinel-2 satellite image of the Ganges delta. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
+      "answer": 25.3,
+      "tolerance": 8,
+      "meta": {
+        "source": "sentinel-2",
+        "tile": "S2A_45QYF_20240119_0_L2A",
+        "date": "2024-01-19",
+        "cloud_pct": 1.06,
+        "mask_iou": 0.511,
+        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+      }
+    },
+    {
+      "id": "t055",
+      "type": "detection",
+      "images": [
+        "/tasks/t054.png"
+      ],
+      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "sentinel-2",
+        "tile": "S2A_45QYF_20240119_0_L2A",
+        "date": "2024-01-19",
+        "mask_iou": 0.511,
+        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+      }
+    },
+    {
+      "id": "t056",
+      "type": "extent",
+      "images": [
+        "/tasks/t056.png"
+      ],
+      "question": "This is a real Sentinel-2 satellite image of the Ganges delta. Approximately what percentage of the image area is covered by water? Answer with a single number only (0-100), no other text.",
+      "answer": 25,
+      "tolerance": 8,
+      "meta": {
+        "source": "sentinel-2",
+        "tile": "S2A_45QYE_20240126_0_L2A",
+        "date": "2024-01-26",
+        "cloud_pct": 0.29,
+        "mask_iou": 0.87,
+        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+      }
+    },
+    {
+      "id": "t057",
+      "type": "detection",
+      "images": [
+        "/tasks/t056.png"
+      ],
+      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "sentinel-2",
+        "tile": "S2A_45QYE_20240126_0_L2A",
+        "date": "2024-01-26",
+        "mask_iou": 0.87,
+        "method": "ref = ESA SCL water class (cross-checked vs MNDWI Green-SWIR)"
+      }
+    },
+    {
+      "id": "t058",
+      "type": "detection",
+      "images": [
+        "/tasks/t058.png"
+      ],
+      "question": "This is a satellite image of a region. Does it contain any standing water (a river, lake, or flooded area)? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "sentinel-2",
+        "tile": "S2A_45QYF_20240119_0_L2A",
+        "date": "2024-01-19",
+        "method": "ESA SCL block with water fraction < 0.5%"
+      }
     }
   ]
 }

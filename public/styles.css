@@ -250,6 +250,9 @@ img { max-width: 100%; display: block; }
   padding: 4px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.6px;
   text-transform: uppercase;
 }
+.bench-card .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.bench-card .chip-real { background: var(--block-mint); }
+.bench-card .src-note { color: var(--ink); opacity: 0.65; }
 .bench-card .q { font-size: 14px; font-weight: 330; line-height: 1.4; }
 .bench-card .a { font-size: 13px; }
 .bench-card .a strong { font-weight: 540; }

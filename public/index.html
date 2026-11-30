@@ -40,7 +40,7 @@
           <a class="btn btn-secondary" href="#method">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
-          <span class="caption">44 TASKS · GROUND TRUTH BY CONSTRUCTION · MASK IoU ≥ 0.995</span>
+          <span class="caption">49 TASKS · 44 SYNTHETIC + 5 REAL SENTINEL-2 · GROUND TRUTH BY CONSTRUCTION</span>
           <a class="btn btn-magenta" href="#benchmark">See the tasks</a>
         </div>
       </div>
@@ -73,7 +73,7 @@
       <div class="feature-card">
         <span class="caption">FOR AI TEAMS</span>
         <h3 class="card-title">A regression suite that ships</h3>
-        <p class="body-sm">Freeze the set, run it in CI with your own key, catch visual regressions before your customers do. 44 tasks, seconds per run, zero labeling budget.</p>
+        <p class="body-sm">Freeze the set, run it in CI with your own key, catch visual regressions before your customers do. 49 tasks — synthetic plus real Sentinel-2 pixels — seconds per run, zero labeling budget.</p>
       </div>
       <div class="feature-card">
         <span class="caption">FOR EVERYONE</span>
@@ -142,7 +142,7 @@
         <label class="caption" for="model">Model <span aria-hidden="true">(</span>optional<span aria-hidden="true">)</span></label>
         <input id="model" class="text-input" type="text" placeholder="provider default" autocomplete="off">
       </div>
-      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run all 44 tasks</button>
+      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run all 49 tasks</button>
     </form>
     <div class="run-progress" id="run-progress" hidden>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
@@ -178,7 +178,7 @@
 
   <section class="section" id="leaderboard">
     <h2 class="headline">Leaderboard</h2>
-    <p class="body">Community-submitted runs across the frozen 44-task set. Same set, same grading, any model with an API key.</p>
+    <p class="body">Community-submitted runs across a 49-task set — synthetic by construction plus real Sentinel-2. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
       <table class="results-table" id="leaderboard-table">
         <thead>
@@ -199,7 +199,7 @@
       </div>
       <div>
         <span class="caption">Eval</span>
-        <a href="#benchmark" class="body-sm">Frozen set — 44 tasks</a>
+        <a href="#benchmark" class="body-sm">Frozen set — 49 tasks</a>
         <a href="#leaderboard" class="body-sm">Leaderboard</a>
         <a href="#run" class="body-sm">Test your model</a>
       </div>
