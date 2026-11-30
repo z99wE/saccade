@@ -1,29 +1,139 @@
 // imagInativ client — benchmark browser + BYOK eval runner + leaderboard.
 // API keys are used ONLY in the browser, directly against the provider.
+// Grading lives in /grader.mjs (shared with the node:test suite).
+
+import { grade, summarize } from '/grader.mjs';
 
 const state = { tasks: [], filter: 'all' };
 const $ = (sel) => document.querySelector(sel);
 
-// ---------- providers ----------
+// ============================================================
+// ASCII animations — pure-text, zero bytes of imagery, reduced-motion aware
+// ============================================================
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function playAscii(el, frames, intervalMs) {
+  if (!el) return;
+  let i = 0;
+  let timer = null;
+  const show = () => { el.textContent = frames[i]; };
+  const start = () => {
+    if (!timer && !REDUCED && frames.length > 1) {
+      timer = setInterval(() => { i = (i + 1) % frames.length; show(); }, intervalMs);
+    }
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  show();
+  start();
+  // pause when the tab is hidden or the animation is offscreen — free CPU
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(el);
+}
+
+// ---- hero: river gauge flood monitor ----
+function floodFrames() {
+  const W = 38;
+  const rows = [
+    '          /\\',
+    '         /  \\      ____',
+    '        /    \\    | .o |',
+    '   ____/      \\___|____|__',
+    '  (      bank          )',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  ];
+  const statuses = [
+    ['GAUGE 0.2m', 'NORMAL', 0],
+    ['GAUGE 0.8m', 'NORMAL', 0],
+    ['GAUGE 1.9m', 'WARNING', 1],
+    ['GAUGE 3.1m', 'DANGER', 2],
+    ['GAUGE 4.4m', 'EVACUATE', 3],
+    ['GAUGE 4.4m', 'EVACUATE', 3],
+  ];
+  return statuses.map(([g, status, h], idx) => {
+    const head = ` RIVER GAUGE ${g.padEnd(9)} STATUS: ${status.padEnd(8)}`;
+    const bar = ' ' + '|'.repeat(2 + h).padEnd(10, '.') + '|' + '~'.repeat(0);
+    const waterRows = Array.from({ length: h }, () => ' ' + '~'.repeat(W));
+    const landRows = rows.slice(0, rows.length - h);
+    const waterline = ' ' + '~'.repeat(W);
+    const pad = (s) => s.padEnd(W).slice(0, W);
+    return [
+      head,
+      idx % 2 === 0 && status === 'EVACUATE' ? ' [!][!][!] EVACUATE ZONE [!][!][!]' : ' ' + '·'.repeat(W - 2),
+      bar,
+      '',
+      ...waterRows.map((r) => r),
+      ...landRows.map(pad),
+      waterline,
+    ].join('\n');
+  });
+}
+
+// ---- method: satellite -> tiles -> mask -> verified task ----
+function pipelineFrames() {
+  const tiles =
+    '+----+----+----+----+\n' +
+    '|::::|    |::::|    |\n' +
+    '+----+----+----+----+\n' +
+    '|    |::::|    |::::|\n' +
+    '+----+----+----+----+';
+  const mask =
+    '  . . # # . . . .\n' +
+    '  . # # # # # . .\n' +
+    '  . . # # # . . .\n' +
+    '  . . . # . . . .\n' +
+    '  water: 23.4% of tile';
+  const qa =
+    '  Q: water extent?      -> 23.4%\n' +
+    '  Q: water present?     -> yes\n' +
+    '  Q: grew since Monday? -> increase\n' +
+    '  grading: arithmetic. no LLM judge.';
+  const sat =
+    '     .   *  .    *\n' +
+    '  *    ____   .\n' +
+    '   .--(    )--.     *\n' +
+    '  |    \\__/    |  .\n' +
+    '  * .  SAR SWATH  *  .';
+  return [
+    `[1/4 SATELLITE SWATH]\n\n${sat}\n\n  image source: seeded geometry`,
+    `[2/4 TILED SCENE]\n\n${tiles}\n\n  256px tiles, land + water classes`,
+    `[3/4 WATER MASK]\n\n${mask}\n\n  known BY CONSTRUCTION`,
+    `[4/4 VERIFIED TASKS]\n\n${qa}\n\n  cross-check: IoU >= 0.995`,
+  ];
+}
+
+// ============================================================
+// providers
+// ============================================================
 const PROVIDERS = {
   openai: { label: 'OpenAI', defaultModel: 'gpt-4o-mini' },
   anthropic: { label: 'Anthropic', defaultModel: 'claude-3-5-sonnet-latest' },
   gemini: { label: 'Gemini', defaultModel: 'gemini-2.0-flash' },
-  'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/meta/llama-3.2-11b-vision-instruct' },
+  'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
 };
 
+const dataUrlCache = new Map();
 async function fetchDataURL(url) {
+  if (dataUrlCache.has(url)) return dataUrlCache.get(url);
   const res = await fetch(url);
   const blob = await res.blob();
-  return await new Promise((resolve, reject) => {
+  const data = await new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(r.result);
     r.onerror = reject;
     r.readAsDataURL(blob);
   });
+  dataUrlCache.set(url, data);
+  return data;
 }
 
-// side-by-side composite (used for the single-image Workers AI baseline on change tasks)
+const loadImage = (src) =>
+  new Promise((resolve, reject) => {
+    const i = new Image();
+    i.onload = () => resolve(i);
+    i.onerror = reject;
+    i.src = src;
+  });
+
 async function compositeTwo(dataUrlA, dataUrlB) {
   const [imgA, imgB] = await Promise.all([loadImage(dataUrlA), loadImage(dataUrlB)]);
   const canvas = document.createElement('canvas');
@@ -36,13 +146,6 @@ async function compositeTwo(dataUrlA, dataUrlB) {
   ctx.drawImage(imgB, imgA.width + 8, 0);
   return canvas.toDataURL('image/png');
 }
-const loadImage = (src) =>
-  new Promise((resolve, reject) => {
-    const i = new Image();
-    i.onload = () => resolve(i);
-    i.onerror = reject;
-    i.src = src;
-  });
 
 function questionFor(task, provider) {
   if (task.type !== 'change' || provider !== 'workers-ai') return task.question;
@@ -52,6 +155,24 @@ function questionFor(task, provider) {
   );
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function withRetry(fn, tries = 3) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err?.message || err);
+      const retryable = /429|rate|timeout|502|503|529|network/i.test(msg);
+      if (!retryable || i === tries - 1) throw err;
+      await sleep(1500 * (i + 1)); // linear backoff
+    }
+  }
+  throw lastErr;
+}
+
 async function askProvider(provider, apiKey, model, task) {
   const question = questionFor(task, provider);
   const images = task.images.map(fetchDataURL);
@@ -59,14 +180,16 @@ async function askProvider(provider, apiKey, model, task) {
   if (provider === 'openai') {
     const content = [{ type: 'text', text: question }];
     for (const d of await Promise.all(images)) content.push({ type: 'image_url', image_url: { url: d, detail: 'low' } });
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 20 }),
+    return withRetry(async () => {
+      const res = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 20 }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.error?.message || `OpenAI ${res.status}`);
+      return j.choices[0].message.content;
     });
-    const j = await res.json();
-    if (!res.ok) throw new Error(j?.error?.message || `OpenAI ${res.status}`);
-    return j.choices[0].message.content;
   }
 
   if (provider === 'anthropic') {
@@ -75,19 +198,21 @@ async function askProvider(provider, apiKey, model, task) {
       content.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: d.split(',')[1] } });
     }
     content.push({ type: 'text', text: question });
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify({ model, max_tokens: 20, messages: [{ role: 'user', content }] }),
+    return withRetry(async () => {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        },
+        body: JSON.stringify({ model, max_tokens: 20, messages: [{ role: 'user', content }] }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.error?.message || `Anthropic ${res.status}`);
+      return j.content[0].text;
     });
-    const j = await res.json();
-    if (!res.ok) throw new Error(j?.error?.message || `Anthropic ${res.status}`);
-    return j.content[0].text;
   }
 
   if (provider === 'gemini') {
@@ -95,70 +220,55 @@ async function askProvider(provider, apiKey, model, task) {
     for (const d of await Promise.all(images)) {
       parts.push({ inline_data: { mime_type: 'image/png', data: d.split(',')[1] } });
     }
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts }], generationConfig: { maxOutputTokens: 20 } }),
-      }
-    );
-    const j = await res.json();
-    if (!res.ok) throw new Error(j?.error?.message || `Gemini ${res.status}`);
-    return j.candidates[0].content.parts[0].text;
+    return withRetry(async () => {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { maxOutputTokens: 20 } }) }
+      );
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.error?.message || `Gemini ${res.status}`);
+      return j.candidates[0].content.parts[0].text;
+    });
   }
 
   if (provider === 'workers-ai') {
     const image = task.images.length === 2
       ? await compositeTwo(await fetchDataURL(task.images[0]), await fetchDataURL(task.images[1]))
       : await fetchDataURL(task.images[0]);
-    const res = await fetch('/api/baseline', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ question, image }),
+    return withRetry(async () => {
+      const res = await fetch('/api/baseline', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question, image }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.error || `Workers AI ${res.status}`);
+      return j.text;
     });
-    const j = await res.json();
-    if (!res.ok) throw new Error(j?.error || `Workers AI ${res.status}`);
-    return j.text;
   }
 
   throw new Error(`unknown provider ${provider}`);
 }
 
-// ---------- grading ----------
-function grade(task, response) {
-  const text = (response || '').toLowerCase();
-  if (task.type === 'detection') {
-    const m = text.match(/\b(yes|no)\b/);
-    return m ? m[1] === task.answer : false;
-  }
-  if (task.type === 'change') {
-    const m = text.match(/\b(increase|decrease|same)\b/);
-    return m ? m[1] === task.answer : false;
-  }
-  if (task.type === 'extent') {
-    const m = text.match(/-?\d+(\.\d+)?/);
-    if (!m) return false;
-    return Math.abs(parseFloat(m[0]) - Number(task.answer)) <= (task.tolerance ?? 8);
-  }
-  return false;
-}
-
-// ---------- eval runner ----------
+// ============================================================
+// eval runner — concurrency 3, abortable, live progress
+// ============================================================
 let running = false;
+let abortRun = null;
 
 async function runEval(e) {
   e.preventDefault();
   if (running) return;
   const provider = $('#provider').value;
   const apiKey = $('#apikey').value.trim();
-  const modelInput = $('#model').value.trim() || PROVIDERS[provider].defaultModel;
+  const modelInput = ($('#model').value.trim() || PROVIDERS[provider].defaultModel).slice(0, 80);
   if (provider !== 'workers-ai' && !apiKey) {
     showRunError('This provider needs an API key. It is used only from your browser — or pick Workers AI for the free baseline.');
     return;
   }
   hideRunError();
   running = true;
+  abortRun = new AbortController();
   $('#run-btn').disabled = true;
   $('#run-btn').textContent = 'Running…';
   $('#run-progress').hidden = false;
@@ -166,73 +276,65 @@ async function runEval(e) {
 
   const tasks = provider === 'workers-ai' ? state.tasks.slice(0, 12) : state.tasks;
   const t0 = performance.now();
-  const detail = [];
+  const detail = new Array(tasks.length);
   let done = 0;
 
-  for (const task of tasks) {
-    let response = '', ok = false, error = null;
-    try {
-      response = await askProvider(provider, apiKey, modelInput, task);
-      ok = grade(task, response);
-    } catch (err) {
-      error = String(err.message || err);
+  const worker = async (queue) => {
+    while (queue.length && !abortRun.signal.aborted) {
+      const idx = queue.shift();
+      const task = tasks[idx];
+      let response = '', ok = false, error = null;
+      try {
+        response = await askProvider(provider, apiKey, modelInput, task);
+        ok = grade(task, response);
+      } catch (err) {
+        error = String(err?.message || err);
+      }
+      detail[idx] = { id: task.id, type: task.type, expected: task.answer, response, ok, error };
+      done++;
+      const pct = Math.round((done / tasks.length) * 100);
+      $('#progress-fill').style.width = pct + '%';
+      $('#progress-text').textContent = `${done}/${tasks.length} tasks · model: ${modelInput}`;
     }
-    detail.push({ id: task.id, type: task.type, expected: task.answer, response, ok, error });
-    done++;
-    const pct = Math.round((done / tasks.length) * 100);
-    $('#progress-fill').style.width = pct + '%';
-    $('#progress-text').textContent = `${done}/${tasks.length} tasks · model: ${modelInput}`;
-  }
+  };
+  const queue = tasks.map((_, i) => i);
+  await Promise.all([worker(queue), worker(queue), worker(queue)]); // concurrency 3
 
   const duration = Math.round(performance.now() - t0);
-  const byType = {};
-  for (const t of ['detection', 'extent', 'change']) {
-    const rows = detail.filter((d) => d.type === t);
-    if (rows.length) byType[t] = { total: rows.length, correct: rows.filter((r) => r.ok).length };
-  }
-  const total = detail.length;
-  const correct = detail.filter((r) => r.ok).length;
-
-  // render results
+  const s = summarize(detail.filter(Boolean));
   $('#results').hidden = false;
-  $('#results-title').textContent = `${PROVIDERS[provider].label} · ${modelInput} — ${(100 * correct / total).toFixed(1)}% overall`;
-  $('#results-table').innerHTML = resultRows(byType, total, correct, true);
-  const failures = detail.filter((r) => r.error);
+  $('#results-title').textContent = `${PROVIDERS[provider].label} · ${modelInput} — ${(s.accuracy * 100).toFixed(1)}% overall`;
+  $('#results-table').innerHTML = resultRows(s.byType, s.total, s.correct);
+  const failures = detail.filter((r) => r && r.error);
   $('#results-note').textContent = failures.length
     ? `${failures.length} task(s) errored — first: ${failures[0].error}`
-    : `Graded in ${(duration / 1000).toFixed(1)}s · answers graded by arithmetic against mask-derived references.`;
+    : `Graded in ${(duration / 1000).toFixed(1)}s against mask-derived references. Arithmetic, not opinion.`;
 
-  // store run
   try {
     await fetch('/api/runs', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total, correct, by_type: byType, duration_ms: duration }),
+      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration }),
     });
     loadLeaderboard();
-  } catch {
-    /* leaderboard storage is best-effort */
-  }
+  } catch { /* leaderboard storage is best-effort */ }
 
   running = false;
+  abortRun = null;
   $('#run-btn').disabled = false;
-  $('#run-btn').textContent = 'Run 44 tasks';
+  $('#run-btn').textContent = 'Run all 44 tasks';
 }
 
-function pct(correct, total) {
-  return total ? (100 * correct / total).toFixed(1) + '%' : '—';
-}
+const pct = (c, t) => (t ? (100 * c / t).toFixed(1) + '%' : '—');
 
-function resultRows(byType, total, correct, dark) {
+function resultRows(byType, total, correct) {
   const row = (label, c, t) =>
     `<tr><td>${label}</td><td class="${c / t >= 0.7 ? 'score-good' : c / t < 0.4 ? 'score-low' : ''}">${pct(c, t)}</td><td>${c}/${t}</td></tr>`;
-  let html = `<tr><th>Capability</th><th>Accuracy</th><th>Correct</th></tr>`;
+  let html = `<tr><th scope="col">Capability</th><th scope="col">Accuracy</th><th scope="col">Correct</th></tr>`;
   html += `<tr><td><strong>Overall</strong></td><td>${pct(correct, total)}</td><td>${correct}/${total}</td></tr>`;
-  if (dark) {
-    for (const t of ['detection', 'extent', 'change']) {
-      const v = byType[t];
-      if (v) html += row(t, v.correct, v.total);
-    }
+  for (const t of ['detection', 'extent', 'change']) {
+    const v = byType[t];
+    if (v) html += row(t, v.correct, v.total);
   }
   return html;
 }
@@ -246,7 +348,9 @@ function hideRunError() {
   $('#run-error').hidden = true;
 }
 
-// ---------- benchmark browser ----------
+// ============================================================
+// benchmark browser — keyboard-accessible mask toggle
+// ============================================================
 function renderBenchmark() {
   const grid = $('#bench-grid');
   const tasks = state.tasks.filter((t) => state.filter === 'all' || t.type === state.filter);
@@ -255,38 +359,47 @@ function renderBenchmark() {
       (t) => `
     <div class="bench-card">
       <span class="task-chip">${t.type}</span>
-      <img src="${t.images[0]}" alt="${t.type} task ${t.id}" loading="lazy"
-           data-task="${t.id}" title="Click to toggle the verified ground-truth mask">
+      <button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
+        aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
+        <img src="${t.images[0]}" alt="Satellite scene for ${t.type} task ${t.id}" loading="lazy">
+      </button>
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
     </div>`
     )
     .join('');
 
-  grid.querySelectorAll('img[data-task]').forEach((img) => {
-    img.addEventListener('click', () => {
-      const task = state.tasks.find((t) => t.id === img.dataset.task);
-      const current = img.getAttribute('src');
-      const other = current.endsWith('mask.png') ? task.images[0] : task.images[0].replace('.png', '.mask.png');
-      img.setAttribute('src', other);
+  grid.querySelectorAll('.mask-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const task = state.tasks.find((t) => t.id === btn.dataset.task);
+      const img = btn.querySelector('img');
+      const showingMask = img.getAttribute('src').endsWith('mask.png');
+      img.setAttribute('src', showingMask ? task.images[0] : task.images[0].replace('.png', '.mask.png'));
+      btn.setAttribute('aria-pressed', String(!showingMask));
     });
   });
 }
 
 document.querySelectorAll('.bench-filter').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.bench-filter').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.bench-filter').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
     state.filter = btn.dataset.filter;
     renderBenchmark();
   });
 });
 
-// ---------- leaderboard ----------
+// ============================================================
+// leaderboard
+// ============================================================
 async function loadLeaderboard() {
   const body = $('#leaderboard-body');
   try {
-    const res = await fetch('/api/runs');
+    const res = await fetch('/api/runs?limit=50');
     const { runs } = await res.json();
     if (!runs.length) {
       body.innerHTML = '<tr><td colspan="7" class="body-sm">No runs yet — be the first: run your model above.</td></tr>';
@@ -296,7 +409,7 @@ async function loadLeaderboard() {
     body.innerHTML = sorted
       .map((r) => {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
-        const overall = 100 * r.correct / r.total;
+        const overall = (100 * r.correct) / r.total;
         return `<tr>
           <td><strong>${escapeHtml(r.model)}</strong></td>
           <td>${escapeHtml(r.provider)}</td>
@@ -316,8 +429,12 @@ async function loadLeaderboard() {
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ---------- init ----------
+// ============================================================
+// init
+// ============================================================
 (async function init() {
+  playAscii($('#ascii-hero'), floodFrames(), 900);
+  playAscii($('#ascii-method'), pipelineFrames(), 1700);
   const res = await fetch('/tasks.json');
   const data = await res.json();
   state.tasks = data.tasks;

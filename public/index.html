@@ -3,110 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>imaginativ — vision evals for climate imagery</title>
-  <meta name="description" content="A BYOK eval harness for vision models on flood imagery: deterministically verified ground truth, no GPU, no keys stored.">
+  <title>imaginativ — who checks the AI that reads floods?</title>
+  <meta name="description" content="When disaster teams ask an AI where the water is, a wrong answer misroutes rescue crews. imagInativ tests vision models against flood imagery with ground truth that's proven, not promised.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@320;330;340;480;540;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#run">Skip to eval runner</a>
 
-  <nav class="top-nav">
+  <nav class="top-nav" aria-label="Main">
     <a class="wordmark" href="#top">imaginativ</a>
     <div class="nav-links">
+      <a href="#problem">Problem</a>
       <a href="#method">Method</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#leaderboard">Leaderboard</a>
     </div>
-    <a class="btn btn-primary nav-cta" href="#run">Run your model</a>
+    <a class="btn btn-primary nav-cta" href="#run">Test your model</a>
   </nav>
 
   <header class="hero" id="top">
-    <p class="eyebrow">Vision evals · climate imagery · zero GPU</p>
-    <h1 class="display-xl">Can your model<br>actually read<br>a flood?</h1>
-    <p class="body-lg hero-sub">
-      imagInativ is a benchmark and eval harness for vision-language models on flood imagery.
-      Every reference answer is computed by deterministic geometry — not labeled, not guessed —
-      and cross-checked by an independent pixel classifier before it ships.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#run">Run evals — free</a>
-      <a class="btn btn-secondary" href="#benchmark">Browse the benchmark</a>
-    </div>
-    <div class="promo-banner-lilac">
-      <span class="caption">FROZEN SET v1 · 44 TASKS · SEED 20260512 · ALL MASK IoU ≥ 0.995</span>
-      <a class="btn btn-magenta" href="#method">Read the method</a>
+    <p class="eyebrow">Vision evals · flood imagery · free forever</p>
+    <div class="hero-split">
+      <div>
+        <h1 class="display-xl">Your AI reads<br>floods. Who<br>checks the AI?</h1>
+        <p class="body-lg hero-sub">
+          Rescue crews are starting to ask AI models where the water is. When a model
+          hallucinates a flood map, boats go to dry ground and supplies go under it.
+          imagInativ measures exactly which models see water correctly — before the
+          emergency, not during it.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#run">Test your model — free</a>
+          <a class="btn btn-secondary" href="#method">How answers are proven</a>
+        </div>
+        <div class="promo-banner-lilac">
+          <span class="caption">44 TASKS · GROUND TRUTH BY CONSTRUCTION · MASK IoU ≥ 0.995</span>
+          <a class="btn btn-magenta" href="#benchmark">See the tasks</a>
+        </div>
+      </div>
+      <pre class="ascii" id="ascii-hero" aria-label="Animated river gauge: water level rising past warning marks" role="img"></pre>
     </div>
   </header>
 
   <div class="marquee-strip" aria-hidden="true">
     <div class="marquee-track">
-      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;SAR-DERIVED WATER MASKS&nbsp;·&nbsp;BYOK — KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
-      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;SAR-DERIVED WATER MASKS&nbsp;·&nbsp;BYOK — KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
+      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;SAR-DERIVED WATER MASKS&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
+      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;SAR-DERIVED WATER MASKS&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
     </div>
   </div>
 
-  <section class="section" id="tasks">
-    <h2 class="headline">Three capabilities, one frozen set</h2>
-    <p class="body">Each capability maps to a real question a disaster-response team asks about a flooded region.</p>
+  <section class="section" id="problem">
+    <h2 class="headline">The problem this solves</h2>
+    <p class="body">
+      Two teams have the same blind spot: <strong>disaster-response teams</strong> evaluating AI
+      copilots over satellite imagery, and <strong>AI teams shipping geospatial products</strong>
+      with no way to regression-test visual accuracy. Human-labeled benchmarks are expensive,
+      noisy, and frozen in the past. Model self-evaluation is circular. imagInativ is the third
+      option: tasks whose correct answer exists before the model is ever asked.
+    </p>
     <div class="card-grid">
       <div class="feature-card">
-        <img src="/tasks/t003.png" alt="Detection task sample">
-        <h3 class="card-title">Detection</h3>
-        <p class="body-sm">Is there standing water in this scene at all? Water-free calibration rows keep models honest.</p>
+        <span class="caption">FOR RESPONDERS</span>
+        <h3 class="card-title">Trust, per question type</h3>
+        <p class="body-sm">Know whether your model can be trusted for detection but not extent — or the reverse. Route each question to a model that has passed it.</p>
       </div>
       <div class="feature-card">
-        <img src="/tasks/t025.png" alt="Extent task sample">
-        <h3 class="card-title">Extent</h3>
-        <p class="body-sm">What share of the scene is underwater? Graded against the exact mask, ±8 points.</p>
+        <span class="caption">FOR AI TEAMS</span>
+        <h3 class="card-title">A regression suite that ships</h3>
+        <p class="body-sm">Freeze the set, run it in CI with your own key, catch visual regressions before your customers do. 44 tasks, seconds per run, zero labeling budget.</p>
       </div>
       <div class="feature-card">
-        <img src="/tasks/t041.png" alt="Change task sample">
-        <h3 class="card-title">Change</h3>
-        <p class="body-sm">Two dates, one region: did the flood grow, shrink, or hold? The question responders actually need.</p>
+        <span class="caption">FOR EVERYONE</span>
+        <h3 class="card-title">Public receipts</h3>
+        <p class="body-sm">Every task ships with its answer, its mask, and its measured cross-check. Nothing here asks you to trust a benchmark you can't inspect.</p>
       </div>
     </div>
   </section>
 
   <section class="color-block block-lime" id="method">
     <p class="eyebrow">Method</p>
-    <h2 class="subhead">The answer existed before the image did.</h2>
-    <div class="method-grid">
-      <div class="method-step">
-        <span class="caption">01 · GENERATE</span>
-        <p class="body-sm">Each scene is rendered from code: seeded geometry defines water bodies exactly; a SAR-like brightness model paints land and water around that geometry. The mask is known by construction — no labeling step, no label noise.</p>
+    <h2 class="subhead">The answer existed before the question did.</h2>
+    <div class="method-split">
+      <div class="method-grid">
+        <div class="method-step">
+          <span class="caption">01 · GENERATE</span>
+          <p class="body-sm">Scenes are rendered from code: seeded geometry defines water bodies exactly, and a SAR-like brightness model paints around it. The mask is known by construction — no labeling, no label noise, no annotator disagreement.</p>
+        </div>
+        <div class="method-step">
+          <span class="caption">02 · CROSS-CHECK</span>
+          <p class="body-sm">An independent brightness-threshold classifier re-derives the mask from pixels alone. A task ships only if both implementations agree at IoU ≥ 0.995. Every task carries its measured score.</p>
+        </div>
+        <div class="method-step">
+          <span class="caption">03 · CALIBRATE</span>
+          <p class="body-sm">8 of 20 detection rows contain no water. A model that answers "yes" to everything cannot pass, so scores measure discrimination — not a bias toward sounding careful.</p>
+        </div>
+        <div class="method-step">
+          <span class="caption">04 · GRADE</span>
+          <p class="body-sm">Detection and change are exact-match on one word; extent is graded within ±8 points of the mask-derived value. No LLM judges answers. Arithmetic does.</p>
+        </div>
       </div>
-      <div class="method-step">
-        <span class="caption">02 · CROSS-CHECK</span>
-        <p class="body-sm">An independent brightness-threshold classifier re-derives the water mask from pixels alone. A task ships only if the two implementations agree with IoU ≥ 0.995. Every task in the set carries its measured IoU.</p>
-      </div>
-      <div class="method-step">
-        <span class="caption">03 · CALIBRATE</span>
-        <p class="body-sm">8 of 20 detection rows contain no water at all. A model that says "yes" to everything cannot pass, so the set measures discrimination, not prior bias.</p>
-      </div>
-      <div class="method-step">
-        <span class="caption">04 · GRADE</span>
-        <p class="body-sm">Detection and change are exact-match on one word. Extent is graded within ±8 percentage points of the mask-derived value. No LLM judges the answers — arithmetic does.</p>
-      </div>
+      <pre class="ascii ascii-dark" id="ascii-method" aria-label="Animated pipeline: satellite sweep, tiling, water mask, verified task" role="img"></pre>
     </div>
-    <p class="body-sm method-note">
-      Why it matters: disaster-response teams are starting to trust AI copilots over flood imagery.
-      A model that hallucinates water — or misses it — misdirects boats, supplies, and rescue crews.
-      imagInativ tells you which models to trust, for which question, before the next event.
-    </p>
   </section>
 
   <section class="color-block block-navy" id="run">
     <p class="eyebrow eyebrow-inverse">Run evals</p>
-    <h2 class="subhead subhead-inverse">Bring a key. We bring the ground truth.</h2>
+    <h2 class="subhead subhead-inverse">Bring a key. We bring the proof.</h2>
     <p class="body-sm run-sub">
-      Your API key is used directly from your browser against the provider you choose — it is never sent to our servers.
-      No account, no GPU, no cost beyond the provider's own pricing. Or run the free baseline on Cloudflare Workers AI — no key needed.
+      Your key goes from this browser tab straight to the provider — our servers never see it,
+      store it, or proxy it. Costs you only what the provider charges. No key? Run the free
+      baseline on Cloudflare Workers AI and still get a full capability report.
     </p>
     <form class="run-form" id="run-form">
       <div class="run-row">
-        <label class="caption" for="provider">PROVIDER</label>
+        <label class="caption" for="provider">Provider</label>
         <select id="provider" class="text-input">
           <option value="openai">OpenAI</option>
           <option value="anthropic">Anthropic</option>
@@ -115,43 +128,46 @@
         </select>
       </div>
       <div class="run-row">
-        <label class="caption" for="apikey">API KEY</label>
-        <input id="apikey" class="text-input" type="password" placeholder="sk-… (stored only in this browser tab)">
+        <label class="caption" for="apikey">API key</label>
+        <input id="apikey" class="text-input" type="password" placeholder="sk-… (used only in this browser tab)" autocomplete="off">
       </div>
       <div class="run-row">
-        <label class="caption" for="model">MODEL (OPTIONAL)</label>
-        <input id="model" class="text-input" type="text" placeholder="provider default">
+        <label class="caption" for="model">Model <span aria-hidden="true">(</span>optional<span aria-hidden="true">)</span></label>
+        <input id="model" class="text-input" type="text" placeholder="provider default" autocomplete="off">
       </div>
-      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run 44 tasks</button>
+      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run all 44 tasks</button>
     </form>
     <div class="run-progress" id="run-progress" hidden>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-      <p class="caption" id="progress-text"></p>
+      <p class="caption" id="progress-text" role="status" aria-live="polite"></p>
     </div>
     <div class="results" id="results" hidden>
       <h3 class="card-title" id="results-title"></h3>
       <table class="results-table" id="results-table"></table>
       <p class="caption" id="results-note"></p>
     </div>
-    <p class="caption run-error" id="run-error" hidden></p>
+    <p class="caption run-error" id="run-error" hidden role="alert"></p>
   </section>
 
   <section class="color-block block-coral" id="benchmark">
     <p class="eyebrow">Open benchmark</p>
     <h2 class="subhead">Every question. Every answer. In the open.</h2>
-    <p class="body-sm">The frozen set ships with its reference answers and ground-truth masks. Toggle the mask to see exactly what a correct answer is graded against.</p>
-    <div class="bench-controls">
-      <button class="btn btn-secondary bench-filter active" data-filter="all">All</button>
-      <button class="btn btn-secondary bench-filter" data-filter="detection">Detection</button>
-      <button class="btn btn-secondary bench-filter" data-filter="extent">Extent</button>
-      <button class="btn btn-secondary bench-filter" data-filter="change">Change</button>
+    <p class="body-sm">
+      Click any image to flip between the scene and its verified ground-truth mask — the exact
+      thing a correct answer is graded against. This is what "auditable benchmark" means here.
+    </p>
+    <div class="bench-controls" role="group" aria-label="Filter tasks by type">
+      <button class="btn btn-secondary bench-filter active" data-filter="all" aria-pressed="true">All</button>
+      <button class="btn btn-secondary bench-filter" data-filter="detection" aria-pressed="false">Detection</button>
+      <button class="btn btn-secondary bench-filter" data-filter="extent" aria-pressed="false">Extent</button>
+      <button class="btn btn-secondary bench-filter" data-filter="change" aria-pressed="false">Change</button>
     </div>
     <div class="bench-grid" id="bench-grid"></div>
   </section>
 
   <section class="section" id="leaderboard">
     <h2 class="headline">Leaderboard</h2>
-    <p class="body">Community-submitted runs. Accuracy across the frozen 44-task set; extent graded within ±8 points.</p>
+    <p class="body">Community-submitted runs across the frozen 44-task set. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
       <table class="results-table" id="leaderboard-table">
         <thead>
@@ -168,28 +184,28 @@
     <div class="footer-grid">
       <div>
         <span class="wordmark">imaginativ</span>
-        <p class="caption">Vision evals for climate imagery.<br>Ground truth by construction.</p>
+        <p class="caption">Ground truth by construction.<br>Keys by your side. GPUs: zero.</p>
       </div>
       <div>
-        <span class="caption">EVAL</span>
-        <a href="#benchmark" class="body-sm">Frozen set (44 tasks)</a>
+        <span class="caption">Eval</span>
+        <a href="#benchmark" class="body-sm">Frozen set — 44 tasks</a>
         <a href="#leaderboard" class="body-sm">Leaderboard</a>
-        <a href="#run" class="body-sm">Run your model</a>
+        <a href="#run" class="body-sm">Test your model</a>
       </div>
       <div>
-        <span class="caption">METHOD</span>
+        <span class="caption">Method</span>
         <a href="#method" class="body-sm">Deterministic masks</a>
-        <a href="#method" class="body-sm">Cross-check (IoU ≥ 0.995)</a>
+        <a href="#method" class="body-sm">Cross-check — IoU ≥ 0.995</a>
         <a href="#method" class="body-sm">Calibration rows</a>
       </div>
       <div>
-        <span class="caption">FREE TIER</span>
+        <span class="caption">Free tier</span>
         <span class="body-sm">Cloudflare Workers · D1 · Workers AI</span>
         <span class="body-sm">No GPUs. No stored keys.</span>
       </div>
     </div>
   </footer>
 
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

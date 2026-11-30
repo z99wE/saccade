@@ -43,6 +43,36 @@ body {
 
 img { max-width: 100%; display: block; }
 
+/* ---------- accessibility ---------- */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--primary); color: var(--on-primary);
+  padding: 10px 20px; border-radius: var(--r-pill);
+}
+.skip-link:focus { left: 16px; top: 12px; }
+:focus-visible { outline: 3px solid var(--accent-magenta); outline-offset: 2px; border-radius: var(--r-xs); }
+.block-navy :focus-visible { outline-color: var(--block-lime); }
+
+/* ---------- ASCII animations ---------- */
+.ascii {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.35;
+  letter-spacing: 0; white-space: pre; overflow-x: auto;
+  background: var(--inverse-canvas); color: var(--inverse-ink);
+  border-radius: var(--r-md); padding: var(--s-lg);
+  min-width: 320px; align-self: stretch;
+}
+.ascii-dark { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
+@media (prefers-reduced-motion: reduce) { .ascii { animation: none; } }
+
+.hero-split {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: var(--s-xl); align-items: start;
+}
+@media (max-width: 900px) { .hero-split { grid-template-columns: 1fr; } }
+
+.method-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: var(--s-xl); align-items: start; }
+@media (max-width: 900px) { .method-split { grid-template-columns: 1fr; } }
+
 /* ---------- type styles ---------- */
 .display-xl {
   font-size: 86px; font-weight: 340; line-height: 1.0; letter-spacing: -1.72px;
@@ -196,7 +226,13 @@ img { max-width: 100%; display: block; }
   background: var(--canvas); border-radius: var(--r-md); padding: var(--s-md);
   display: flex; flex-direction: column; gap: var(--s-sm);
 }
-.bench-card img { border-radius: var(--r-sm); border: 1px solid var(--hairline-soft); cursor: pointer; }
+.bench-card img { border-radius: var(--r-sm); border: 1px solid var(--hairline-soft); }
+.mask-toggle {
+  background: none; border: none; padding: 0; cursor: pointer;
+  border-radius: var(--r-sm); display: block; width: 100%;
+}
+.mask-toggle img { width: 100%; }
+.mask-toggle[aria-pressed="true"] img { border: 2px solid var(--accent-magenta); }
 .bench-card .task-chip {
   align-self: flex-start; background: var(--surface-soft); border-radius: var(--r-full);
   padding: 4px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.6px;

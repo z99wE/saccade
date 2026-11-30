@@ -36,6 +36,39 @@ npm run db:init           # remote D1 schema (once)
 npm run deploy
 ```
 
+## Real data (free, in order of setup cost)
+
+- **Tier 1 — NASA GIBS (no account at all):** `npm run fetch:real` pulls real
+  MODIS true-color tiles (WMTS, no key) for a bbox + date, auto-scanning a
+  14-day window for the best-covered day. Note: optical layers are genuinely
+  black during monsoon season over South Asia — cloud kills optical sensing,
+  which is the reason this pipeline is SAR-first.
+- **Tier 2 — Sentinel-1 SAR (one free registration):** `npm run fetch:sar`
+  searches Copernicus Data Space for GRD products over the flood zone. Needs a
+  free account (`CDSE_USERNAME`/`CDSE_PASSWORD` env vars). The downloaded GRD
+  tiles feed the same Otsu water-mask math as the synthetic generator, giving
+  deterministic ground truth on real events.
+
+## Security posture (honest)
+
+- BYOK: keys are used only in the browser, directly against the provider; the
+  server never sees them.
+- Strict CSP (`public/_headers`), `X-Frame-Options: DENY`, `nosniff`,
+  referrer policy, allowlisted provider endpoints in `connect-src`.
+- API inputs are allowlist-validated; `by_type` is re-derived server-side, not
+  trusted from the client; all SQL is parameterized; pagination capped.
+- Rate limiting is **in-memory per isolate** — best-effort on the free tier.
+  For production-grade limits, add Cloudflare Turnstile or a Durable Object
+  limiter (both require paid/free-with-limits setup, documented as the known
+  scaling gap).
+
+## Tests
+
+```bash
+npm test   # node:test — grading rules, word-boundary edge cases, rollups
+```
+
+
 ## Grading
 
 | Type | Method |
