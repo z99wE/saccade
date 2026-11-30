@@ -1,0 +1,25 @@
+// imagInativ — Cloudflare Worker config. Free tier only: Workers + D1 + Workers AI.
+// No R2 needed: task images ship as static assets under ./public/tasks/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imaginativ",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "imaginativ",
+      "database_id": "e35eee31-70c7-43d6-ad76-05d0cd4cfbc3"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
