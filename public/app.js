@@ -309,11 +309,13 @@ async function runEval(e) {
     ? `${failures.length} task(s) errored — first: ${failures[0].error}`
     : `Graded in ${(duration / 1000).toFixed(1)}s against mask-derived references. Arithmetic, not opinion.`;
 
+  // send per-task responses so the server can spot-verify extent answers with VeriMask
+  const responses = detail.filter(Boolean).map((d) => ({ id: d.id, response: d.response }));
   try {
     await fetch('/api/runs', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration }),
+      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration, responses }),
     });
     loadLeaderboard();
   } catch { /* leaderboard storage is best-effort */ }
@@ -422,6 +424,30 @@ document.querySelectorAll('.bench-filter').forEach((btn) => {
   });
 });
 
+// ---------- live flood watch (NOAA/NWS, no key, edge-cached) ----------
+async function loadFloodWatch() {
+  const head = $('#flood-headline');
+  const detail = $('#flood-detail');
+  const list = $('#flood-list');
+  try {
+    const res = await fetch('/api/floods');
+    const j = await res.json();
+    if (!res.ok) throw new Error(j?.error || `floods ${res.status}`);
+    head.textContent =
+      j.active_warnings > 0
+        ? `${j.active_warnings} active flood warning${j.active_warnings === 1 ? '' : 's'} right now.`
+        : 'No active flood warnings right now.';
+    const states = (j.top_states || []).map((s) => `${s.state} (${s.warnings})`).join(' · ');
+    detail.textContent = `Sourced live from NOAA/NWS at ${new Date(j.updated).toISOString().slice(11, 16)} UTC · ${j.areas_affected} counties/areas affected${states ? ' · worst-hit: ' + states : ''}. This is the ground truth imagInativ benchmarks models against.`;
+    list.innerHTML = (j.top_states || [])
+      .map((s) => `<span class="flood-chip">${escapeHtml(s.state)} — ${s.warnings}</span>`)
+      .join('');
+  } catch (err) {
+    head.textContent = 'Live flood watch unavailable.';
+    detail.textContent = String(err?.message || err);
+  }
+}
+
 // ============================================================
 // leaderboard
 // ============================================================
@@ -439,8 +465,11 @@ async function loadLeaderboard() {
       .map((r) => {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
         const overall = (100 * r.correct) / r.total;
+        const verified = r.verified_total > 0
+          ? ` <span class="verify-badge ${r.verified_correct === r.verified_total ? 'ok' : 'bad'}" title="Spot-checked server-side against VeriMask">${r.verified_correct === r.verified_total ? '✓ VeriMask-verified' : '✗ failed spot-check'}</span>`
+          : '';
         return `<tr>
-          <td><strong>${escapeHtml(r.model)}</strong></td>
+          <td><strong>${escapeHtml(r.model)}</strong>${verified}</td>
           <td>${escapeHtml(r.provider)}</td>
           <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
           <td>${pct(bt.detection?.correct, bt.detection?.total)}</td>
@@ -469,5 +498,6 @@ const escapeHtml = (s) =>
   state.tasks = data.tasks;
   renderBenchmark();
   loadLeaderboard();
+  loadFloodWatch();
   $('#run-form').addEventListener('submit', runEval);
 })();

@@ -1,0 +1,29 @@
+# imagInativ eval gate — run the frozen 44-task benchmark in CI.
+# Copy this file into your repo at .github/workflows/eval.yml and add
+# OPENAI_API_KEY as a repository secret. Fails the build when overall
+# accuracy drops below MIN_ACCURACY.
+name: imaginativ-eval
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  MIN_ACCURACY: "0.6"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run frozen benchmark
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          npm install
+          node scripts/ci-eval.mjs
+      - name: Gate on accuracy
+        run: node scripts/ci-gate.mjs
