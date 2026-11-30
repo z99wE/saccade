@@ -1,6 +1,6 @@
 // VeriMask — deterministic water-mapping engine.
 //
-// The deep-tech core of imagInativ: a dependency-free, weight-free classical
+// The deep-tech core of Saccade: a dependency-free, weight-free classical
 // CV pipeline (PNG decode → Otsu global threshold → water fraction) that runs
 // on Workers CPU in single-digit milliseconds. No model, no GPU, no network.
 // This is the same algorithm family (global thresholding) used operationally

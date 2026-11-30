@@ -1,4 +1,4 @@
--- imagInativ multi-tenancy (orgs) — D1 / SQLite, free tier
+-- Saccade multi-tenancy (orgs) — D1 / SQLite, free tier
 -- Org model: create an org with Turnstile-verified signup, receive an admin
 -- code (once) + an API key (once). Keys are stored hashed; the plaintext is
 -- shown exactly once at mint time.

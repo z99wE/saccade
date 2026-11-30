@@ -1,5 +1,5 @@
 {
-  "name": "imaginativ",
+  "name": "saccade",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "db:init": "wrangler d1 execute imaginativ --remote --file=./schema.sql",
-    "db:init:local": "wrangler d1 execute imaginativ --local --file=./schema.sql"
+    "db:init": "wrangler d1 execute saccade --remote --file=./schema.sql",
+    "db:init:local": "wrangler d1 execute saccade --local --file=./schema.sql"
   },
   "devDependencies": {
     "wrangler": "^4.160.0"

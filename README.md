@@ -1,4 +1,4 @@
-# imagInativ — vision evals for climate imagery
+# Saccade — vision evals for climate imagery
 
 A BYOK eval harness for vision-language models on flood imagery. Every reference
 answer is computed by deterministic geometry (not labeled, not judged by a model)
@@ -30,7 +30,7 @@ frontier-model inference runs in the user's browser with their own API key
 ```bash
 npm install
 npm run generate          # rebuild the frozen benchmark (deterministic, seed 20260512)
-npx wrangler d1 execute imaginativ --local --file=./schema.sql
+npx wrangler d1 execute saccade --local --file=./schema.sql
 npm run dev               # http://localhost:8787
 ```
 

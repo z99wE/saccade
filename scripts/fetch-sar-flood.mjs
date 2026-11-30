@@ -30,7 +30,7 @@ Sentinel-1 SAR masks over real floods need a FREE Copernicus Data Space account.
      export CDSE_PASSWORD="..."
   3. re-run: node scripts/fetch-sar-flood.mjs
 
-Everything else in imagInativ runs with zero accounts — this is the only one.`);
+Everything else in Saccade runs with zero accounts — this is the only one.`);
   process.exit(0);
 }
 

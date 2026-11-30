@@ -1,4 +1,4 @@
-// imagInativ Worker — leaderboard API + VeriMask verification + live flood watch.
+// Saccade Worker — leaderboard API + VeriMask verification + live flood watch.
 //
 // Frontier-model evals run IN THE USER'S BROWSER with their own key (BYOK):
 // keys never touch our servers. The Worker stores results — and *trust-tests*
@@ -296,7 +296,7 @@ export default {
       if (cached) return cached;
       try {
         const nws = await fetch('https://api.weather.gov/alerts/active?event=Flood%20Warning', {
-          headers: { 'user-agent': 'imaginativ-evals/0.1 (github.com/z99wE/imaginativ)', accept: 'application/geo+json' },
+          headers: { 'user-agent': 'saccade-evals/0.1 (github.com/z99wE/saccade)', accept: 'application/geo+json' },
         });
         if (!nws.ok) return json({ error: `NWS ${nws.status}` }, 502);
         const data: any = await nws.json();

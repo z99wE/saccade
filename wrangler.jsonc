@@ -1,8 +1,8 @@
-// imagInativ — Cloudflare Worker config. Free tier only: Workers + D1 + Workers AI.
+// Saccade — Cloudflare Worker config. Free tier only: Workers + D1 + Workers AI.
 // No R2 needed: task images ship as static assets under ./public/tasks/.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "imaginativ",
+  "name": "saccade",
   "main": "src/worker/index.ts",
   "compatibility_date": "2025-10-01",
   "assets": {

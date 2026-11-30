@@ -1,26 +1,28 @@
-/* imagInativ — built from DESIGN.md (Figma system):
-   monochrome chrome, pill-only buttons, oversized pastel color blocks,
-   Inter at 320/330/340/480/540/700, JetBrains Mono eyebrows/captions. */
+/* palette: monochrome chrome, pill-only buttons, oversized pastel color
+   blocks, Inter at 320/330/340/480/540/700, JetBrains Mono eyebrows/captions.
+   Color values are this project's own — warm-white canvas, slate ink, and a
+   seven-block pastel set (moss, periwinkle, oat, seafoam, petal, apricot,
+   plum) with a single raspberry accent. */
 
 :root {
-  --primary: #000000;
-  --on-primary: #ffffff;
-  --ink: #000000;
-  --canvas: #ffffff;
-  --inverse-canvas: #000000;
-  --inverse-ink: #ffffff;
-  --hairline: #e6e6e6;
-  --hairline-soft: #f1f1f1;
-  --surface-soft: #f7f7f5;
-  --block-lime: #dceeb1;
-  --block-lilac: #c5b0f4;
-  --block-cream: #f4ecd6;
-  --block-pink: #efd4d4;
-  --block-mint: #c8e6cd;
-  --block-coral: #f3c9b6;
-  --block-navy: #1f1d3d;
-  --accent-magenta: #ff3d8b;
-  --semantic-success: #1ea64a;
+  --primary: #16181a;
+  --on-primary: #fdfcfa;
+  --ink: #16181a;
+  --canvas: #fdfcfa;
+  --inverse-canvas: #16181a;
+  --inverse-ink: #fdfcfa;
+  --hairline: #e9e7e2;
+  --hairline-soft: #f2f0ec;
+  --surface-soft: #f6f4ef;
+  --block-lime: #e2e9c6;    /* moss */
+  --block-lilac: #cdd3f2;   /* periwinkle */
+  --block-cream: #f3ebd8;   /* oat */
+  --block-pink: #f5d9df;    /* petal */
+  --block-mint: #c9e6de;    /* seafoam */
+  --block-coral: #f6cdb7;   /* apricot */
+  --block-navy: #221c33;    /* plum */
+  --accent-magenta: #d64570; /* raspberry */
+  --semantic-success: #1c7c54;
 
   --r-xs: 2px; --r-sm: 6px; --r-md: 8px; --r-lg: 24px; --r-xl: 32px;
   --r-pill: 50px; --r-full: 9999px;

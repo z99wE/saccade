@@ -1,4 +1,4 @@
-// imagInativ client — benchmark browser + BYOK eval runner + leaderboard.
+// Saccade client — benchmark browser + BYOK eval runner + leaderboard.
 // API keys are used ONLY in the browser, directly against the provider.
 // Grading lives in /grader.mjs (shared with the node:test suite).
 
@@ -139,7 +139,7 @@ async function compositeTwo(dataUrlA, dataUrlB) {
   canvas.width = imgA.width + imgB.width + 8;
   canvas.height = Math.max(imgA.height, imgB.height);
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#fdfcfa';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(imgA, 0, 0);
   ctx.drawImage(imgB, imgA.width + 8, 0);
@@ -446,7 +446,7 @@ async function loadFloodWatch() {
         ? `${j.active_warnings} active flood warning${j.active_warnings === 1 ? '' : 's'} right now.`
         : 'No active flood warnings right now.';
     const states = (j.top_states || []).map((s) => `${s.state} (${s.warnings})`).join(' · ');
-    detail.textContent = `Sourced live from NOAA/NWS at ${new Date(j.updated).toISOString().slice(11, 16)} UTC · ${j.areas_affected} counties/areas affected${states ? ' · worst-hit: ' + states : ''}. This is the ground truth imagInativ benchmarks models against.`;
+    detail.textContent = `Sourced live from NOAA/NWS at ${new Date(j.updated).toISOString().slice(11, 16)} UTC · ${j.areas_affected} counties/areas affected${states ? ' · worst-hit: ' + states : ''}. This is the ground truth Saccade benchmarks models against.`;
     list.innerHTML = (j.top_states || [])
       .map((s) => `<span class="flood-chip">${escapeHtml(s.state)} — ${s.warnings}</span>`)
       .join('');

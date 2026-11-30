@@ -1,4 +1,4 @@
-// imagInativ grader — shared by the browser eval runner (public/app.js)
+// Saccade grader — shared by the browser eval runner (public/app.js)
 // and the node:test suite (tests/grader.test.mjs). Arithmetic only: no LLM
 // judges answers, ever.
 

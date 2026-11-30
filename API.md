@@ -1,7 +1,7 @@
-# imagInativ Public API
+# Saccade Public API
 
 Free, keyless (except where noted), no account. Base URL:
-`https://imaginativ.festiya.workers.dev`
+`https://saccade.festiya.workers.dev`
 
 ## POST /api/verify — VeriMask water mapping
 
@@ -9,7 +9,7 @@ Deterministic water-mapping for any PNG: minimal PNG decode → Otsu global
 threshold → water fraction. No model, no GPU, <1 ms CPU for a 256px tile.
 
 ```bash
-curl -X POST https://imaginativ.festiya.workers.dev/api/verify \
+curl -X POST https://saccade.festiya.workers.dev/api/verify \
   -H 'content-type: application/json' \
   -d "{\"image\":\"$(base64 -i tile.png)\"}"
 ```
@@ -34,13 +34,13 @@ Rate limit: 60 req/min/IP.
 Active NOAA/NWS Flood Warnings, no key, edge-cached 10 minutes.
 
 ```bash
-curl https://imaginativ.festiya.workers.dev/api/floods
+curl https://saccade.festiya.workers.dev/api/floods
 ```
 
 ## GET /api/runs — leaderboard
 
 ```bash
-curl 'https://imaginativ.festiya.workers.dev/api/runs?limit=50&offset=0'
+curl 'https://saccade.festiya.workers.dev/api/runs?limit=50&offset=0'
 ```
 
 Runs that submitted per-task responses carry `verified_total` /

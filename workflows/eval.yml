@@ -1,8 +1,8 @@
-# imagInativ eval gate — run the frozen 49-task benchmark in CI.
+# Saccade eval gate — run the frozen 49-task benchmark in CI.
 # Copy this file into your repo at .github/workflows/eval.yml and add
 # OPENAI_API_KEY as a repository secret. Fails the build when overall
 # accuracy drops below MIN_ACCURACY.
-name: imaginativ-eval
+name: saccade-eval
 on:
   push:
     branches: [main]

@@ -1,4 +1,4 @@
-// imagInativ — deterministic flood-task generator.
+// Saccade — deterministic flood-task generator.
 //
 // Generates synthetic SAR-like satellite scenes (256x256) where the water mask
 // is known BY CONSTRUCTION (geometry), then CROSS-CHECKS it against an

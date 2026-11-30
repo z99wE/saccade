@@ -1,4 +1,4 @@
--- imagInativ — eval run leaderboard (D1 / SQLite, free tier)
+-- Saccade — eval run leaderboard (D1 / SQLite, free tier)
 CREATE TABLE IF NOT EXISTS runs (
   id          TEXT PRIMARY KEY,
   provider    TEXT NOT NULL,
