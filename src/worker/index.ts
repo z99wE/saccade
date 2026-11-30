@@ -8,6 +8,8 @@
 //   Durable Objects / Turnstile — documented in README).
 // - Static security headers via public/_headers (CSP, nosniff, DENY framing).
 
+import { verifyPng } from '../engine/verimask.mjs';
+
 interface Env {
   DB: D1Database;
   AI: Ai;
@@ -144,6 +146,31 @@ export default {
             out?.choices?.[0]?.message?.content ??
             JSON.stringify(out);
       return json({ text });
+    }
+
+    // ---- POST /api/verify — VeriMask: deterministic water mapping (no model, no GPU) ----
+    if (url.pathname === '/api/verify' && req.method === 'POST') {
+      if (rateLimited(`verify:${clientIp(req)}`, 60, 60_000)) {
+        return json({ error: 'rate limit reached — retry in a minute' }, 429);
+      }
+      let body: any;
+      try {
+        body = await req.json();
+      } catch {
+        return json({ error: 'invalid json' }, 400);
+      }
+      const image = String(body.image ?? '');
+      const b64 = image.includes(',') ? image.split(',')[1] : image;
+      if (!b64 || b64.length > 4_000_000 || !/^[A-Za-z0-9+/=]+$/.test(b64)) {
+        return json({ error: 'PNG image required as base64 (max ~3MB)' }, 400);
+      }
+      try {
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const { width, height, threshold, water_fraction, unimodal, duration_ms } = await verifyPng(bytes);
+        return json({ width, height, threshold, water_fraction, unimodal, duration_ms });
+      } catch (err: any) {
+        return json({ error: String(err?.message ?? 'decode failed') }, 400);
+      }
     }
 
     return json({ error: 'not found' }, 404);

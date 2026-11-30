@@ -103,7 +103,6 @@ function pipelineFrames() {
 
 // ============================================================
 // providers
-// ============================================================
 const PROVIDERS = {
   openai: { label: 'OpenAI', defaultModel: 'gpt-4o-mini' },
   anthropic: { label: 'Anthropic', defaultModel: 'claude-3-5-sonnet-latest' },
@@ -365,6 +364,8 @@ function renderBenchmark() {
       </button>
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
+      <button type="button" class="btn btn-secondary btn-sm verify-btn" data-task="${t.id}">Verify with VeriMask</button>
+      <p class="a caption verify-out" data-out="${t.id}" hidden></p>
     </div>`
     )
     .join('');
@@ -376,6 +377,34 @@ function renderBenchmark() {
       const showingMask = img.getAttribute('src').endsWith('mask.png');
       img.setAttribute('src', showingMask ? task.images[0] : task.images[0].replace('.png', '.mask.png'));
       btn.setAttribute('aria-pressed', String(!showingMask));
+    });
+  });
+
+  grid.querySelectorAll('.verify-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const task = state.tasks.find((t) => t.id === btn.dataset.task);
+      const out = grid.querySelector(`[data-out="${task.id}"]`);
+      btn.disabled = true;
+      btn.textContent = 'Verifying…';
+      try {
+        const dataUrl = await fetchDataURL(task.images[0]);
+        const res = await fetch('/api/verify', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ image: dataUrl }),
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j?.error || `verify ${res.status}`);
+        const vmPct = (j.water_fraction * 100).toFixed(1);
+        out.textContent = `VERIMASK: ${vmPct}% water (thr ${j.threshold}, ${j.duration_ms}ms CPU) · REFERENCE: ${task.type === 'extent' ? task.answer + '%' : task.answer}`;
+        out.hidden = false;
+      } catch (err) {
+        out.textContent = `verify failed: ${String(err?.message || err)}`;
+        out.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Verify with VeriMask';
+      }
     });
   });
 }

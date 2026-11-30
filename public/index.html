@@ -154,7 +154,11 @@
     <h2 class="subhead">Every question. Every answer. In the open.</h2>
     <p class="body-sm">
       Click any image to flip between the scene and its verified ground-truth mask — the exact
-      thing a correct answer is graded against. This is what "auditable benchmark" means here.
+      thing a correct answer is graded against. Press <strong>Verify</strong> to run VeriMask:
+      a weight-free, deterministic water-mapping engine (Otsu thresholding — the classical-CV
+      family used for real SAR flood mapping) that recomputes the answer from pixels in a few
+      milliseconds of Worker CPU. No model, no GPU, no API cost — that is the referee no eval
+      set can argue with.
     </p>
     <div class="bench-controls" role="group" aria-label="Filter tasks by type">
       <button class="btn btn-secondary bench-filter active" data-filter="all" aria-pressed="true">All</button>
