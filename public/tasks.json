@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-11-30T18:24:47.286Z",
+  "generated_at": "2026-11-30T19:32:58.030Z",
   "seed": 20260512,
   "synthetic_count": 44,
-  "real_count": 5,
-  "count": 49,
+  "sentinel2_count": 5,
+  "isic2018_count": 31,
+  "count": 80,
   "tasks": [
     {
       "type": "detection",
@@ -746,6 +747,478 @@
         "tile": "S2A_45QYF_20240119_0_L2A",
         "date": "2024-01-19",
         "method": "ESA SCL block with water fraction < 0.5%"
+      }
+    },
+    {
+      "id": "t059",
+      "type": "triage",
+      "images": [
+        "/tasks/t059.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0024310",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t060",
+      "type": "triage",
+      "images": [
+        "/tasks/t060.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0025316",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t061",
+      "type": "triage",
+      "images": [
+        "/tasks/t061.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0026516",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t062",
+      "type": "triage",
+      "images": [
+        "/tasks/t062.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0027436",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t063",
+      "type": "triage",
+      "images": [
+        "/tasks/t063.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0028505",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t064",
+      "type": "triage",
+      "images": [
+        "/tasks/t064.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0029591",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t065",
+      "type": "triage",
+      "images": [
+        "/tasks/t065.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0030784",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t066",
+      "type": "triage",
+      "images": [
+        "/tasks/t066.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0032017",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t067",
+      "type": "triage",
+      "images": [
+        "/tasks/t067.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0032672",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t068",
+      "type": "triage",
+      "images": [
+        "/tasks/t068.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0033073",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t069",
+      "type": "triage",
+      "images": [
+        "/tasks/t069.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0033477",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t070",
+      "type": "triage",
+      "images": [
+        "/tasks/t070.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "yes",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0033901",
+        "dx": "melanoma",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t071",
+      "type": "triage",
+      "images": [
+        "/tasks/t071.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0024306",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t072",
+      "type": "triage",
+      "images": [
+        "/tasks/t072.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0025135",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t073",
+      "type": "triage",
+      "images": [
+        "/tasks/t073.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0025938",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t074",
+      "type": "triage",
+      "images": [
+        "/tasks/t074.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0026739",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t075",
+      "type": "triage",
+      "images": [
+        "/tasks/t075.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0027564",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t076",
+      "type": "triage",
+      "images": [
+        "/tasks/t076.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0028368",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t077",
+      "type": "triage",
+      "images": [
+        "/tasks/t077.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0029182",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t078",
+      "type": "triage",
+      "images": [
+        "/tasks/t078.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0030003",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t079",
+      "type": "triage",
+      "images": [
+        "/tasks/t079.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0030787",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t080",
+      "type": "triage",
+      "images": [
+        "/tasks/t080.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0031605",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t081",
+      "type": "triage",
+      "images": [
+        "/tasks/t081.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0032402",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t082",
+      "type": "triage",
+      "images": [
+        "/tasks/t082.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
+      "answer": "no",
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0033335",
+        "dx": "nevus (benign)",
+        "method": "ISIC 2018 challenge ground truth (dermatologist-curated labels)"
+      }
+    },
+    {
+      "id": "t083",
+      "type": "extent",
+      "images": [
+        "/tasks/t083.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 60.3,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0000000",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t084",
+      "type": "extent",
+      "images": [
+        "/tasks/t084.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 52,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0000379",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t085",
+      "type": "extent",
+      "images": [
+        "/tasks/t085.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 7.7,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0009869",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t086",
+      "type": "extent",
+      "images": [
+        "/tasks/t086.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 68.5,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0012417",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t087",
+      "type": "extent",
+      "images": [
+        "/tasks/t087.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 2.5,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0013340",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t088",
+      "type": "extent",
+      "images": [
+        "/tasks/t088.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 16.6,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0014211",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t089",
+      "type": "extent",
+      "images": [
+        "/tasks/t089.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 78.8,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0014963",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
       }
     }
   ]

@@ -4,7 +4,7 @@
 
 import { grade, summarize } from '/grader.mjs';
 
-const state = { tasks: [], filter: 'all' };
+const state = { tasks: [], filter: 'all', set: 'all', turnstileSiteKey: null, turnstileToken: null };
 const $ = (sel) => document.querySelector(sel);
 
 // ============================================================
@@ -273,7 +273,8 @@ async function runEval(e) {
   $('#run-progress').hidden = false;
   $('#results').hidden = true;
 
-  const tasks = provider === 'workers-ai' ? state.tasks.slice(0, 12) : state.tasks;
+  const allTasks = tasksForSet(state.set);
+  const tasks = provider === 'workers-ai' ? allTasks.slice(0, 12) : allTasks;
   const t0 = performance.now();
   const detail = new Array(tasks.length);
   let done = 0;
@@ -312,9 +313,10 @@ async function runEval(e) {
   // send per-task responses so the server can spot-verify extent answers with VeriMask
   const responses = detail.filter(Boolean).map((d) => ({ id: d.id, response: d.response }));
   try {
+    const orgKey = document.getElementById('orgkey')?.value.trim();
     await fetch('/api/runs', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...(orgKey ? { authorization: 'Bearer ' + orgKey } : {}) },
       body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration, responses }),
     });
     loadLeaderboard();
@@ -323,7 +325,7 @@ async function runEval(e) {
   running = false;
   abortRun = null;
   $('#run-btn').disabled = false;
-  $('#run-btn').textContent = 'Run all 44 tasks';
+  $('#run-btn').textContent = 'Run selected tasks';
 }
 
 const pct = (c, t) => (t ? (100 * c / t).toFixed(1) + '%' : '—');
@@ -354,16 +356,15 @@ function hideRunError() {
 // ============================================================
 function renderBenchmark() {
   const grid = $('#bench-grid');
-  const tasks = state.tasks.filter((t) => state.filter === 'all' || t.type === state.filter);
+  const tasks = tasksForSet(state.set).filter((t) => state.filter === 'all' || t.type === state.filter);
   grid.innerHTML = tasks
     .map(
       (t) => `
     <div class="bench-card">
       <div class="chip-row">
         <span class="task-chip">${t.type}</span>
-        ${t.meta?.source === 'sentinel-2'
-          ? `<span class="task-chip chip-real" title="Real Sentinel-2 pixels — reference mask from ESA's scene classification, cross-checked against MNDWI (Green−SWIR)">REAL · SENTINEL-2</span>`
-          : ''}
+        ${t.meta?.source === 'sentinel-2' ? `<span class="task-chip chip-real" title="Real Sentinel-2 pixels — reference mask from ESA's scene classification, cross-checked against MNDWI (Green−SWIR)">REAL · SENTINEL-2</span>` : ''}
+        ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real dermoscopy from the ISIC 2018 challenge archive (CC BY-NC 4.0) — expert-curated labels and masks">REAL · ISIC 2018</span>` : ''}
       </div>
       <button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
         aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
@@ -495,6 +496,96 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ============================================================
+// task-set selection (flood / derma / all)
+// ============================================================
+function tasksForSet(set) {
+  if (set === 'derma') return state.tasks.filter((t) => t.meta?.source === 'isic-2018');
+  if (set === 'flood') return state.tasks.filter((t) => t.meta?.source !== 'isic-2018');
+  return state.tasks;
+}
+
+// ============================================================
+// org workspaces (multi-tenancy) + Turnstile
+// ============================================================
+async function initOrgPanel() {
+  const form = $('#org-form');
+  if (!form) return;
+
+  // Turnstile: render only when the server has a site key configured
+  try {
+    const cfg = await (await fetch('/api/config')).json();
+    if (cfg.turnstile_site_key) {
+      state.turnstileSiteKey = cfg.turnstile_site_key;
+      $('#turnstile-row').hidden = false;
+      await new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+      if (window.turnstile?.render) {
+        window.turnstile.render('#turnstile-widget', {
+          sitekey: cfg.turnstile_site_key,
+          callback: (token) => { state.turnstileToken = token; },
+          'expired-callback': () => { state.turnstileToken = null; },
+        });
+      }
+    }
+  } catch { /* config is optional */ }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('#org-error');
+    err.hidden = true;
+    const name = $('#org-name').value.trim();
+    const email = $('#org-email').value.trim();
+    if (name.length < 2 || !email) {
+      err.textContent = 'Organization name and a valid owner email are required.';
+      err.hidden = false;
+      return;
+    }
+    if (state.turnstileSiteKey && !state.turnstileToken) {
+      err.textContent = 'Complete the human verification first.';
+      err.hidden = false;
+      return;
+    }
+    const btn = $('#org-btn');
+    btn.disabled = true;
+    btn.textContent = 'Creating…';
+    try {
+      const res = await fetch('/api/orgs', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, email, turnstile_token: state.turnstileToken }),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || `HTTP ${res.status}`);
+      $('#org-api-key').textContent = out.api_key;
+      $('#org-admin-code').textContent = out.admin_code;
+      $('#org-result').hidden = false;
+      form.querySelectorAll('input, button[type=submit]').forEach((el) => (el.disabled = el.type === 'submit'));
+    } catch (e2) {
+      err.textContent = String(e2?.message || e2);
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Create workspace';
+    }
+  });
+
+  form.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (el?.textContent) {
+        try { await navigator.clipboard.writeText(el.textContent); btn.textContent = 'Copied'; } catch { /* clipboard denied */ }
+      }
+    });
+  });
+}
+
+// ============================================================
 // init
 // ============================================================
 (async function init() {
@@ -507,4 +598,6 @@ const escapeHtml = (s) =>
   loadLeaderboard();
   loadFloodWatch();
   $('#run-form').addEventListener('submit', runEval);
+  $('#taskset').addEventListener('change', (e) => { state.set = e.target.value; renderBenchmark(); });
+  initOrgPanel();
 })();

@@ -4,7 +4,7 @@
 
 export function grade(task, response) {
   const text = String(response || '').toLowerCase();
-  if (task.type === 'detection') {
+  if (task.type === 'detection' || task.type === 'triage') {
     const m = text.match(/\b(yes|no)\b/);
     return m ? m[1] === task.answer : false;
   }
@@ -22,7 +22,7 @@ export function grade(task, response) {
 
 export function summarize(detail) {
   const byType = {};
-  for (const t of ['detection', 'extent', 'change']) {
+  for (const t of ['detection', 'extent', 'change', 'triage']) {
     const rows = detail.filter((d) => d.type === t);
     if (rows.length) byType[t] = { total: rows.length, correct: rows.filter((r) => r.ok).length };
   }

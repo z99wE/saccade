@@ -13,8 +13,9 @@ frontier-model inference runs in the user's browser with their own API key
 - `scripts/generate-tasks.mjs` — deterministic benchmark generator. Renders SAR-like
   256×256 scenes from seeded geometry (blobs/rivers), derives the water mask by
   construction, cross-checks it against a brightness-threshold classifier, and emits
-  49 tasks (44 synthetic: 20 detection · 14 extent · 10 change — plus 5 real
-  Sentinel-2 tasks: 2 extent · 3 detection) + ground-truth mask overlays.
+  80 tasks: 44 synthetic flood-vision (20 detection · 14 extent · 10 change),
+  5 real Sentinel-2 (2 extent · 3 detection), 31 healthcare dermoscopy from
+  ISIC 2018 (24 melanoma-triage · 7 expert-mask extent) + mask overlays.
   Real tasks are generated keylessly from Sentinel-2 L2A COGs on AWS Open Data
   (`scripts/fetch-sentinel2.mjs`): reference masks come from ESA's scene
   classification (SCL water class), cross-checked against MNDWI (Green−SWIR).

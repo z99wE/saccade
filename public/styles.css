@@ -253,6 +253,20 @@ img { max-width: 100%; display: block; }
 .bench-card .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .bench-card .chip-real { background: var(--block-mint); }
 .bench-card .src-note { color: var(--ink); opacity: 0.65; }
+
+/* ---------- healthcare + teams sections ---------- */
+.ascii-pipeline {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.35;
+  background: var(--canvas); border-radius: var(--r-md); padding: 16px;
+  overflow-x: auto; margin: 24px 0; white-space: pre;
+}
+.code-inline {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  background: var(--surface-soft); border-radius: var(--r-sm); padding: 2px 6px;
+  word-break: break-all;
+}
+#org-form { max-width: 560px; }
+#org-form .results { margin-top: 24px; }
 .bench-card .q { font-size: 14px; font-weight: 330; line-height: 1.4; }
 .bench-card .a { font-size: 13px; }
 .bench-card .a strong { font-weight: 540; }

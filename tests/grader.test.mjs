@@ -11,8 +11,7 @@ test('detection: exact word match', () => {
   assert.equal(grade(t, 'The image contains water, so yes'), true);
   assert.equal(grade(t, 'no'), false);
   assert.equal(grade(t, 'unsure'), false);
-  assert.equal(grade(t, ''), false);
-});
+  assert.equal(grade(t, ''), false);});
 
 test('detection: "no" inside a longer word must not match', () => {
   const t = { type: 'detection', answer: 'no' };
@@ -77,4 +76,28 @@ test('summarize: empty detail is safe', () => {
   const s = summarize([]);
   assert.equal(s.total, 0);
   assert.equal(s.accuracy, 0);
+});
+
+// ---------- triage (healthcare) ----------
+test('triage: grades melanoma yes/no like detection', () => {
+  const mel = { type: 'triage', answer: 'yes' };
+  const nv = { type: 'triage', answer: 'no' };
+  assert.equal(grade(mel, 'yes'), true);
+  assert.equal(grade(mel, 'Melanoma — so yes'), true);
+  assert.equal(grade(mel, 'no'), false);
+  assert.equal(grade(nv, 'no'), true);
+  assert.equal(grade(nv, 'This is a benign nevus, no'), true);
+  assert.equal(grade(nv, 'yes'), false);
+  assert.equal(grade(mel, ''), false);
+});
+
+test('summarize: includes triage in by_type', () => {
+  const s = summarize([
+    { type: 'triage', ok: true },
+    { type: 'triage', ok: false },
+    { type: 'extent', ok: true },
+  ]);
+  assert.deepEqual(s.byType.triage, { total: 2, correct: 1 });
+  assert.equal(s.total, 3);
+  assert.equal(s.correct, 2);
 });
