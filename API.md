@@ -1,70 +1,66 @@
-# Saccade Public API
+# Saccade API
 
-Free, keyless (except where noted), no account. Base URL:
-`https://saccade.festiya.workers.dev`
+Base: `https://saccade.festiya.workers.dev` · all endpoints JSON · no auth
+required for public reads (org keys optional, Bearer).
 
-## POST /api/verify — VeriMask water mapping
-
-Deterministic water-mapping for any PNG: minimal PNG decode → Otsu global
-threshold → water fraction. No model, no GPU, <1 ms CPU for a 256px tile.
+## POST /api/runs — store a completed eval run
 
 ```bash
-curl -X POST https://saccade.festiya.workers.dev/api/verify \
+curl -X POST https://saccade.festiya.workers.dev/api/runs \
   -H 'content-type: application/json' \
-  -d "{\"image\":\"$(base64 -i tile.png)\"}"
+  -d '{"provider":"OpenAI","model":"gpt-4o-mini","total":31,"correct":27,"by_type":{"triage":{"total":24,"correct":21},"extent":{"total":7,"correct":6}},"duration_ms":91000}'
 ```
 
-```json
-{
-  "width": 256, "height": 256,
-  "threshold": 70,
-  "water_fraction": 0.4494,
-  "unimodal": false,
-  "duration_ms": 0
-}
-```
+Validation: provider ∈ {OpenAI, Anthropic, Gemini, Workers AI (free baseline)};
+model ≤ 80 chars; 0 < total ≤ 1000; 0 ≤ correct ≤ total. Optional
+`Authorization: Bearer <org key>` scopes the run to that org (hidden from the
+public leaderboard). Rate limit: 20 req/min/IP. Returns `201 {ok, id, org}`.
 
-Semantics: water = pixels darker than the Otsu threshold (synthetic scenes render
-water darker than land, so the classifier is directly comparable to the
-constructed mask). `unimodal: true` means the image has no separable
-water/land classes — the engine reports 0 rather than inventing a threshold.
-Rate limit: 60 req/min/IP.
-
-
-## GET /api/runs — leaderboard
+## GET /api/runs — leaderboard (paginated)
 
 ```bash
 curl 'https://saccade.festiya.workers.dev/api/runs?limit=50&offset=0'
 ```
 
-Runs that submitted per-task responses carry `verified_total` /
-`verified_correct`: how many extent answers were spot-checked server-side
-against VeriMask and whether they matched.
+Returns public (non-org) runs, newest first: `{runs: [{id, provider, model,
+total, correct, by_type, duration_ms, created_at}], next_offset}`. With an org
+key, returns that org's runs instead (private). Limit ≤ 100.
 
-## CI: run the benchmark as a regression suite
+## POST /api/orgs — create a workspace
 
-Copy `workflows/eval.yml` into your repo, add `OPENAI_API_KEY` as a repo
-secret. The action runs the full 49-task set against your configured model on
-every push and fails if overall accuracy drops below `MIN_ACCURACY`.
+```bash
+curl -X POST https://saccade.festiya.workers.dev/api/orgs \
+  -H 'content-type: application/json' \
+  -d '{"name":"Acme Diagnostics","email":"you@company.com"}'
+```
 
-## Orgs (multi-tenancy)
+Returns `201 {api_key, admin_code}` — both shown exactly once, stored only as
+SHA-256 hashes. When Turnstile is configured on the deployment, a valid token
+is required. Rate limit: 5 req/hour/IP.
 
-- `POST /api/orgs` `{name, email, turnstile_token?}` — creates a workspace.
-  Returns `api_key` (sk_live_…) and `admin_code` ONCE; only SHA-256 hashes are stored.
-- `POST /api/orgs/:id/keys` `{admin_code, name}` — mint another API key.
-- `DELETE /api/orgs/:id/keys/:keyId` `{admin_code}` — revoke a key.
-- `GET /api/config` — `{turnstile_site_key}` (null until configured).
-- Runs: send `Authorization: Bearer sk_live_…` on `POST /api/runs` to tag the run
-  to the org. Org runs are excluded from the public leaderboard and visible only
-  with a valid org key. Turnstile is enforced when `TURNSTILE_SECRET` is set
-  (`wrangler secret put TURNSTILE_SECRET`; site key in `[vars]` as `TURNSTILE_SITE_KEY`).
+## POST /api/orgs/keys — mint a key (admin)
 
-## Healthcare tasks (ISIC 2018)
+Bearer: admin code. Body: `{label?}`. Returns a new org API key (shown once).
 
-`scripts/fetch-isic.mjs` — keyless, idempotent, downloads only the images it
-ships by range-reading the multi-GB ISIC archives (`scripts/lib/ziprange.mjs`,
-ZIP + ZIP64). Triage answers come from the challenge's dermatologist-curated
-ground truth; extent answers from expert segmentation masks. VeriMask
-spot-checks do not apply to healthcare tasks (their references cannot be
-re-derived from pixels); they are marked by `meta.source: "isic-2018"`.
-Data license: CC BY-NC 4.0 — non-commercial use only.
+## DELETE /api/orgs/keys — revoke a key (admin)
+
+Bearer: admin code. Body: `{key_id}`.
+
+## GET /api/config — public deployment config
+
+Returns `{turnstile_site_key?}` — the runner uses it to decide whether to
+render the Turnstile widget.
+
+## GET /tasks.json — the frozen task set
+
+Public static file: `{generated_at, seed, count, tasks: [{id, type, images,
+question, answer, tolerance?, meta}]}` — the same file the browser runner and
+`scripts/ci-eval.mjs` read. Answers are ISIC 2018 challenge ground truth
+(dermatologist-curated triage labels; expert segmentation masks for extent
+tasks). No endpoint re-derives answers: references are frozen, not computed.
+
+## Free baseline (no key)
+
+Select "Cloudflare Workers AI" in the runner — the Worker proxies the 31 tasks
+to a hosted open model under its own free-tier AI allocation. Same grading,
+same leaderboard.

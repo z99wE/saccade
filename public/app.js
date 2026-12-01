@@ -33,17 +33,17 @@ function playAscii(el, frames, intervalMs) {
 // ---- hero: the saccade — an eye jumping between fixations over a scene ----
 function sceneFrames() {
   const W = 38;
+  const caps = [
+    'LOADING DERMOSCOPY SLIDE 100%',
+    'SACCADE -> LESION BORDER',
+    'SACCADE -> PIGMENT NETWORK',
+    'TRIAGE: MELANOMA? -> GRADING',
+  ];
   const pupilAt = [
     '  ~o~          ',
     '      ~o~      ',
     '          ~o~  ',
     '      ~o~      ',
-  ];
-  const caps = [
-    'SCANNING SCENE ....... 100%',
-    'SACCADE -> FIXATION 1',
-    'SACCADE -> FIXATION 2',
-    'WATER MASK: 43.7%  VERIFIED',
   ];
   return caps.map((cap, i) => {
     const eye =
@@ -56,36 +56,25 @@ function sceneFrames() {
   });
 }
 
-// ---- method: satellite -> tiles -> mask -> verified task ----
+// ---- method: ISIC archive -> tasks -> BYOK model -> graded ----
 function pipelineFrames() {
-  const tiles =
-    '+----+----+----+----+\n' +
-    '|::::|    |::::|    |\n' +
-    '+----+----+----+----+\n' +
-    '|    |::::|    |::::|\n' +
-    '+----+----+----+----+';
-  const mask =
-    '  . . # # . . . .\n' +
-    '  . # # # # # . .\n' +
-    '  . . # # # . . .\n' +
-    '  . . . # . . . .\n' +
-    '  water: 23.4% of tile';
+  const lesion =
+    '   .-~~~~~~-.\n' +
+    '  /  o o o   \\ \n' +
+    ' |  o OOO o   |\n' +
+    '  \\  o o o   /\n' +
+    '   `-~~~~~~-\'';
   const qa =
-    '  Q: water extent?      -> 23.4%\n' +
-    '  Q: water present?     -> yes\n' +
-    '  Q: grew since Monday? -> increase\n' +
-    '  grading: arithmetic. no LLM judge.';
-  const sat =
-    '     .   *  .    *\n' +
-    '  *    ____   .\n' +
-    '   .--(    )--.     *\n' +
-    '  |    \\__/    |  .\n' +
-    '  * .  SAR SWATH  *  .';
+    '  Q: melanoma or benign? -> ?\n' +
+    '  Q: lesion coverage?    -> ?%\n' +
+    '  reference: dermatologist labels\n' +
+    '  + hand-drawn masks from ISIC 2018.\n' +
+    '  grading: exact match / +-tolerance.\n' +
+    '  no LLM judge.';
   return [
-    `[1/4 SATELLITE SWATH]\n\n${sat}\n\n  image source: seeded geometry`,
-    `[2/4 TILED SCENE]\n\n${tiles}\n\n  256px tiles, land + water classes`,
-    `[3/4 WATER MASK]\n\n${mask}\n\n  known BY CONSTRUCTION`,
-    `[4/4 VERIFIED TASKS]\n\n${qa}\n\n  cross-check: IoU >= 0.995`,
+    `[1/3 ISIC 2018 ARCHIVE]\n\n${lesion}\n\n  dermatologist-curated labels\n  + expert segmentation masks`,
+    `[2/3 FROZEN TASK SET]\n\n  31 tasks · 24 triage · 7 mask extents\n\n  shipped as static files —\n  same questions for every model`,
+    `[3/3 GRADED RUN]\n\n${qa}`,
   ];
 }
 
@@ -134,13 +123,6 @@ async function compositeTwo(dataUrlA, dataUrlB) {
   return canvas.toDataURL('image/png');
 }
 
-function questionFor(task, provider) {
-  if (task.type !== 'change' || provider !== 'workers-ai') return task.question;
-  return (
-    'The LEFT half and the RIGHT half of this image show the same area on two dates (a white divider separates them). ' +
-    'Did the water extent INCREASE, DECREASE, or stay roughly the SAME from left to right? Answer with exactly one word: increase, decrease, or same.'
-  );
-}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -161,7 +143,7 @@ async function withRetry(fn, tries = 3) {
 }
 
 async function askProvider(provider, apiKey, model, task) {
-  const question = questionFor(task, provider);
+  const question = task.question;
   const images = task.images.map(fetchDataURL);
 
   if (provider === 'openai') {
@@ -296,16 +278,14 @@ async function runEval(e) {
   const failures = detail.filter((r) => r && r.error);
   $('#results-note').textContent = failures.length
     ? `${failures.length} task(s) errored — first: ${failures[0].error}`
-    : `Graded in ${(duration / 1000).toFixed(1)}s against mask-derived references. Arithmetic, not opinion.`;
+    : `Graded in ${(duration / 1000).toFixed(1)}s against dermatologist labels and expert masks. Arithmetic, not opinion.`;
 
-  // send per-task responses so the server can spot-verify extent answers with VeriMask
-  const responses = detail.filter(Boolean).map((d) => ({ id: d.id, response: d.response }));
   try {
     const orgKey = document.getElementById('orgkey')?.value.trim();
     await fetch('/api/runs', {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...(orgKey ? { authorization: 'Bearer ' + orgKey } : {}) },
-      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration, responses }),
+      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration }),
     });
     loadLeaderboard();
   } catch { /* leaderboard storage is best-effort */ }
@@ -323,7 +303,7 @@ function resultRows(byType, total, correct) {
     `<tr><td>${label}</td><td class="${c / t >= 0.7 ? 'score-good' : c / t < 0.4 ? 'score-low' : ''}">${pct(c, t)}</td><td>${c}/${t}</td></tr>`;
   let html = `<tr><th scope="col">Capability</th><th scope="col">Accuracy</th><th scope="col">Correct</th></tr>`;
   html += `<tr><td><strong>Overall</strong></td><td>${pct(correct, total)}</td><td>${correct}/${total}</td></tr>`;
-  for (const t of ['detection', 'extent', 'change']) {
+  for (const t of ['triage', 'extent']) {
     const v = byType[t];
     if (v) html += row(t, v.correct, v.total);
   }
@@ -351,19 +331,15 @@ function renderBenchmark() {
     <div class="bench-card">
       <div class="chip-row">
         <span class="task-chip">${t.type}</span>
-        ${t.meta?.source === 'sentinel-2' ? `<span class="task-chip chip-real" title="Real Sentinel-2 pixels — reference mask from ESA's scene classification, cross-checked against MNDWI (Green−SWIR)">REAL · SENTINEL-2</span>` : ''}
         ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real dermoscopy from the ISIC 2018 challenge archive (CC BY-NC 4.0) — expert-curated labels and masks">REAL · ISIC 2018</span>` : ''}
       </div>
       <button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
         aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
-        <img src="${t.images[0]}" alt="${t.meta?.source === 'sentinel-2' ? 'Real Sentinel-2 satellite scene' : 'Synthetic satellite scene'} for ${t.type} task ${t.id}" loading="lazy">
+        <img src="${t.images[0]}" alt="Dermoscopy image for ${t.type} task ${t.id}" loading="lazy">
       </button>
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
-      ${t.meta?.source === 'sentinel-2'
-        ? `<p class="a caption src-note">ESA SCL water reference${t.meta.mask_iou != null ? ` · MNDWI cross-check IoU ${t.meta.mask_iou}` : ''} · ${t.meta.date ?? ''}</p>`
-        : `<button type="button" class="btn btn-secondary btn-sm verify-btn" data-task="${t.id}">Verify with VeriMask</button>
-      <p class="a caption verify-out" data-out="${t.id}" hidden></p>`}
+      <p class="a caption src-note">ISIC 2018 · CC BY-NC 4.0 · dermatologist-curated reference</p>
     </div>`
     )
     .join('');
@@ -378,33 +354,6 @@ function renderBenchmark() {
     });
   });
 
-  grid.querySelectorAll('.verify-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const task = state.tasks.find((t) => t.id === btn.dataset.task);
-      const out = grid.querySelector(`[data-out="${task.id}"]`);
-      btn.disabled = true;
-      btn.textContent = 'Verifying…';
-      try {
-        const dataUrl = await fetchDataURL(task.images[0]);
-        const res = await fetch('/api/verify', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ image: dataUrl }),
-        });
-        const j = await res.json();
-        if (!res.ok) throw new Error(j?.error || `verify ${res.status}`);
-        const vmPct = (j.water_fraction * 100).toFixed(1);
-        out.textContent = `VERIMASK: ${vmPct}% water (thr ${j.threshold}, ${j.duration_ms}ms CPU) · REFERENCE: ${task.type === 'extent' ? task.answer + '%' : task.answer}`;
-        out.hidden = false;
-      } catch (err) {
-        out.textContent = `verify failed: ${String(err?.message || err)}`;
-        out.hidden = false;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Verify with VeriMask';
-      }
-    });
-  });
 }
 
 document.querySelectorAll('.bench-filter').forEach((btn) => {
@@ -429,7 +378,7 @@ async function loadLeaderboard() {
     const res = await fetch('/api/runs?limit=50');
     const { runs } = await res.json();
     if (!runs.length) {
-      body.innerHTML = '<tr><td colspan="7" class="body-sm">No runs yet — be the first: run your model above.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" class="body-sm">No runs yet — be the first: run your model above.</td></tr>';
       return;
     }
     const sorted = [...runs].sort((a, b) => b.correct / b.total - a.correct / a.total);
@@ -437,22 +386,18 @@ async function loadLeaderboard() {
       .map((r) => {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
         const overall = (100 * r.correct) / r.total;
-        const verified = r.verified_total > 0
-          ? ` <span class="verify-badge ${r.verified_correct === r.verified_total ? 'ok' : 'bad'}" title="Spot-checked server-side against VeriMask">${r.verified_correct === r.verified_total ? '✓ VeriMask-verified' : '✗ failed spot-check'}</span>`
-          : '';
         return `<tr>
-          <td><strong>${escapeHtml(r.model)}</strong>${verified}</td>
+          <td><strong>${escapeHtml(r.model)}</strong></td>
           <td>${escapeHtml(r.provider)}</td>
           <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
-          <td>${pct(bt.detection?.correct, bt.detection?.total)}</td>
+          <td>${pct(bt.triage?.correct, bt.triage?.total)}</td>
           <td>${pct(bt.extent?.correct, bt.extent?.total)}</td>
-          <td>${pct(bt.change?.correct, bt.change?.total)}</td>
           <td class="body-sm">${new Date(r.created_at).toISOString().slice(0, 16).replace('T', ' ')}</td>
         </tr>`;
       })
       .join('');
   } catch {
-    body.innerHTML = '<tr><td colspan="7" class="body-sm">Leaderboard unavailable right now.</td></tr>';
+    body.innerHTML = '<tr><td colspan="6" class="body-sm">Leaderboard unavailable right now.</td></tr>';
   }
 }
 
@@ -460,11 +405,11 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ============================================================
-// task-set selection (synthetic / derma / all)
+// task-set selection (triage / mask-extent / all)
 // ============================================================
 function tasksForSet(set) {
-  if (set === 'derma') return state.tasks.filter((t) => t.meta?.source === 'isic-2018');
-  if (set === 'synthetic') return state.tasks.filter((t) => t.meta?.source !== 'isic-2018');
+  if (set === 'derma') return state.tasks.filter((t) => t.type === 'triage');
+  if (set === 'mask') return state.tasks.filter((t) => t.type === 'extent');
   return state.tasks;
 }
 

@@ -1,18 +1,13 @@
-// Saccade Worker — leaderboard API + VeriMask verification + free baseline.
+// Saccade Worker — leaderboard API + free baseline.
 //
 // Frontier-model evals run IN THE USER'S BROWSER with their own key (BYOK):
-// keys never touch our servers. The Worker stores results — and *trust-tests*
-// them: submitted runs are spot-checked against VeriMask, the deterministic
-// water-mapping engine, with re-derived answers cached in D1 so repeated
-// verification costs O(1) lookups (stays inside free-tier CPU limits).
+// keys never touch our servers. The Worker stores submitted runs, scopes
+// them per-organization, and serves the leaderboard.
 //
 // Security posture (free-tier honest):
 // - Strict allowlist validation on every input; parameterized SQL only.
 // - Best-effort in-memory rate limiting per isolate (Turnstile/DO = prod path).
 // - Static security headers via public/_headers (CSP, nosniff, DENY framing).
-
-import { verifyPng } from '../engine/verimask.mjs';
-
 interface Env {
   DB: D1Database;
   AI: Ai;
@@ -98,32 +93,11 @@ async function loadTasks(env: Env): Promise<Map<string, Task>> {
   return taskCache;
 }
 
-// VeriMask answer for an extent task — computed once per task, cached in D1.
-// Spot-checks stay inside the free-tier CPU budget: first submissions compute
-// a couple of answers, every later run is a lookup.
-async function verimaskAnswer(env: Env, task: Task): Promise<number | null> {
-  const hit = await env.DB.prepare(
-    'SELECT water_fraction FROM verimask_cache WHERE task_id = ?'
-  ).bind(task.id).first<{ water_fraction: number }>();
-  if (hit) return hit.water_fraction;
-  try {
-    const imgRes = await env.ASSETS.fetch(new URL(task.images[0], 'https://local'));
-    const buf = new Uint8Array(await imgRes.arrayBuffer());
-    const { threshold, water_fraction } = await verifyPng(buf);
-    await env.DB.prepare(
-      'INSERT OR IGNORE INTO verimask_cache (task_id, threshold, water_fraction, computed_at) VALUES (?, ?, ?, ?)'
-    ).bind(task.id, threshold, water_fraction, new Date().toISOString()).run();
-    return water_fraction;
-  } catch {
-    return null;
-  }
-}
-
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
 
-    // ---- POST /api/runs — store a completed eval run (spot-verified) ----
+    // ---- POST /api/runs — store a completed eval run ----
     if (url.pathname === '/api/runs' && req.method === 'POST') {
       if (rateLimited(`runs:${clientIp(req)}`, 20, 60_000)) {
         return json({ error: 'too many submissions, slow down' }, 429);
@@ -153,44 +127,14 @@ export default {
         return json({ error: 'invalid run payload' }, 400);
       }
 
-      // ---- spot-verification: claimed extent answers vs VeriMask ----
-      // Sample at most 2 tasks per submission (CPU budget); answers cached in D1.
-      let verifiedTotal: number | null = null;
-      let verifiedCorrect: number | null = null;
-      const responses = Array.isArray(body.responses) ? body.responses.slice(0, 100) : [];
-      if (responses.length) {
-        const tasks = await loadTasks(env);
-        const extentResponses = responses
-          .filter((r: any) => r && typeof r.id === 'string' && typeof r.response === 'string')
-          // VeriMask (Otsu water mapping) applies to SYNTHETIC tasks only.
-          // Sentinel-2 tasks are SCL-graded; ISIC tasks are expert-mask-graded —
-          // their references can't be re-derived from pixels here.
-          .filter((r: any) => tasks.get(r.id)?.type === 'extent' && !tasks.get(r.id)?.meta?.source)
-          .slice(0, 2);
-        if (extentResponses.length) {
-          verifiedTotal = extentResponses.length;
-          verifiedCorrect = 0;
-          for (const r of extentResponses) {
-            const task = tasks.get(r.id);
-            const vm = await verimaskAnswer(env, task!);
-            if (vm === null) continue;
-            const claimed = parseFloat(String(r.response).match(/-?\d+(\.\d+)?/)?.[0] ?? 'NaN');
-            const refPct = +(vm * 100).toFixed(1);
-            if (Number.isFinite(claimed) && Math.abs(claimed - refPct) <= (task!.tolerance ?? 8)) {
-              verifiedCorrect++;
-            }
-          }
-        }
-      }
-
       const id = crypto.randomUUID();
       const orgId = await orgFromRequest(req, env); // null = public submission
       await env.DB.prepare(
         'INSERT INTO runs (id, provider, model, total, correct, by_type, duration_ms, created_at, verified_total, verified_correct, org_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
       )
-        .bind(id, provider, model, total, correct, JSON.stringify(byType), Number.isFinite(duration) ? Math.min(duration, 3_600_000) : null, new Date().toISOString(), verifiedTotal, verifiedCorrect, orgId)
+        .bind(id, provider, model, total, correct, JSON.stringify(byType), Number.isFinite(duration) ? Math.min(duration, 3_600_000) : null, new Date().toISOString(), null, null, orgId)
         .run();
-      return json({ ok: true, id, verified_total: verifiedTotal, verified_correct: verifiedCorrect, org: orgId }, 201);
+      return json({ ok: true, id, org: orgId }, 201);
     }
 
     // ---- GET /api/runs — leaderboard (paginated; org key scopes to that org) ----
@@ -339,31 +283,6 @@ export default {
             out?.choices?.[0]?.message?.content ??
             JSON.stringify(out);
       return json({ text });
-    }
-
-    // ---- POST /api/verify — VeriMask: deterministic water mapping (no model, no GPU) ----
-    if (url.pathname === '/api/verify' && req.method === 'POST') {
-      if (rateLimited(`verify:${clientIp(req)}`, 60, 60_000)) {
-        return json({ error: 'rate limit reached — retry in a minute' }, 429);
-      }
-      let body: any;
-      try {
-        body = await req.json();
-      } catch {
-        return json({ error: 'invalid json' }, 400);
-      }
-      const image = String(body.image ?? '');
-      const b64 = image.includes(',') ? image.split(',')[1] : image;
-      if (!b64 || b64.length > 4_000_000 || !/^[A-Za-z0-9+/=]+$/.test(b64)) {
-        return json({ error: 'PNG image required as base64 (max ~3MB)' }, 400);
-      }
-      try {
-        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-        const { width, height, threshold, water_fraction, unimodal, duration_ms } = await verifyPng(bytes);
-        return json({ width, height, threshold, water_fraction, unimodal, duration_ms });
-      } catch (err: any) {
-        return json({ error: String(err?.message ?? 'decode failed') }, 400);
-      }
     }
 
     return json({ error: 'not found' }, 404);
