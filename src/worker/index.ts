@@ -108,7 +108,7 @@ export default {
       } catch {
         return json({ error: 'invalid json' }, 400);
       }
-      const PROVIDERS = new Set(['OpenAI', 'Anthropic', 'Gemini', 'Workers AI (free baseline)', 'Custom (OpenAI-compatible)']);
+      const PROVIDERS = new Set(['OpenAI', 'Anthropic', 'Gemini', 'Workers AI (free baseline)', 'Custom (OpenAI-compatible)', 'Mistral']);
       const provider = String(body.provider ?? '').slice(0, 40);
       const model = String(body.model ?? '').replace(/[^\w.\-/:@ ]/g, '').slice(0, 80);
       const total = Number(body.total);

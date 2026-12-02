@@ -120,6 +120,7 @@ const PROVIDERS = {
   anthropic: { label: 'Anthropic', defaultModel: 'claude-3-5-sonnet-latest' },
   gemini: { label: 'Gemini', defaultModel: 'gemini-2.0-flash' },
   'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
+  mistral: { label: 'Mistral', defaultModel: 'pixtral-12b-2409' },
   custom: { label: 'Custom (OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
 };
 
@@ -268,6 +269,21 @@ async function askProvider(provider, apiKey, model, task) {
       const j = await res.json();
       if (!res.ok) throw new Error(j?.error?.message || `Gemini ${res.status}`);
       return j.candidates[0].content.parts[0].text;
+    });
+  }
+
+  if (provider === 'mistral') {
+    const content = [{ type: 'text', text: question }];
+    for (const d of await Promise.all(images)) content.push({ type: 'image_url', image_url: { url: d } });
+    return withRetry(async () => {
+      const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 20 }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.message || `Mistral ${res.status}`);
+      return j.choices[0].message.content;
     });
   }
 
