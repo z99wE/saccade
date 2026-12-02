@@ -97,6 +97,62 @@
     </div>
   </section>
 
+
+  <section class="color-block block-oat" id="how">
+    <p class="eyebrow">How it works</p>
+    <h2 class="subhead">Show an AI a mole. Grade its answer. Publish the score.</h2>
+    <p class="body-lg">
+      No account, no install, no credit card. You bring the AI model's key —
+      Saccade brings the exam, the answer sheet, and the red pen.
+    </p>
+    <div class="method-grid">
+      <div class="method-step">
+        <span class="caption">STEP 1 · PICK AN EXAM</span>
+        <p class="body-sm">Choose the certified 232-task exam — or draw 50 fresh, never-before-seen lesion puzzles from a space of 100,000. Every picture looks like the photographs a dermatologist actually studies.</p>
+      </div>
+      <div class="method-step">
+        <span class="caption">STEP 2 · THE MODEL TAKES IT</span>
+        <p class="body-sm">Each image and question goes straight from your browser to the model you chose. Is this mole cancerous or benign? What share of the photo does the lesion cover? One clear answer, every time.</p>
+      </div>
+      <div class="method-step">
+        <span class="caption">STEP 3 · GRADED AGAINST TRUTH</span>
+        <p class="body-sm">Every answer is checked against ground truth that was fixed long ago: doctors' confirmed diagnoses for the real photos, exact geometry for the synthetic ones. No AI grades another AI. Arithmetic does.</p>
+      </div>
+      <div class="method-step">
+        <span class="caption">STEP 4 · YOU SEE EVERYTHING</span>
+        <p class="body-sm">A per-skill report card in seconds: where the model is reliable, where it over-calls cancer, where it can't measure. Publish it to the public leaderboard, or keep it private to your team.</p>
+      </div>
+    </div>
+    <pre class="ascii ascii-dark" id="ascii-how" aria-label="Animated flow: image to model to grade to report" role="img"></pre>
+    <div class="how-audience">
+      <h3 class="card-title">Who is this for?</h3>
+      <div class="method-grid">
+        <div class="method-step">
+          <span class="caption">CLINICS &amp; HEALTH AI TEAMS</span>
+          <p class="body-sm">Before a triage model goes near a patient photo, watch it fail here — privately, cheaply, on a fixed exam you can re-run after every model update.</p>
+        </div>
+        <div class="method-step">
+          <span class="caption">MODEL BUILDERS</span>
+          <p class="body-sm">A frozen, public exam for vision models. Ship a new version, run the same 232 tasks, and show the delta — regression-proof evidence, not vibes.</p>
+        </div>
+        <div class="method-step">
+          <span class="caption">RESEARCHERS &amp; STUDENTS</span>
+          <p class="body-sm">100,000 generated cases with exact answers, plus real expert-graded images — a ready-made lab for studying what vision models actually understand.</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption why-this">
+      Why an exam with fixed answers at all? Because "can the model see?" is only answerable
+      against pictures whose right answer nobody has to guess — generated with exact ground
+      truth, or diagnosed by doctors years before the question was written. That is the
+      whole point: generate the evidence, freeze it, and let any model sit the same exam.
+    </p>
+    <div class="bench-controls">
+      <a class="btn btn-primary" href="#run">Sit your model down for the exam</a>
+      <a class="btn btn-secondary" href="#benchmark">Browse every question first</a>
+    </div>
+  </section>
+
   <section class="color-block block-lime" id="method">
     <p class="eyebrow">Method</p>
     <h2 class="subhead">The answer existed before the question did.</h2>
@@ -108,7 +164,7 @@
         </div>
         <div class="method-step">
           <span class="caption">02 · FREEZE</span>
-          <p class="body-sm">The certified slice — the first 200 unambiguous synthetic tasks plus 31 expert-graded clinical ones — is frozen: same images, same questions, same answers for every model, forever. Scores are comparable across time and across labs.</p>
+          <p class="body-sm">The certified slice — the first 200 unambiguous synthetic tasks plus 32 expert-graded clinical ones — is frozen: same images, same questions, same answers for every model, forever. Scores are comparable across time and across labs.</p>
         </div>
         <div class="method-step">
           <span class="caption">03 · CALIBRATE</span>
@@ -158,7 +214,7 @@
       <div class="run-row">
         <label class="caption" for="taskset">Task set</label>
         <select id="taskset" class="text-input">
-          <option value="all">Certified slice — 231 tasks (200 synthetic + 31 clinical)</option>
+          <option value="all">Certified slice — 232 tasks (200 synthetic + 32 clinical)</option>
           <option value="synthetic">Synthetic dermoscopy — certified 200</option>
           <option value="derma">Real clinical dermoscopy (31)</option>
           <option value="practice">Practice — 50 fresh synthetic tasks</option>
@@ -208,7 +264,7 @@
       A GP photographs a lesion. An AI model pre-screens it before anyone sees a specialist.
       A model that over-calls melanoma floods dermatology clinics for months. One that
       under-calls it sends someone home to die. Both errors are measurable — but only against
-      expert references. Our clinical set ships <strong>31 tasks built from hospital-grade
+      expert references. Our clinical set ships <strong>32 tasks built from hospital-grade
       dermoscopy images</strong>: each diagnosis was confirmed by board-certified
       dermatologists, and each lesion boundary was traced by hand for research-grade
       ground truth. Triage is graded against those confirmed diagnoses; lesion-coverage
@@ -262,7 +318,7 @@
 
   <section class="section" id="leaderboard">
     <h2 class="headline">Leaderboard</h2>
-    <p class="body">Community-submitted runs across the 231-task certified slice. Same set, same grading, any model with an API key.</p>
+    <p class="body">Community-submitted runs across the 232-task certified slice. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
       <table class="results-table" id="leaderboard-table">
         <thead>
@@ -283,7 +339,7 @@
       </div>
       <div>
         <span class="caption">Eval</span>
-        <a href="#benchmark" class="body-sm">Frozen set — 31 tasks</a>
+        <a href="#benchmark" class="body-sm">Frozen set — 232 tasks</a>
         <a href="#healthcare" class="body-sm">Healthcare: triage evals</a>
         <a href="#teams" class="body-sm">Team workspaces</a>
         <a href="#leaderboard" class="body-sm">Leaderboard</a>

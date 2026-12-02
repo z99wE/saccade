@@ -79,6 +79,40 @@ function pipelineFrames() {
   ];
 }
 
+// ---- how-it-works: lesion photo -> model -> grade -> report ----
+function howFrames() {
+  const lesion =
+    '   .-~~~~~~-.\n' +
+    '  /  o o o   \\ \n' +
+    ' |  o OOO o   |\n' +
+    '  \\  o o o   /\n' +
+    '   \`-~~~~~~-\'';
+  const model =
+    '  [ YOUR MODEL ]\n' +
+    '  \  seeing?  /\n' +
+    '   \_________/\n' +
+    '  answer: "yes"\n' +
+    '  key stays in browser';
+  const grade =
+    '  REFERENCE: doctors\' confirmed\n' +
+    '  diagnosis, fixed years ago\n' +
+    '  YOUR ANSWER:  yes\n' +
+    '  GRADE: correct ✓\n' +
+    '  (no AI grades an AI)';
+  const report =
+    '  TRIAGE   ████████░░  84%\n' +
+    '  EXTENT   ██████░░░░  61%\n' +
+    '  BORDER   ████░░░░░░  43%\n' +
+    '  over-calls cancer on\n' +
+    '  small pale lesions';
+  return [
+    `[1/4 THE PHOTO]\n\n${lesion}\n\n  real clinical image,\n  or generated with exact geometry`,
+    `[2/4 THE MODEL]\n\n${model}\n\n  your key, your chosen model,\n  one clear answer per task`,
+    `[3/4 THE GRADING]\n\n${grade}\n\n  arithmetic against frozen truth`,
+    `[4/4 THE REPORT CARD]\n\n${report}\n\n  publish it, or keep it private`,
+  ];
+}
+
 // ============================================================
 // providers
 const PROVIDERS = {
@@ -388,10 +422,12 @@ function renderBenchmark() {
       </div>
       ${t.meta?.source === 'synthetic'
         ? `<div class="syn-thumb" data-syn="${t.seed}" data-family="${t.family}"><canvas width="256" height="256"></canvas></div>`
-        : `<button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
-        aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
-        <img src="${t.images[0]}" alt="Dermoscopy image for ${t.type} task ${t.id}" loading="lazy">
-      </button>`}
+        : t.type === 'extent'
+        ? `<button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
+        aria-label="Task ${t.id} (${t.type}): toggle expert-drawn ground-truth mask overlay">
+        <img src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy">
+      </button>`
+        : `<img class="static-img" src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy">`}
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
       <p class="a caption src-note">Clinical dermoscopy · dermatologist-confirmed reference</p>
@@ -551,6 +587,7 @@ async function initOrgPanel() {
 // ============================================================
 (async function init() {
   playAscii($('#ascii-hero'), sceneFrames(), 900);
+  playAscii($('#ascii-how'), howFrames(), 1400);
   playAscii($('#ascii-method'), pipelineFrames(), 1700);
   const res = await fetch('/tasks.json');
   const data = await res.json();

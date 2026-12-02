@@ -81,7 +81,7 @@ function maskTo512(mask, w, h) {
 
 // minimal PNG *decoder* for the 1-bit mask PNGs (grayscale/1-bit) — we reuse
 // the verimask decoder, which handles this
-import { decodePng as decodeMaskPng } from '../src/engine/verimask.mjs';
+import { decodePng as decodeMaskPng } from './lib/decodepng.mjs';
 
 async function main() {
   mkdirSync(TASKS_DIR, { recursive: true });

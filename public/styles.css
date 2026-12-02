@@ -222,6 +222,11 @@ section, header.hero { scroll-margin-top: 72px; }
 .block-navy { background: var(--block-navy); color: var(--inverse-ink); }
 .block-coral { background: var(--block-coral); }
 .block-mint { background: var(--block-mint); }
+.block-oat { background: var(--block-cream); }
+.how-audience { margin-top: var(--space-lg, 24px); }
+.how-audience .method-grid { margin-top: 16px; }
+.why-this { margin-top: 24px; max-width: 720px; opacity: 0.85; }
+.static-img { display: block; width: 100%; border-radius: 8px; cursor: default; }
 .verify-badge {
   font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.4px;
   border-radius: var(--r-full); padding: 2px 8px; margin-left: 8px; white-space: nowrap;

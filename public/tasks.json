@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-30T21:48:07.740Z",
+  "generated_at": "2026-12-02T03:11:52.850Z",
   "seed": 20260512,
-  "synthetic_count": 44,
+  "synthetic_count": 0,
   "sentinel2_count": 0,
-  "isic2018_count": 31,
-  "count": 31,
+  "isic2018_count": 32,
+  "count": 32,
   "tasks": [
     {
-      "id": "t054",
+      "id": "t001",
       "type": "triage",
       "images": [
-        "/tasks/t054.png"
+        "/tasks/t001.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -22,10 +22,10 @@
       }
     },
     {
-      "id": "t055",
+      "id": "t002",
       "type": "triage",
       "images": [
-        "/tasks/t055.png"
+        "/tasks/t002.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -37,10 +37,10 @@
       }
     },
     {
-      "id": "t056",
+      "id": "t003",
       "type": "triage",
       "images": [
-        "/tasks/t056.png"
+        "/tasks/t003.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -52,10 +52,10 @@
       }
     },
     {
-      "id": "t057",
+      "id": "t004",
       "type": "triage",
       "images": [
-        "/tasks/t057.png"
+        "/tasks/t004.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -67,10 +67,10 @@
       }
     },
     {
-      "id": "t058",
+      "id": "t005",
       "type": "triage",
       "images": [
-        "/tasks/t058.png"
+        "/tasks/t005.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -82,10 +82,10 @@
       }
     },
     {
-      "id": "t059",
+      "id": "t006",
       "type": "triage",
       "images": [
-        "/tasks/t059.png"
+        "/tasks/t006.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -97,10 +97,10 @@
       }
     },
     {
-      "id": "t060",
+      "id": "t007",
       "type": "triage",
       "images": [
-        "/tasks/t060.png"
+        "/tasks/t007.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -112,10 +112,10 @@
       }
     },
     {
-      "id": "t061",
+      "id": "t008",
       "type": "triage",
       "images": [
-        "/tasks/t061.png"
+        "/tasks/t008.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -127,10 +127,10 @@
       }
     },
     {
-      "id": "t062",
+      "id": "t009",
       "type": "triage",
       "images": [
-        "/tasks/t062.png"
+        "/tasks/t009.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -142,10 +142,10 @@
       }
     },
     {
-      "id": "t063",
+      "id": "t010",
       "type": "triage",
       "images": [
-        "/tasks/t063.png"
+        "/tasks/t010.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -157,10 +157,10 @@
       }
     },
     {
-      "id": "t064",
+      "id": "t011",
       "type": "triage",
       "images": [
-        "/tasks/t064.png"
+        "/tasks/t011.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -172,10 +172,10 @@
       }
     },
     {
-      "id": "t065",
+      "id": "t012",
       "type": "triage",
       "images": [
-        "/tasks/t065.png"
+        "/tasks/t012.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "yes",
@@ -187,10 +187,10 @@
       }
     },
     {
-      "id": "t066",
+      "id": "t013",
       "type": "triage",
       "images": [
-        "/tasks/t066.png"
+        "/tasks/t013.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -202,10 +202,10 @@
       }
     },
     {
-      "id": "t067",
+      "id": "t014",
       "type": "triage",
       "images": [
-        "/tasks/t067.png"
+        "/tasks/t014.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -217,10 +217,10 @@
       }
     },
     {
-      "id": "t068",
+      "id": "t015",
       "type": "triage",
       "images": [
-        "/tasks/t068.png"
+        "/tasks/t015.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -232,10 +232,10 @@
       }
     },
     {
-      "id": "t069",
+      "id": "t016",
       "type": "triage",
       "images": [
-        "/tasks/t069.png"
+        "/tasks/t016.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -247,10 +247,10 @@
       }
     },
     {
-      "id": "t070",
+      "id": "t017",
       "type": "triage",
       "images": [
-        "/tasks/t070.png"
+        "/tasks/t017.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -262,10 +262,10 @@
       }
     },
     {
-      "id": "t071",
+      "id": "t018",
       "type": "triage",
       "images": [
-        "/tasks/t071.png"
+        "/tasks/t018.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -277,10 +277,10 @@
       }
     },
     {
-      "id": "t072",
+      "id": "t019",
       "type": "triage",
       "images": [
-        "/tasks/t072.png"
+        "/tasks/t019.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -292,10 +292,10 @@
       }
     },
     {
-      "id": "t073",
+      "id": "t020",
       "type": "triage",
       "images": [
-        "/tasks/t073.png"
+        "/tasks/t020.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -307,10 +307,10 @@
       }
     },
     {
-      "id": "t074",
+      "id": "t021",
       "type": "triage",
       "images": [
-        "/tasks/t074.png"
+        "/tasks/t021.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -322,10 +322,10 @@
       }
     },
     {
-      "id": "t075",
+      "id": "t022",
       "type": "triage",
       "images": [
-        "/tasks/t075.png"
+        "/tasks/t022.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -337,10 +337,10 @@
       }
     },
     {
-      "id": "t076",
+      "id": "t023",
       "type": "triage",
       "images": [
-        "/tasks/t076.png"
+        "/tasks/t023.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -352,10 +352,10 @@
       }
     },
     {
-      "id": "t077",
+      "id": "t024",
       "type": "triage",
       "images": [
-        "/tasks/t077.png"
+        "/tasks/t024.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.",
       "answer": "no",
@@ -367,10 +367,10 @@
       }
     },
     {
-      "id": "t078",
+      "id": "t025",
       "type": "extent",
       "images": [
-        "/tasks/t078.png"
+        "/tasks/t025.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 60.3,
@@ -383,10 +383,10 @@
       }
     },
     {
-      "id": "t079",
+      "id": "t026",
       "type": "extent",
       "images": [
-        "/tasks/t079.png"
+        "/tasks/t026.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 52,
@@ -399,10 +399,10 @@
       }
     },
     {
-      "id": "t080",
+      "id": "t027",
       "type": "extent",
       "images": [
-        "/tasks/t080.png"
+        "/tasks/t027.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 7.7,
@@ -415,10 +415,10 @@
       }
     },
     {
-      "id": "t081",
+      "id": "t028",
       "type": "extent",
       "images": [
-        "/tasks/t081.png"
+        "/tasks/t028.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 38.1,
@@ -431,10 +431,10 @@
       }
     },
     {
-      "id": "t082",
+      "id": "t029",
       "type": "extent",
       "images": [
-        "/tasks/t082.png"
+        "/tasks/t029.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 68.5,
@@ -447,10 +447,10 @@
       }
     },
     {
-      "id": "t083",
+      "id": "t030",
       "type": "extent",
       "images": [
-        "/tasks/t083.png"
+        "/tasks/t030.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 2.5,
@@ -463,10 +463,26 @@
       }
     },
     {
-      "id": "t084",
+      "id": "t031",
       "type": "extent",
       "images": [
-        "/tasks/t084.png"
+        "/tasks/t031.png"
+      ],
+      "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
+      "answer": 16.6,
+      "tolerance": 10,
+      "meta": {
+        "source": "isic-2018",
+        "isic_id": "ISIC_0014211",
+        "dx": "melanoma",
+        "method": "Expert lesion segmentation mask (ISIC 2018 Task 1 ground truth)"
+      }
+    },
+    {
+      "id": "t032",
+      "type": "extent",
+      "images": [
+        "/tasks/t032.png"
       ],
       "question": "This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a single number only (0-100), no other text.",
       "answer": 78.8,
