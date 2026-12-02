@@ -11,33 +11,33 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#run">Skip to eval runner</a>
+  <a class="skip-link" href="#/run">Skip to eval runner</a>
 
   <nav class="top-nav" aria-label="Main">
     <a class="wordmark" href="#top">sacc<span class="wordmark-jump">a</span>de<span class="wordmark-dot" aria-hidden="true"></span></a>
     <div class="nav-links">
-      <a href="#problem">Problem</a>
-      <a href="#method">Method</a>
-      <a href="#benchmark">Benchmark</a>
-      <a href="#leaderboard">Leaderboard</a>
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/how" data-nav="how">How it works</a>
+      <a href="#/benchmark" data-nav="benchmark">Benchmark</a>
+      <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
     </div>
-    <a class="btn btn-primary nav-cta" href="#run">Test your model</a>
+    <a class="btn btn-primary nav-cta" href="#/run" data-nav="run">Test your model</a>
     <details class="nav-menu">
       <summary class="btn-icon" aria-label="Open menu" role="button">
         <span class="menu-bars" aria-hidden="true"></span>
       </summary>
       <div class="nav-menu-sheet">
-        <a href="#problem">Problem</a>
-        <a href="#method">Method</a>
-        <a href="#benchmark">Benchmark</a>
-        <a href="#healthcare">Healthcare</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a class="btn btn-primary" href="#run">Test your model</a>
+        <a href="#/home">Home</a>
+        <a href="#/how">How it works</a>
+        <a href="#/benchmark">Benchmark</a>
+        <a href="#/leaderboard">Leaderboard</a>
+        <a href="#/run">Run an eval</a>
+        <a class="btn btn-primary" href="#/run">Test your model</a>
       </div>
     </details>
   </nav>
 
-  <header class="hero" id="top">
+  <header class="hero" id="top" data-page="home">
     <p class="eyebrow">Vision evals · medical imaging · free forever</p>
     <div class="hero-split">
       <div>
@@ -49,26 +49,26 @@
           A model that misreads a mole fails here, not in a clinic.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#run">Test your model — free</a>
-          <a class="btn btn-secondary" href="#method">How answers are proven</a>
+          <a class="btn btn-primary" href="#/run">Test your model — free</a>
+          <a class="btn btn-secondary" href="#/how">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
           <span class="caption">100,000-TASK SYNTHETIC SPACE · 200-TASK CERTIFIED SLICE · 31 EXPERT-GRADED CLINICAL TASKS</span>
-          <a class="btn btn-magenta" href="#benchmark">See the tasks</a>
+          <a class="btn btn-magenta" href="#/benchmark">See the tasks</a>
         </div>
       </div>
       <pre class="ascii" id="ascii-hero" aria-label="Animated scene: an eye saccading across a dermoscopy slide" role="img"></pre>
     </div>
   </header>
 
-  <div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-strip" data-page="home" aria-hidden="true">
     <div class="marquee-track">
       <span>EVERY ANSWER PROVEN BEFORE THE QUESTION&nbsp;·&nbsp;NO JUDGE, NO OPINION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;CLINICAL + SYNTHETIC EVIDENCE&nbsp;·&nbsp;</span>
       <span>EVERY ANSWER PROVEN BEFORE THE QUESTION&nbsp;·&nbsp;NO JUDGE, NO OPINION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;CLINICAL + SYNTHETIC EVIDENCE&nbsp;·&nbsp;</span>
     </div>
   </div>
 
-  <section class="section" id="problem">
+  <section class="section" id="problem" data-page="home">
     <h2 class="headline">The problem this solves</h2>
     <p class="body">
       Two teams have the same blind spot: <strong>clinical teams</strong> evaluating AI
@@ -97,7 +97,7 @@
   </section>
 
 
-  <section class="color-block block-oat" id="how">
+  <section class="color-block block-oat" id="how" data-page="how">
     <p class="eyebrow">How it works</p>
     <h2 class="subhead">Show an AI a mole. Grade its answer. Publish the score.</h2>
     <p class="body-lg">
@@ -147,12 +147,12 @@
       whole point: generate the evidence, freeze it, and let any model sit the same exam.
     </p>
     <div class="bench-controls">
-      <a class="btn btn-primary" href="#run">Sit your model down for the exam</a>
-      <a class="btn btn-secondary" href="#benchmark">Browse every question first</a>
+      <a class="btn btn-primary" href="#/run">Sit your model down for the exam</a>
+      <a class="btn btn-secondary" href="#/benchmark">Browse every question first</a>
     </div>
   </section>
 
-  <section class="color-block block-lime" id="method">
+  <section class="color-block block-lime" id="method" data-page="how">
     <p class="eyebrow">Method</p>
     <h2 class="subhead">The answer existed before the question did.</h2>
     <div class="method-split">
@@ -179,7 +179,7 @@
   </section>
 
 
-  <section class="color-block block-navy" id="run">
+  <section class="color-block block-navy" id="run" data-page="run">
     <p class="eyebrow eyebrow-inverse">Run evals</p>
     <h2 class="subhead subhead-inverse">Bring a key. We bring the proof.</h2>
     <p class="body-sm run-sub">
@@ -239,7 +239,7 @@
     <p class="caption run-error" id="run-error" hidden role="alert"></p>
   </section>
 
-  <section class="color-block block-coral" id="benchmark">
+  <section class="color-block block-coral" id="benchmark" data-page="benchmark">
     <p class="eyebrow">Open benchmark</p>
     <h2 class="subhead">Every question. Every answer. In the open.</h2>
     <p class="body-sm">
@@ -260,7 +260,7 @@
     <div class="bench-grid" id="bench-grid"></div>
   </section>
 
-  <section class="color-block block-mint" id="healthcare">
+  <section class="color-block block-mint" id="healthcare" data-page="how">
     <p class="eyebrow">Healthcare</p>
     <h2 class="subhead">Skin cancer is where a model's eyesight matters most.</h2>
     <p class="body-sm">
@@ -306,12 +306,13 @@
       "blind to border irregularity, which is the cue that catches early melanoma."
     </p>
     <div class="bench-controls">
-      <a class="btn btn-primary" href="#run">Test your model on triage</a>
-      <a class="btn btn-secondary" href="#benchmark">See the tasks</a>
+      <a class="btn btn-primary" href="#/run">Test your model on triage</a>
+      <a class="btn btn-secondary" href="#/benchmark">See the tasks</a>
     </div>
   </section>
+</div>
 
-  <section class="section" id="teams">
+<section class="color-block block-navy" id="run" data-page="run">
     <h2 class="headline">For teams: workspaces with their own keys</h2>
     <p class="body">
       Create an org, get an API key, tag every eval run to your workspace. Org runs are
@@ -343,7 +344,7 @@
     </form>
   </section>
 
-  <section class="section" id="leaderboard">
+  <section class="section" id="leaderboard" data-page="leaderboard">
     <h2 class="headline">Leaderboard</h2>
     <p class="body">Community-submitted runs across the 232-task certified slice. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
@@ -366,17 +367,17 @@
       </div>
       <div>
         <span class="caption">Eval</span>
-        <a href="#benchmark" class="body-sm">Frozen set — 232 tasks</a>
-        <a href="#healthcare" class="body-sm">Healthcare: triage evals</a>
+        <a href="#/benchmark" class="body-sm">Frozen set — 232 tasks</a>
+        <a href="#/how" class="body-sm">Healthcare: triage evals</a>
         <a href="#teams" class="body-sm">Team workspaces</a>
-        <a href="#leaderboard" class="body-sm">Leaderboard</a>
-        <a href="#run" class="body-sm">Test your model</a>
+        <a href="#/leaderboard" class="body-sm">Leaderboard</a>
+        <a href="#/run" class="body-sm">Test your model</a>
       </div>
       <div>
         <span class="caption">Method</span>
-        <a href="#method" class="body-sm">Expert-drawn masks</a>
-        <a href="#method" class="body-sm">Frozen set</a>
-        <a href="#method" class="body-sm">Calibration mix</a>
+        <a href="#/how" class="body-sm">Expert-drawn masks</a>
+        <a href="#/how" class="body-sm">Frozen set</a>
+        <a href="#/how" class="body-sm">Calibration mix</a>
       </div>
       <div>
         <span class="caption">Principles</span>

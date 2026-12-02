@@ -5,6 +5,28 @@
 import { grade, summarize } from '/grader.mjs';
 import { certifiedSlice, taskFor, paramsFor, metricsFor, drawScene } from '/synthetic.mjs';
 
+
+// ============================================================
+// router — separate views, not one long page
+// ============================================================
+const PAGES = ['home', 'how', 'benchmark', 'run', 'leaderboard'];
+function currentPage() {
+  const m = location.hash.match(/^#\/([a-z]+)/);
+  return m && PAGES.includes(m[1]) ? m[1] : 'home';
+}
+function applyRoute() {
+  const page = currentPage();
+  document.querySelectorAll('[data-page]').forEach((el) => {
+    el.hidden = el.dataset.page !== page;
+  });
+  document.querySelectorAll('[data-nav]').forEach((aEl) => {
+    aEl.classList.toggle('active', aEl.dataset.nav === page);
+  });
+  document.querySelectorAll('.nav-menu').forEach((d) => { d.open = false; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', applyRoute);
+
 const state = { tasks: [], filter: 'all', set: 'derma', turnstileSiteKey: null, turnstileToken: null };
 const $ = (sel) => document.querySelector(sel);
 
@@ -519,7 +541,7 @@ function renderBenchmark() {
         ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real clinical dermoscopy — diagnosis confirmed by dermatologists, lesion boundary traced by hand for ground truth">REAL · CLINICAL</span>` : ''}
       </div>
       ${t.meta?.source === 'synthetic'
-        ? `<div class="syn-thumb" data-syn="${t.seed}" data-family="${t.family}"><canvas width="256" height="256"></canvas></div>`
+        ? `<div class="syn-placeholder"><span class="caption">SYNTHETIC TASK · NO IMAGE PREVIEW</span></div>`
         : t.type === 'extent'
         ? `<button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
         aria-label="Task ${t.id} (${t.type}): toggle expert-drawn ground-truth mask overlay">
@@ -540,11 +562,6 @@ function renderBenchmark() {
     note.textContent = `Showing ${shown.length} of ${tasks.length} tasks — select a narrower set or filter to see the rest.`;
     grid.after(note);
   }
-
-  grid.querySelectorAll('.syn-thumb').forEach((el) => {
-    const p = paramsFor(Number(el.dataset.syn));
-    drawScene(el.querySelector('canvas'), p, metricsFor(p));
-  });
 
   grid.querySelectorAll('.mask-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -692,6 +709,7 @@ async function initOrgPanel() {
 // init
 // ============================================================
 (async function init() {
+  applyRoute();
   playAscii($('#ascii-hero'), sceneFrames(), 900);
   playAscii($('#ascii-how'), howFrames(), 1400);
   playAscii($('#ascii-method'), pipelineFrames(), 1700);

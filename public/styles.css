@@ -371,3 +371,14 @@ section, header.hero { scroll-margin-top: 72px; }
 .footer-grid > div { display: flex; flex-direction: column; gap: var(--s-sm); align-items: flex-start; }
 .footer-grid a { color: var(--ink); text-decoration: none; }
 .footer-grid a:hover { text-decoration: underline; }
+
+/* ---------- multi-view router ---------- */
+.page-enter { animation: pageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.nav-links a.active, .nav-cta.active { text-decoration: underline; text-underline-offset: 6px; }
+.syn-placeholder {
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  background: var(--surface-soft); border: 1px dashed var(--hairline);
+  border-radius: var(--r-sm); color: var(--ink); opacity: 0.7;
+}
+[hidden] { display: none !important; }
