@@ -313,6 +313,10 @@ section, header.hero { scroll-margin-top: 72px; }
   border-radius: var(--r-sm); overflow: hidden;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.bench-card img, .bench-card .mask-toggle img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+  background: var(--surface-soft);
+}
 .bench-card:hover img { transform: scale(1.045); }
 .bench-card .syn-thumb canvas { display: block; width: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .bench-card:hover .syn-thumb canvas { transform: scale(1.045); }

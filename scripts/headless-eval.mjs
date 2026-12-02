@@ -144,7 +144,7 @@ function askOpenAICompat(base) {
     for (const b64 of imgs) content.push({ type: 'image_url', image_url: { url: dataUrl(Buffer.from(b64, 'base64')) } });
     const res = await fetch(`${base}/chat/completions`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}`, 'user-agent': 'Mozilla/5.0 (compatible; saccade-eval/1.0)' },
       body: JSON.stringify({ model: conf.model, messages: [{ role: 'user', content }], max_tokens: 20 }),
       signal: AbortSignal.timeout(120000),
     });

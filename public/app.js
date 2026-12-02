@@ -5,7 +5,7 @@
 import { grade, summarize } from '/grader.mjs';
 import { certifiedSlice, taskFor, paramsFor, metricsFor, drawScene } from '/synthetic.mjs';
 
-const state = { tasks: [], filter: 'all', set: 'all', turnstileSiteKey: null, turnstileToken: null };
+const state = { tasks: [], filter: 'all', set: 'derma', turnstileSiteKey: null, turnstileToken: null };
 const $ = (sel) => document.querySelector(sel);
 
 // ============================================================
@@ -167,7 +167,7 @@ const PROVIDERS = {
   gemini: { label: 'Gemini', defaultModel: 'gemini-2.0-flash' },
   'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
   mistral: { label: 'Mistral', defaultModel: 'pixtral-12b-2409' },
-  custom: { label: 'Custom (OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
+  custom: { label: 'Custom (Groq / NVIDIA NIM / OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
 };
 
 // ---- synthetic task space: 100,000 seeds × 5 families; certified slice for
@@ -201,7 +201,8 @@ function tasksForSet(set) {
   if (set === 'derma') return isic;
   if (set === 'synthetic') return CERTIFIED_SYNTH;
   if (set === 'practice') return practiceSynthetic(50);
-  return [...CERTIFIED_SYNTH, ...isic]; // 'all' = certified slice + ISIC
+  if (set === 'all') return [...CERTIFIED_SYNTH, ...isic];
+  return isic; // default view: the real clinical dataset
 }
 
 const dataUrlCache = new Map();
@@ -507,7 +508,9 @@ function hideRunError() {
 function renderBenchmark() {
   const grid = $('#bench-grid');
   const tasks = tasksForSet(state.set).filter((t) => state.filter === 'all' || t.type === state.filter);
-  grid.innerHTML = tasks
+  const MAX_CARDS = 60;
+  const shown = tasks.slice(0, MAX_CARDS);
+  grid.innerHTML = shown
     .map(
       (t) => `
     <div class="bench-card">
@@ -529,6 +532,14 @@ function renderBenchmark() {
     </div>`
     )
     .join('');
+
+  if (tasks.length > shown.length) {
+    const note = document.createElement('p');
+    note.className = 'caption';
+    note.style.marginTop = '16px';
+    note.textContent = `Showing ${shown.length} of ${tasks.length} tasks — select a narrower set or filter to see the rest.`;
+    grid.after(note);
+  }
 
   grid.querySelectorAll('.syn-thumb').forEach((el) => {
     const p = paramsFor(Number(el.dataset.syn));

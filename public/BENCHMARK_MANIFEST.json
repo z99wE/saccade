@@ -1,6 +1,6 @@
 {
   "benchmark_version": "1.0.0",
-  "generated_at": "2026-12-02T11:00:49.210Z",
+  "generated_at": "2026-12-02T18:04:29.840Z",
   "certified_slice": {
     "synthetic": 200,
     "clinical": 32,
@@ -14,8 +14,8 @@
     }
   },
   "tasks_sha256": "b64d6fc6ab75ddc94fe377a7b608e4c3e157fec2bf9b9dd98c3754be49c83645",
-  "grader_sha256": "ef43cfb7b88d1f2513c82b51e0fad06fb53209dbe4aecde5ec4dfe9c52dcce95",
-  "generator_sha256": "b6c0f8063e85c62dfe51c2715a5eba8502c8ed0934abd98c79dfc46971ef032e",
+  "grader_sha256": "3bb6de07fa942e1d826836757bb90be41b4bde84f926a8f082516b1f2bb1f9e8",
+  "generator_sha256": "370068dbf55e7f08ae38f522a21f34fe187cceadea2e0e97ff7cc6f15d01270e",
   "synthetic_regen_command": "node scripts/render-synthetic-dataset.mjs",
   "notes": "Certified synthetic slice: first 200 unambiguous tasks, family = seed % 5, seeds ascending from 1. Re-derivable from public/synthetic.mjs alone."
 }
