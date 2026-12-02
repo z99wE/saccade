@@ -1,0 +1,21 @@
+{
+  "benchmark_version": "1.0.0",
+  "generated_at": "2026-12-02T11:00:49.210Z",
+  "certified_slice": {
+    "synthetic": 200,
+    "clinical": 32,
+    "total": 232
+  },
+  "grading": {
+    "method": "exact-word + tolerance arithmetic",
+    "tolerance": {
+      "synthetic_extent": 5,
+      "clinical_extent": 10
+    }
+  },
+  "tasks_sha256": "b64d6fc6ab75ddc94fe377a7b608e4c3e157fec2bf9b9dd98c3754be49c83645",
+  "grader_sha256": "ef43cfb7b88d1f2513c82b51e0fad06fb53209dbe4aecde5ec4dfe9c52dcce95",
+  "generator_sha256": "b6c0f8063e85c62dfe51c2715a5eba8502c8ed0934abd98c79dfc46971ef032e",
+  "synthetic_regen_command": "node scripts/render-synthetic-dataset.mjs",
+  "notes": "Certified synthetic slice: first 200 unambiguous tasks, family = seed % 5, seeds ascending from 1. Re-derivable from public/synthetic.mjs alone."
+}

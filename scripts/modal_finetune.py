@@ -25,11 +25,16 @@ app = modal.App("saccade-finetune")
 volume = modal.Volume.from_name("saccade-finetune", create_if_missing=True)
 texture_vol = modal.Volume.from_name("saccade-texture", create_if_missing=True)
 
-N_TRAIN = 6000
-N_EVAL = 240
+N_TRAIN = 4000
+N_EVAL = 240  # textured too — the grader needs them; small extra cost
 EPOCHS = 2
 BASE_MODEL = "Qwen/Qwen2-VL-2B-Instruct"
-SDXL_INPAINT = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
+# FLUX.1-schnell: Apache-2.0 — fully commercial-usable, high quality at 1-4 steps.
+# We run img2img at low strength, then HARD-COMPOSITE: FLUX pixels are kept only
+# INSIDE the (dilated) ground-truth lesion mask; everything outside stays the
+# exact render. Boundary geometry is preserved bit-for-bit, so labels stay exact.
+FLUX_MODEL = "black-forest-labs/FLUX.1-schnell"
+TEXTURE_STRENGTH = 0.4
 
 TEXTURE_PROMPT = (
     "clinical dermoscopy photograph of a pigmented skin lesion on human skin, "
@@ -80,10 +85,10 @@ def texture_chunk(chunk_idx: int, total: int):
     import numpy as np
     from PIL import Image
     import torch
-    from diffusers import StableDiffusionXLInpaintPipeline
+    from diffusers import FluxImg2ImgPipeline
 
-    pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
-        SDXL_INPAINT, torch_dtype=torch.float16, variant="fp16",
+    pipe = FluxImg2ImgPipeline.from_pretrained(
+        FLUX_MODEL, torch_dtype=torch.bfloat16,
     ).to("cuda")
     pipe.set_progress_bar_config(disable=True)
 
