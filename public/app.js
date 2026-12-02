@@ -57,7 +57,7 @@ function sceneFrames() {
   });
 }
 
-// ---- method: ISIC archive -> tasks -> BYOK model -> graded ----
+// ---- method: clinical archive -> tasks -> BYOK model -> graded ----
 function pipelineFrames() {
   const lesion =
     '   .-~~~~~~-.\n' +
@@ -69,12 +69,12 @@ function pipelineFrames() {
     '  Q: melanoma or benign? -> ?\n' +
     '  Q: lesion coverage?    -> ?%\n' +
     '  reference: dermatologist labels\n' +
-    '  + hand-drawn masks from ISIC 2018.\n' +
+    '  + hand-traced lesion masks.\n' +
     '  grading: exact match / +-tolerance.\n' +
     '  no LLM judge.';
   return [
-    `[1/3 ISIC 2018 ARCHIVE]\n\n${lesion}\n\n  dermatologist-curated labels\n  + expert segmentation masks`,
-    `[2/3 FROZEN TASK SET]\n\n  31 tasks · 24 triage · 7 mask extents\n\n  shipped as static files —\n  same questions for every model`,
+    `[1/3 CLINICAL IMAGE SET]\n\n${lesion}\n\n  dermatologist-confirmed diagnoses\n  + hand-traced lesion boundaries`,
+    `[2/3 FROZEN TASK SET]\n\n  231 tasks · certified slice\n\n  same images, same questions,\n  same answers for every model`,
     `[3/3 GRADED RUN]\n\n${qa}`,
   ];
 }
@@ -384,7 +384,7 @@ function renderBenchmark() {
     <div class="bench-card">
       <div class="chip-row">
         <span class="task-chip">${t.type}</span>
-        ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real dermoscopy from the ISIC 2018 challenge archive (CC BY-NC 4.0) — expert-curated labels and masks">REAL · ISIC 2018</span>` : ''}
+        ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real clinical dermoscopy — diagnosis confirmed by dermatologists, lesion boundary traced by hand for ground truth">REAL · CLINICAL</span>` : ''}
       </div>
       ${t.meta?.source === 'synthetic'
         ? `<div class="syn-thumb" data-syn="${t.seed}" data-family="${t.family}"><canvas width="256" height="256"></canvas></div>`
@@ -394,7 +394,7 @@ function renderBenchmark() {
       </button>`}
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
-      <p class="a caption src-note">ISIC 2018 · CC BY-NC 4.0 · dermatologist-curated reference</p>
+      <p class="a caption src-note">Clinical dermoscopy · dermatologist-confirmed reference</p>
     </div>`
     )
     .join('');

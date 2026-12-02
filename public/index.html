@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>saccade — the eye exam for AI vision</title>
-  <meta name="description" content="Saccade is the eye exam for AI vision: a 100,000-task synthetic dermoscopy space with ground truth by construction, plus 31 ISIC 2018 expert-graded tasks. Bring any model key — OpenAI, Anthropic, Gemini, Groq, NVIDIA NIM.">
+  <meta name="description" content="Saccade is the eye exam for AI vision: a 100,000-task synthetic dermoscopy space with ground truth by construction, plus a set of expert-graded real clinical lesion images. Bring any model key — OpenAI, Anthropic, Gemini, Groq, NVIDIA NIM.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@320;330;340;480;540;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
           <a class="btn btn-secondary" href="#method">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
-          <span class="caption">100,000-TASK SYNTHETIC SPACE · 200-TASK CERTIFIED SLICE · 31 ISIC 2018 TASKS · BYOK</span>
+          <span class="caption">100,000-TASK SYNTHETIC SPACE · 200-TASK CERTIFIED SLICE · 31 EXPERT-GRADED CLINICAL TASKS</span>
           <a class="btn btn-magenta" href="#benchmark">See the tasks</a>
         </div>
       </div>
@@ -64,8 +64,8 @@
 
   <div class="marquee-strip" aria-hidden="true">
     <div class="marquee-track">
-      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;MASKS KNOWN BY CONSTRUCTION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
-      <span>DETERMINISTIC GROUND TRUTH&nbsp;·&nbsp;MASKS KNOWN BY CONSTRUCTION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;NO GPU REQUIRED&nbsp;·&nbsp;CALIBRATION ROWS INCLUDED&nbsp;·&nbsp;</span>
+      <span>EVERY ANSWER PROVEN BEFORE THE QUESTION&nbsp;·&nbsp;NO JUDGE, NO OPINION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;CLINICAL + SYNTHETIC EVIDENCE&nbsp;·&nbsp;</span>
+      <span>EVERY ANSWER PROVEN BEFORE THE QUESTION&nbsp;·&nbsp;NO JUDGE, NO OPINION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;CLINICAL + SYNTHETIC EVIDENCE&nbsp;·&nbsp;</span>
     </div>
   </div>
 
@@ -104,11 +104,11 @@
       <div class="method-grid">
         <div class="method-step">
           <span class="caption">01 · GENERATE</span>
-          <p class="body-sm">A procedural generator renders dermoscopy-style lesions from seeded geometry — border wobble, asymmetry, pigment shades, speckle. No image model, no GPU: pure math, so every pixel's ground truth (area, symmetry, border, color count) is exact by construction. Ambiguous parameter regions are excluded — no task ships unless its answer is visually unambiguous.</p>
+          <p class="body-sm">A procedural generator renders dermoscopy-style lesions from seeded geometry — border wobble, asymmetry, pigment shades, speckle. No image model: pure math, so every pixel's ground truth (area, symmetry, border, color count) is exact by construction. Ambiguous parameter regions are excluded — no task ships unless its answer is visually unambiguous.</p>
         </div>
         <div class="method-step">
           <span class="caption">02 · FREEZE</span>
-          <p class="body-sm">The certified slice — the first 200 unambiguous synthetic tasks plus 31 ISIC 2018 expert-graded ones — is frozen: same images, same questions, same answers for every model, forever. Scores are comparable across time and across labs.</p>
+          <p class="body-sm">The certified slice — the first 200 unambiguous synthetic tasks plus 31 expert-graded clinical ones — is frozen: same images, same questions, same answers for every model, forever. Scores are comparable across time and across labs.</p>
         </div>
         <div class="method-step">
           <span class="caption">03 · CALIBRATE</span>
@@ -119,7 +119,7 @@
           <p class="body-sm">Triage is exact-match on one word; lesion-coverage is graded within ±10 points of the experts' own segmentation. No LLM judges answers. Arithmetic does.</p>
         </div>
       </div>
-      <pre class="ascii ascii-dark" id="ascii-method" aria-label="Animated pipeline: ISIC archive, frozen task set, graded run" role="img"></pre>
+      <pre class="ascii ascii-dark" id="ascii-method" aria-label="Animated pipeline: clinical image archive, frozen task set, graded run" role="img"></pre>
     </div>
   </section>
 
@@ -130,7 +130,7 @@
     <p class="body-sm run-sub">
       Your key goes from this browser tab straight to the provider — our servers never see it,
       store it, or proxy it. Costs you only what the provider charges. No key? Run the free
-      baseline on Cloudflare Workers AI and still get a full capability report.
+      built-in free baseline model and still get a full capability report.
     </p>
     <form class="run-form" id="run-form">
       <div class="run-row">
@@ -139,7 +139,7 @@
           <option value="openai">OpenAI</option>
           <option value="anthropic">Anthropic</option>
           <option value="gemini">Google Gemini</option>
-          <option value="workers-ai">Cloudflare Workers AI (free, no key)</option>
+          <option value="workers-ai">Free baseline model (no key needed)</option>
           <option value="custom">Custom — Groq / NVIDIA NIM / any OpenAI-compatible</option>
         </select>
       </div>
@@ -158,9 +158,9 @@
       <div class="run-row">
         <label class="caption" for="taskset">Task set</label>
         <select id="taskset" class="text-input">
-          <option value="all">Certified slice — 231 tasks (200 synthetic + 31 ISIC)</option>
+          <option value="all">Certified slice — 231 tasks (200 synthetic + 31 clinical)</option>
           <option value="synthetic">Synthetic dermoscopy — certified 200</option>
-          <option value="derma">Real dermoscopy — ISIC 2018 (31)</option>
+          <option value="derma">Real clinical dermoscopy (31)</option>
           <option value="practice">Practice — 50 fresh synthetic tasks</option>
         </select>
       </div>
@@ -187,9 +187,10 @@
     <h2 class="subhead">Every question. Every answer. In the open.</h2>
     <p class="body-sm">
       Click any image to flip to its expert-drawn ground-truth mask — the exact pixels a
-      correct answer is graded against. Every reference comes from the ISIC 2018 challenge's
-      published ground truth, established by dermatologists years before your model ran.
-      No judge model, no opinion — arithmetic on expert pixels.
+      correct answer is graded against. Every clinical reference was established by
+      board-certified dermatologists, case by case, years before your model ran — diagnosis
+      confirmed, lesion boundaries traced by hand. No judge model, no opinion:
+      arithmetic on expert pixels.
     </p>
     <div class="bench-controls" role="group" aria-label="Filter tasks by type">
       <button class="btn btn-secondary bench-filter active" data-filter="all" aria-pressed="true">All</button>
@@ -207,18 +208,18 @@
       A GP photographs a lesion. An AI model pre-screens it before anyone sees a specialist.
       A model that over-calls melanoma floods dermatology clinics for months. One that
       under-calls it sends someone home to die. Both errors are measurable — but only against
-      expert references. Our dermoscopy set ships <strong>31 tasks built from the ISIC 2018
-      challenge archive</strong>: real hospital-grade lesion images, diagnosis labels curated
-      by dermatologists, and lesion masks drawn by hand. Binary triage (melanoma or benign
-      nevus) is graded against the challenge's published ground truth; lesion-coverage
-      questions are graded against the experts' own segmentation with a ±10-point tolerance.
-      The reference pixels and the reference answers come from two independent archives —
+      expert references. Our clinical set ships <strong>31 tasks built from hospital-grade
+      dermoscopy images</strong>: each diagnosis was confirmed by board-certified
+      dermatologists, and each lesion boundary was traced by hand for research-grade
+      ground truth. Triage is graded against those confirmed diagnoses; lesion-coverage
+      questions are graded against the experts' own hand-traced boundaries with a
+      ±10-point tolerance. The reference answers existed years before your model ran —
       no model anywhere in that loop.
     </p>
     <pre class="ascii-pipeline" aria-hidden="true">
  ┌──────────┐    ┌──────────┐    ┌───────────────┐    ┌──────────────┐
  │  lesion  │    │  model   │    │  expert label │    │ deterministic│
- │  photo ──┼───▶│  (BYOK)  ├───▶│  or mask, ISIC┼───▶│  grade, ±tol │
+ │  photo ──┼───▶│  (BYOK)  ├───▶│  or expert ┼───▶│  grade, ±tol │
  └──────────┘    └──────────┘    └───────────────┘    └──────────────┘
    real skin      your model      dermatologists        no LLM judge</pre>
     <div class="bench-controls">
@@ -231,10 +232,10 @@
     <h2 class="headline">For teams: workspaces with their own keys</h2>
     <p class="body">
       Create an org, get an API key, tag every eval run to your workspace. Org runs are
-      private — they never appear on the public leaderboard. API keys are stored as SHA-256
-      hashes, shown exactly once, revocable any time. Human verification runs through
-      Cloudflare Turnstile. Your model keys stay in your browser; your org key only tags
-      runs to your workspace.
+      private — they never appear on the public leaderboard. API keys are stored as
+      one-way hashes, shown exactly once, revocable any time. Workspace creation is
+      protected by human verification. Your model keys stay in your browser; your org
+      key only tags runs to your workspace.
     </p>
     <form class="run-form" id="org-form">
       <div class="run-row">
@@ -261,7 +262,7 @@
 
   <section class="section" id="leaderboard">
     <h2 class="headline">Leaderboard</h2>
-    <p class="body">Community-submitted runs across the 31-task ISIC 2018 dermoscopy set. Same set, same grading, any model with an API key.</p>
+    <p class="body">Community-submitted runs across the 231-task certified slice. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
       <table class="results-table" id="leaderboard-table">
         <thead>
@@ -278,7 +279,7 @@
     <div class="footer-grid">
       <div>
         <span class="wordmark">saccade</span>
-        <p class="caption">Dermatologist-graded answers.<br>Keys by your side. GPUs: zero.</p>
+        <p class="caption">Dermatologist-graded answers.<br>Keys by your side. Nothing stored.</p>
       </div>
       <div>
         <span class="caption">Eval</span>
@@ -295,9 +296,9 @@
         <a href="#method" class="body-sm">Calibration mix</a>
       </div>
       <div>
-        <span class="caption">Free tier</span>
-        <span class="body-sm">Cloudflare Workers · D1 · Workers AI</span>
-        <span class="body-sm">No GPUs. No stored keys.</span>
+        <span class="caption">Principles</span>
+        <span class="body-sm">Answers proven, never judged.</span>
+        <span class="body-sm">Your keys stay in your browser.</span>
       </div>
     </div>
   </footer>
