@@ -31,89 +31,135 @@ function playAscii(el, frames, intervalMs) {
   new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(el);
 }
 
-// ---- hero: the saccade — an eye jumping between fixations over a scene ----
+// ---- hero: a Game Boy "exam cartridge" playing — question, answer, score ----
 function sceneFrames() {
-  const W = 38;
-  const caps = [
-    'LOADING DERMOSCOPY SLIDE 100%',
-    'SACCADE -> LESION BORDER',
-    'SACCADE -> PIGMENT NETWORK',
-    'TRIAGE: MELANOMA? -> GRADING',
+  const bar = (n) => '\u2588'.repeat(n) + '\u2591'.repeat(10 - n);
+  return [
+`~ THE EYE EXAM FOR AI ~
+
+  TASK 041/232
+  "melanoma or benign?"
+
+  MODEL SAYS > BENIGN
+
+  REFERENCE > MELANOMA
+
+  VERDICT   > \u2717 MISS
+
+  PRESS START TO GRADE YOURS`,
+`~ THE EYE EXAM FOR AI ~
+
+  TASK 042/232
+  "lesion coverage?"
+
+  MODEL SAYS > 71%
+
+  REFERENCE >  68 \u00b110
+
+  VERDICT   > \u2713 HIT
+
+  SCORE     > ${bar(6)} 60%`,
+`~ THE EYE EXAM FOR AI ~
+
+  REPORT CARD
+
+  TRIAGE   ${bar(7)} 72%
+  EXTENT   ${bar(8)} 81%
+  BORDER   ${bar(3)} 29%  <- weak
+
+  ANSWERS WERE PROVEN
+  BEFORE THE QUESTION.`,
+`~ THE EYE EXAM FOR AI ~
+
+  232 FIXED QUESTIONS
+  100,000-TASK SPACE
+  0 OPINIONS GRADING
+
+  YOUR KEY \u00b7 YOUR BROWSER
+  NO SIGN-UP \u00b7 FREE
+
+  \u25b6 INSERT MODEL KEY`,
   ];
-  const pupilAt = [
-    '  ~o~          ',
-    '      ~o~      ',
-    '          ~o~  ',
-    '      ~o~      ',
-  ];
-  return caps.map((cap, i) => {
-    const eye =
-      '     .-~~~~~~~~~~~~-.     \n' +
-      '    /                \\    \n' +
-      '   (    ' + pupilAt[i % pupilAt.length].slice(0, 14) + '    )   \n' +
-      '    \\                /    \n' +
-      '     `-~~~~~~~~~~~~~-`     ';
-    return [' ' + cap, '', eye, '', ' ' + '·'.repeat(W - 2)].join('\n');
-  });
 }
 
-// ---- method: clinical archive -> tasks -> BYOK model -> graded ----
+// ---- method: generate -> freeze -> calibrate -> grade ----
 function pipelineFrames() {
-  const lesion =
-    '   .-~~~~~~-.\n' +
-    '  /  o o o   \\ \n' +
-    ' |  o OOO o   |\n' +
-    '  \\  o o o   /\n' +
-    '   `-~~~~~~-\'';
-  const qa =
-    '  Q: melanoma or benign? -> ?\n' +
-    '  Q: lesion coverage?    -> ?%\n' +
-    '  reference: dermatologist labels\n' +
-    '  + hand-traced lesion masks.\n' +
-    '  grading: exact match / +-tolerance.\n' +
-    '  no LLM judge.';
   return [
-    `[1/3 CLINICAL IMAGE SET]\n\n${lesion}\n\n  dermatologist-confirmed diagnoses\n  + hand-traced lesion boundaries`,
-    `[2/3 FROZEN TASK SET]\n\n  231 tasks · certified slice\n\n  same images, same questions,\n  same answers for every model`,
-    `[3/3 GRADED RUN]\n\n${qa}`,
+`[1] GENERATE
+
+  lesions drawn by pure
+  math from a seed
+
+  every pixel's truth
+  is exact by
+  construction`,
+`[2] FREEZE
+
+  232 tasks locked:
+
+  same images \u00b7 same
+  questions \u00b7 same
+  answers, forever
+
+  scores stay comparable`,
+`[3] CALIBRATE
+
+  benign outnumber
+  cancer cases
+
+  a model that shouts
+  "melanoma" at
+  everything fails`,
+`[4] GRADE
+
+  exact word match for
+  triage \u00b7 \u00b110 points
+  for coverage
+
+  arithmetic, not
+  opinions`,
   ];
 }
 
-// ---- how-it-works: lesion photo -> model -> grade -> report ----
+// ---- how-it-works: photo -> model -> grade -> report, one frame per step ----
 function howFrames() {
-  const lesion =
-    '   .-~~~~~~-.\n' +
-    '  /  o o o   \\ \n' +
-    ' |  o OOO o   |\n' +
-    '  \\  o o o   /\n' +
-    '   \`-~~~~~~-\'';
-  const model =
-    '  [ YOUR MODEL ]\n' +
-    '  \  seeing?  /\n' +
-    '   \_________/\n' +
-    '  answer: "yes"\n' +
-    '  key stays in browser';
-  const grade =
-    '  REFERENCE: doctors\' confirmed\n' +
-    '  diagnosis, fixed years ago\n' +
-    '  YOUR ANSWER:  yes\n' +
-    '  GRADE: correct ✓\n' +
-    '  (no AI grades an AI)';
-  const report =
-    '  TRIAGE   ████████░░  84%\n' +
-    '  EXTENT   ██████░░░░  61%\n' +
-    '  BORDER   ████░░░░░░  43%\n' +
-    '  over-calls cancer on\n' +
-    '  small pale lesions';
   return [
-    `[1/4 THE PHOTO]\n\n${lesion}\n\n  real clinical image,\n  or generated with exact geometry`,
-    `[2/4 THE MODEL]\n\n${model}\n\n  your key, your chosen model,\n  one clear answer per task`,
-    `[3/4 THE GRADING]\n\n${grade}\n\n  arithmetic against frozen truth`,
-    `[4/4 THE REPORT CARD]\n\n${report}\n\n  publish it, or keep it private`,
+`[1/4] THE PHOTO
+
+  a skin-lesion image:
+  real, doctor-confirmed
+  or generated, geometry
+  known to the pixel
+
+  either way, the true
+  answer already exists`,
+`[2/4] THE MODEL
+
+  your model, your key,
+  straight from your
+  browser
+
+  one clear answer
+  per question`,
+`[3/4] THE GRADING
+
+  answer vs truth:
+
+  model  > "benign"
+  truth  > "melanoma"
+
+  arithmetic marks it.
+  no AI judges an AI.`,
+`[4/4] THE REPORT
+
+  TRIAGE   \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591 72%
+  EXTENT   \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591 81%
+  BORDER   \u2588\u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591 29%
+
+  "reliable on size,
+  blind to border"`,
   ];
 }
-
-// ============================================================
 // providers
 const PROVIDERS = {
   openai: { label: 'OpenAI', defaultModel: 'gpt-4o-mini' },
@@ -479,7 +525,7 @@ function renderBenchmark() {
         : `<img class="static-img" src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy">`}
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
-      <p class="a caption src-note">Clinical dermoscopy · dermatologist-confirmed reference</p>
+      <p class="a caption src-note">${t.meta?.source === 'synthetic' ? 'Generated image · answer fixed by construction' : 'Real clinical image · dermatologist-confirmed reference'}</p>
     </div>`
     )
     .join('');

@@ -1,0 +1,26 @@
+{
+ "provider": "Gemini",
+ "model": "gemini-flash-latest",
+ "summary": {
+  "total": 1,
+  "correct": 0,
+  "byType": {
+   "triage": {
+    "total": 1,
+    "correct": 0
+   }
+  },
+  "accuracy": 0
+ },
+ "detail": [
+  {
+   "id": "t001",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "dx": "melanoma"
+  }
+ ]
+}

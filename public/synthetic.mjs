@@ -170,20 +170,36 @@ export function drawScene(canvas, p, m) {
   for (let s = 0; s < p.shades; s++) g.addColorStop(s / Math.max(1, p.shades - 1 || 1), shade(pig[s % pig.length]));
   ctx.fillStyle = p.shades === 1 ? shade(pig[0]) : g;
   ctx.fill();
-  // shade blotches for multi-shade lesions (clearly distinct regions)
+  // crisp boundary line — reads as a dermoscopy edge, not a sticker
+  ctx.strokeStyle = 'rgba(40,18,12,0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  // shade blotches for multi-shade lesions (soft, clipped inside the boundary)
   if (p.shades >= 2) {
+    ctx.save();
+    ctx.clip(); // clip to the lesion path so nothing smears outside
     const rnd2 = mulberry32(Math.round(p.base * 733));
-    for (let b = 0; b < (p.shades - 1) * 4; b++) {
+    for (let b = 0; b < (p.shades - 1) * 5; b++) {
       const th = rnd2() * Math.PI * 2;
       const rr = rnd2() * radiusAtSkew(p, th) * 0.7;
       const x = p.cx + rr * Math.cos(th), y = p.cy + rr * Math.sin(th);
+      const r = 8 + rnd2() * 16;
+      const bg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      const f = b % 2 === 0 ? 0.5 : 1.3;
+      bg.addColorStop(0, shade(f));
+      bg.addColorStop(1, shade(f).replace('rgb', 'rgba').replace(')', ',0)'));
+      ctx.fillStyle = bg;
       ctx.beginPath();
-      ctx.arc(x, y, 6 + rnd2() * 14, 0, Math.PI * 2);
-      ctx.fillStyle = shade(b % 2 === 0 ? 0.5 : 1.3);
-      ctx.globalAlpha = 0.8;
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = 1;
     }
+    // soft central depth so the lesion doesn't read as a flat sticker
+    const dg = ctx.createRadialGradient(p.cx, p.cy, 0, p.cx, p.cy, p.base * 1.1);
+    dg.addColorStop(0, 'rgba(20,8,6,0.30)');
+    dg.addColorStop(1, 'rgba(20,8,6,0)');
+    ctx.fillStyle = dg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
   }
   // speckled pigment network
   ctx.fillStyle = 'rgba(30,14,10,0.35)';

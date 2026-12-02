@@ -43,11 +43,10 @@
       <div>
         <h1 class="display-xl">The eye exam<br>for AI vision.</h1>
         <p class="body-lg hero-sub">
-          An AI model that talks about a photo isn't a model that sees it. Saccade
-          gives any vision model a frozen stack of skin-lesion quizzes with
-          dermatologist-graded answers, then scores it — triage, and lesion
-          extent against expert-drawn masks. A model that misreads a mole finds
-          out here, before a clinic or a patient finds out for it.
+          AI models now read skin photos and help decide: could this be cancer?
+          But who checks the checker? Saccade is a fixed eye exam for AI — the same
+          lesion questions, with answers that were proven before the model sat down.
+          A model that misreads a mole fails here, not in a clinic.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#run">Test your model — free</a>
@@ -254,26 +253,36 @@
       <button class="btn btn-secondary bench-filter active" data-filter="all" aria-pressed="true">All</button>
       <button class="btn btn-secondary bench-filter" data-filter="triage" aria-pressed="false">Melanoma triage</button>
       <button class="btn btn-secondary bench-filter" data-filter="extent" aria-pressed="false">Lesion extent</button>
-      <button class="btn btn-secondary bench-filter" data-filter="triage" aria-pressed="false">Melanoma triage</button>
+      <button class="btn btn-secondary bench-filter" data-filter="asymmetry" aria-pressed="false">Asymmetry</button>
+      <button class="btn btn-secondary bench-filter" data-filter="border" aria-pressed="false">Border</button>
+      <button class="btn btn-secondary bench-filter" data-filter="color" aria-pressed="false">Color</button>
     </div>
     <div class="bench-grid" id="bench-grid"></div>
   </section>
 
   <section class="color-block block-mint" id="healthcare">
-    <p class="eyebrow">Healthcare vertical</p>
-    <h2 class="subhead">Skin cancer triage, graded by dermatologists' own lines.</h2>
+    <p class="eyebrow">Healthcare</p>
+    <h2 class="subhead">Skin cancer is where a model's eyesight matters most.</h2>
     <p class="body-sm">
-      A GP photographs a lesion. An AI model pre-screens it before anyone sees a specialist.
-      A model that over-calls melanoma floods dermatology clinics for months. One that
-      under-calls it sends someone home to die. Both errors are measurable — but only against
-      expert references. Our clinical set ships <strong>32 tasks built from hospital-grade
-      dermoscopy images</strong>: each diagnosis was confirmed by board-certified
-      dermatologists, and each lesion boundary was traced by hand for research-grade
-      ground truth. Triage is graded against those confirmed diagnoses; lesion-coverage
-      questions are graded against the experts' own hand-traced boundaries with a
-      ±10-point tolerance. The reference answers existed years before your model ran —
-      no model anywhere in that loop.
+      A GP photographs a suspicious mole. An AI model looks at it before any specialist does.
+      A model that over-calls cancer floods dermatology waiting lists for months. One that
+      under-calls it sends someone home who needed to be seen. Both mistakes are measurable —
+      but only against answers fixed by dermatologists. That is what this exam is.
     </p>
+    <div class="method-grid">
+      <div class="method-step">
+        <span class="caption">IF YOU'RE A DOCTOR</span>
+        <p class="body-sm">Before you trust an AI pre-screening tool, run it through this exam. In two minutes you'll see exactly which clinical cue it fails on — asymmetry, border, color, or size. Not a vendor slide: a scorecard.</p>
+      </div>
+      <div class="method-step">
+        <span class="caption">IF YOU BUILD HEALTH AI</span>
+        <p class="body-sm">Every model update, re-run the same 232 tasks with your key. If border accuracy drops from 80% to 60%, you'll know before your customers — or a regulator — does.</p>
+      </div>
+      <div class="method-step">
+        <span class="caption">IF YOU'RE A PATIENT</span>
+        <p class="body-sm">This tool never looks at your photos and never gives medical advice. It exists so that the AI your doctor might use has already passed a test you can inspect yourself.</p>
+      </div>
+    </div>
     <pre class="ascii-pipeline" aria-hidden="true">
  ┌──────────┐    ┌──────────┐    ┌───────────────┐    ┌──────────────┐
  │  lesion  │    │  model   │    │  expert label │    │ deterministic│

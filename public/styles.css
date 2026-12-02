@@ -55,15 +55,24 @@ img { max-width: 100%; display: block; }
 :focus-visible { outline: 3px solid var(--accent-magenta); outline-offset: 2px; border-radius: var(--r-xs); }
 .block-navy :focus-visible { outline-color: var(--block-lime); }
 
-/* ---------- ASCII animations ---------- */
+/* ---------- ASCII animations (Game Boy screen style) ---------- */
 .ascii {
-  font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.35;
-  letter-spacing: 0; white-space: pre; overflow-x: auto;
-  background: var(--inverse-canvas); color: var(--inverse-ink);
-  border-radius: var(--r-md); padding: var(--s-lg);
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.4;
+  letter-spacing: 0.5px; white-space: pre; overflow-x: auto;
+  background: #9bb70f; color: #1c2a08;
+  border: 3px solid #1c2a08; border-radius: 10px 10px 24px 10px;
+  padding: var(--s-lg);
+  box-shadow: inset 0 0 0 3px #6d8a0a, 6px 6px 0 rgba(0,0,0,0.18);
   min-width: 320px; align-self: stretch;
+  text-shadow: 1px 0 0 rgba(28,42,8,0.25);
+  position: relative;
 }
-.ascii-dark { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
+.ascii-dark { background: #9bb70f; color: #1c2a08; box-shadow: inset 0 0 0 3px #6d8a0a, 6px 6px 0 rgba(0,0,0,0.18); }
+.ascii::before {
+  content: 'SACCADE·BOY   ◐ BATTERY';
+  display: block; font-size: 10px; letter-spacing: 2px;
+  border-bottom: 2px dashed #6d8a0a; padding-bottom: 6px; margin-bottom: 8px; opacity: 0.7;
+}
 @media (prefers-reduced-motion: reduce) { .ascii { animation: none; } }
 
 .hero-split {
@@ -209,7 +218,10 @@ section, header.hero { scroll-margin-top: 72px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-lg); }
 .feature-card {
   background: var(--surface-soft); border-radius: var(--r-md); padding: var(--s-lg);
+  border: 1px solid var(--hairline-soft);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px -16px rgba(0,0,0,0.3); }
 .feature-card img { border-radius: var(--r-sm); margin-bottom: var(--s-md); border: 1px solid var(--hairline-soft); }
 .feature-card .body-sm { margin-top: var(--s-xs); }
 
@@ -248,7 +260,8 @@ section, header.hero { scroll-margin-top: 72px; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--s-lg); margin-bottom: var(--s-xl);
 }
-.method-step { background: rgba(255, 255, 255, 0.45); border-radius: var(--r-md); padding: var(--s-lg); }
+.method-step { background: rgba(255, 255, 255, 0.45); border-radius: var(--r-md); padding: var(--s-lg); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease; }
+.method-step:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.75); }
 .method-step .caption { display: block; margin-bottom: var(--s-sm); }
 .method-note { max-width: 820px; }
 
@@ -288,8 +301,21 @@ section, header.hero { scroll-margin-top: 72px; }
 .bench-card {
   background: var(--canvas); border-radius: var(--r-md); padding: var(--s-md);
   display: flex; flex-direction: column; gap: var(--s-sm);
+  border: 1px solid var(--hairline-soft);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
-.bench-card img { border-radius: var(--r-sm); border: 1px solid var(--hairline-soft); }
+.bench-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
+}
+.bench-card img, .bench-card .syn-thumb, .bench-card .mask-toggle {
+  border-radius: var(--r-sm); overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bench-card:hover img { transform: scale(1.045); }
+.bench-card .syn-thumb canvas { display: block; width: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.bench-card:hover .syn-thumb canvas { transform: scale(1.045); }
 .mask-toggle {
   background: none; border: none; padding: 0; cursor: pointer;
   border-radius: var(--r-sm); display: block; width: 100%;

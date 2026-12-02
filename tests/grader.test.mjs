@@ -101,3 +101,22 @@ test('summarize: includes triage in by_type', () => {
   assert.equal(s.total, 3);
   assert.equal(s.correct, 2);
 });
+
+// ---------- new word types (regression: vocab-aware matching) ----------
+test('asymmetry: matches the expected antonym only', () => {
+  assert.equal(grade({ type: 'asymmetry', answer: 'asymmetric' }, 'asymmetric'), true);
+  assert.equal(grade({ type: 'asymmetry', answer: 'asymmetric' }, 'symmetric'), false);
+  assert.equal(grade({ type: 'asymmetry', answer: 'symmetric' }, 'asymmetric'), false);
+  assert.equal(grade({ type: 'asymmetry', answer: 'symmetric' }, 'symmetric'), true);
+});
+test('border: irregular vs smooth', () => {
+  assert.equal(grade({ type: 'border', answer: 'irregular' }, 'Irregular.'), true);
+  assert.equal(grade({ type: 'border', answer: 'smooth' }, 'smooth oval'), true);
+  assert.equal(grade({ type: 'border', answer: 'smooth' }, 'irregular'), false);
+});
+test('color: one/two/three with word boundaries', () => {
+  assert.equal(grade({ type: 'color', answer: 'three' }, 'three'), true);
+  assert.equal(grade({ type: 'color', answer: 'two' }, 'two'), true);
+  assert.equal(grade({ type: 'color', answer: 'one' }, 'only two shades visible... one'), false); // earliest occurrence wins: 'two'
+  assert.equal(grade({ type: 'color', answer: 'two' }, 'only two shades visible... one'), true);
+});
