@@ -233,6 +233,7 @@
     <div class="results" id="results" hidden>
       <h3 class="card-title" id="results-title"></h3>
       <table class="results-table" id="results-table"></table>
+      <div class="results triage-report" id="triage-report" hidden></div>
       <p class="caption" id="results-note"></p>
     </div>
     <p class="caption run-error" id="run-error" hidden role="alert"></p>
@@ -278,6 +279,22 @@
  │  photo ──┼───▶│  (BYOK)  ├───▶│  or expert ┼───▶│  grade, ±tol │
  └──────────┘    └──────────┘    └───────────────┘    └──────────────┘
    real skin      your model      dermatologists        no LLM judge</pre>
+    <h3 class="card-title abcd-title">Every question maps to how dermatologists actually read a lesion — the ABCD rule</h3>
+    <div class="method-grid abcd-grid">
+      <div class="method-step"><span class="caption">A · ASYMMETRY</span>
+        <p class="body-sm">Our symmetry tasks ask exactly what a dermatologist asks first: is one half of the lesion growing differently from the other? Cancers tend to grow without a plan.</p></div>
+      <div class="method-step"><span class="caption">B · BORDER</span>
+        <p class="body-sm">Our border tasks test the second tell: benign moles draw a smooth oval; melanomas smear past their own outline in wavy, irregular scallops.</p></div>
+      <div class="method-step"><span class="caption">C · COLOR</span>
+        <p class="body-sm">Our color tasks count distinct pigment shades — a benign mole is usually one uniform brown; multiple dark shades within one lesion is a red flag.</p></div>
+      <div class="method-step"><span class="caption">D · DIAMETER / STRUCTURE</span>
+        <p class="body-sm">Our area tasks measure how much of the field the lesion occupies — the same measurement a clinic makes when a lesion crosses the 6&nbsp;mm line.</p></div>
+    </div>
+    <p class="body-sm abcd-note">
+      Score a model on all four and you know not just <em>whether</em> it can read a lesion,
+      but <em>which clinical cue it fails on</em> — the difference between "58% accurate" and
+      "blind to border irregularity, which is the cue that catches early melanoma."
+    </p>
     <div class="bench-controls">
       <a class="btn btn-primary" href="#run">Test your model on triage</a>
       <a class="btn btn-secondary" href="#benchmark">See the tasks</a>

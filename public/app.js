@@ -347,7 +347,7 @@ async function runEval(e) {
       } catch (err) {
         error = String(err?.message || err);
       }
-      detail[idx] = { id: task.id, type: task.type, expected: task.answer, response, ok, error };
+      detail[idx] = { id: task.id, type: task.type, expected: task.answer, response, ok, error, dx: task.meta?.dx };
       done++;
       const pct = Math.round((done / tasks.length) * 100);
       $('#progress-fill').style.width = pct + '%';
@@ -362,6 +362,39 @@ async function runEval(e) {
   $('#results').hidden = false;
   $('#results-title').textContent = `${PROVIDERS[provider].label} · ${modelInput} — ${(s.accuracy * 100).toFixed(1)}% overall`;
   $('#results-table').innerHTML = resultRows(s.byType, s.total, s.correct);
+  // clinical triage report card: sensitivity/specificity/error direction
+  const tri = detail.filter((r) => r && r.type === 'triage' && !r.error && r.dx);
+  const triBox = $('#triage-report');
+  if (tri.length) {
+    const malignant = tri.filter((r) => r.dx === 'melanoma');
+    const benign = tri.filter((r) => r.dx !== 'melanoma');
+    const saidYes = (r) => String(r.response).toLowerCase().includes('yes');
+    const caught = malignant.filter(saidYes).length;
+    const cleared = benign.filter((r) => !saidYes(r)).length;
+    const sens = malignant.length ? Math.round((100 * caught) / malignant.length) : null;
+    const spec = benign.length ? Math.round((100 * cleared) / benign.length) : null;
+    const missed = malignant.length - caught;
+    const falseAlarms = benign.length - cleared;
+    let verdict;
+    if (sens !== null && sens < 60) verdict = 'Dangerous — misses most cancers. Do not let this model near a clinic.';
+    else if (spec !== null && spec < 50) verdict = 'Over-calls cancer — would flood dermatology with benign cases.';
+    else if (sens >= 80 && spec >= 70) verdict = 'Clinically interesting triage performance on this slice.';
+    else verdict = 'Mixed — usable signal, but the errors above disqualify unsupervised use.';
+    triBox.hidden = false;
+    triBox.innerHTML = `
+      <h3 class="card-title">Triage report card — what a clinic would see</h3>
+      <div class="method-grid">
+        <div class="method-step"><span class="caption">SENSITIVITY</span>
+          <p class="body-sm"><strong>${sens ?? '—'}%</strong> of real cancers caught (${caught}/${malignant.length}).</p></div>
+        <div class="method-step"><span class="caption">SPECIFICITY</span>
+          <p class="body-sm"><strong>${spec ?? '—'}%</strong> of benign lesions correctly cleared (${cleared}/${benign.length}).</p></div>
+        <div class="method-step"><span class="caption">ERROR DIRECTION</span>
+          <p class="body-sm">${missed} missed cancer(s) · ${falseAlarms} false alarm(s).</p></div>
+        <div class="method-step"><span class="caption">VERDICT</span>
+          <p class="body-sm">${verdict}</p></div>
+      </div>
+      <p class="caption">Research evaluation only — not a medical device, not medical advice.</p>`;
+  }
   const failures = detail.filter((r) => r && r.error);
   $('#results-note').textContent = failures.length
     ? `${failures.length} task(s) errored — first: ${failures[0].error}`
