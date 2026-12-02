@@ -61,6 +61,23 @@ Regenerate the task set from the ISIC archive (network + minutes):
 node scripts/fetch-isic.mjs
 ```
 
+## Reference model (Modal, free credits)
+
+One command renders 6,240 labeled images from the generator *inside* a Modal
+container, repaints the lesion interiors with SDXL inpainting (the inpaint
+mask **is** the ground-truth mask, so labels stay exact while the pixels gain
+realistic skin texture), LoRA fine-tunes Qwen2-VL-2B-Instruct, and evals on
+240 held-out seeds per skill:
+
+```bash
+python3 -m modal run scripts/modal_finetune.py          # full pipeline
+python3 -m modal run scripts/modal_finetune.py --texture false  # skip SDXL
+```
+
+Requires `modal token new` once. Adapter + per-skill eval land on the
+`saccade-finetune` Volume; its certified-slice score is the calibration line
+for the leaderboard.
+
 ## Adding a healthcare domain
 
 The structure is domain-generic: any archive with (a) expert-curated labels or

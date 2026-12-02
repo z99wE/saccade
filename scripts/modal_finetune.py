@@ -23,11 +23,23 @@ import modal
 app = modal.App("saccade-finetune")
 
 volume = modal.Volume.from_name("saccade-finetune", create_if_missing=True)
+texture_vol = modal.Volume.from_name("saccade-texture", create_if_missing=True)
 
 N_TRAIN = 6000
 N_EVAL = 240
 EPOCHS = 2
 BASE_MODEL = "Qwen/Qwen2-VL-2B-Instruct"
+SDXL_INPAINT = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
+
+TEXTURE_PROMPT = (
+    "clinical dermoscopy photograph of a pigmented skin lesion on human skin, "
+    "realistic skin texture with pores and fine hairs, dermatoscope image, "
+    "even clinical lighting, high detail"
+)
+TEXTURE_NEG = (
+    "cartoon, painting, illustration, blurry, low quality, watermark, text, "
+    "multiple lesions, makeup"
+)
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -40,6 +52,8 @@ image = (
         "pillow==11.0.0",
         "qwen-vl-utils==0.0.8",
         "huggingface_hub",
+        "diffusers==0.32.1",
+        "numpy",
     )
     .add_local_dir(
         "/Users/souvikchakraborty/shippa/imaginativ/scripts",
@@ -52,8 +66,84 @@ image = (
 )
 
 
-@app.function(image=image, gpu="A10G", timeout=3 * 3600, volumes={"/vol": volume})
-def render_and_train():
+# ---------- SDXL texture pass ----------
+# Repaints the lesion interior of each rendered image with photorealistic
+# skin/lesion texture. The inpaint mask IS the ground-truth lesion mask, so
+# silhouette, area, asymmetry and border geometry are preserved — labels stay
+# exact while the pixels gain realism. Runs sharded across GPUs.
+@app.function(
+    image=image, gpu="A10G", timeout=3 * 3600, volumes={"/vol": volume, "/tex": texture_vol},
+    scaledown_window=300,
+)
+def texture_chunk(chunk_idx: int, total: int):
+    import os, glob, random
+    import numpy as np
+    from PIL import Image
+    import torch
+    from diffusers import StableDiffusionXLInpaintPipeline
+
+    pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
+        SDXL_INPAINT, torch_dtype=torch.float16, variant="fp16",
+    ).to("cuda")
+    pipe.set_progress_bar_config(disable=True)
+
+    files = sorted(glob.glob("/vol/dataset/images/*.png"))
+    shard = [f for i, f in enumerate(files) if i % total == chunk_idx]
+    random.Random(chunk_idx).shuffle(shard)
+
+    done = 0
+    for path in shard:
+        out_path = "/tex" + path[len("/vol/dataset/images"):]
+        if os.path.exists(out_path):
+            continue
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        name = os.path.basename(path)
+        mask_path = f"/vol/dataset/masks/{name}"
+        if not os.path.exists(mask_path):
+            continue
+        img = Image.open(path).convert("RGB").resize((512, 512), Image.LANCZOS)
+        mask = Image.open(mask_path).convert("L").resize((512, 512), Image.NEAREST)
+        # manual 8-neighbor dilation x3 so repaint edges blend into skin
+        m = np.array(mask) > 127
+        for _ in range(3):
+            d = m.copy()
+            d[1:, :] |= m[:-1, :]; d[:-1, :] |= m[1:, :]
+            d[:, 1:] |= m[:, :-1]; d[:, :-1] |= m[:, 1:]
+            d[1:, 1:] |= m[:-1, :-1]; d[:-1, :-1] |= m[1:, 1:]
+            d[1:, :-1] |= m[:-1, 1:]; d[:-1, 1:] |= m[1:, :-1]
+            m = d
+        mask = Image.fromarray((m * 255).astype("uint8"))
+        gen = torch.Generator("cuda").manual_seed(chunk_idx * 100003 + done)
+        with torch.inference_mode():
+            out = pipe(
+                prompt=TEXTURE_PROMPT, negative_prompt=TEXTURE_NEG,
+                image=img, mask_image=mask, width=512, height=512,
+                num_inference_steps=16, guidance_scale=6.0, generator=gen,
+            ).images[0]
+        out.resize((256, 256), Image.LANCZOS).save(out_path)
+        done += 1
+        if done % 100 == 0:
+            print(f"chunk {chunk_idx}: {done}/{len(shard)}")
+            texture_vol.commit()
+    texture_vol.commit()
+    print(f"chunk {chunk_idx} done: {done} images")
+
+
+@app.function(image=image, timeout=1800, volumes={"/vol": volume})
+def render_only():
+    import subprocess, os
+    os.makedirs("/vol/dataset/images", exist_ok=True)
+    if not os.path.exists("/vol/dataset/train.jsonl"):
+        subprocess.run(
+            ["node", "/repo/scripts/render-synthetic-dataset.mjs", str(N_TRAIN + N_EVAL), "/vol/dataset"],
+            check=True,
+        )
+    volume.commit()
+    print("dataset rendered")
+
+
+@app.function(image=image, gpu="A10G", timeout=4 * 3600, volumes={"/vol": volume, "/tex": texture_vol})
+def train():
     import subprocess, os, glob, random
 
     os.makedirs("/vol/dataset/images", exist_ok=True)
@@ -65,7 +155,17 @@ def render_and_train():
              str(N_TRAIN + N_EVAL), "/vol/dataset"],
             check=True,
         )
+    # prefer SDXL-textured images when the texture pass has run (>90% coverage)
     rows = [json.loads(l) for l in open("/vol/dataset/train.jsonl")]
+    tex_dir = "/tex/images"
+    if os.path.isdir(tex_dir) and len(os.listdir(tex_dir)) > len(rows) * 0.9:
+        for r in rows:
+            textured = "/tex/" + r["image"]
+            if os.path.exists(textured):
+                r["image"] = textured
+        print("training on SDXL-textured images")
+    else:
+        print("training on untextured renders (texture pass not run)")
     random.Random(0).shuffle(rows)
     eval_rows, train_rows = rows[:N_EVAL], rows[N_EVAL:]
     print(f"dataset: {len(train_rows)} train / {len(eval_rows)} eval")
@@ -176,3 +276,12 @@ def status():
     if os.path.exists("/vol/eval.json"):
         out["eval"] = json.load(open("/vol/eval.json"))
     print(json.dumps(out, indent=1))
+
+
+@app.local_entrypoint()
+def main(chunks: int = 4, texture: bool = True):
+    """Full pipeline: render -> (SDXL texture pass, sharded) -> LoRA train -> eval."""
+    render_only.remote()
+    if texture:
+        list(texture_chunk.map(range(chunks), [chunks] * chunks))
+    train.remote()

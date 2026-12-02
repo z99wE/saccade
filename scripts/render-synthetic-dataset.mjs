@@ -14,7 +14,6 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { paramsFor, metricsFor, maskRaster, W, H } from '../public/synthetic.mjs';
 import { encodePNG } from './lib/png.mjs';
-
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const COUNT = parseInt(process.argv[2] ?? '2000', 10);
 const OUT = process.argv[3] ?? join(ROOT, 'dataset');
@@ -74,6 +73,7 @@ function render(p, m) {
 
 // ---- main ----
 mkdirSync(IMG_DIR, { recursive: true });
+mkdirSync(join(OUT, 'masks'), { recursive: true });
 const rows = [];
 let seed = 1;
 const t0 = Date.now();
@@ -85,6 +85,15 @@ while (rows.length < COUNT && seed < 1_000_000) {
     const m = metricsFor(p);
     const file = `s${String(seed).padStart(6, '0')}f${family}.png`;
     writeFileSync(join(IMG_DIR, file), encodePNG(W, H, render(p, m)));
+    // lesion mask as grayscale PNG — consumed by the SDXL texture pass, which
+    // repaints ONLY inside the mask so the ground-truth geometry is preserved
+    const { mask: msk } = maskRaster(p);
+    const grayRgb = new Uint8Array(W * H * 3);
+    for (let i = 0; i < W * H; i++) {
+      const v = msk[i] ? 255 : 0;
+      grayRgb[i * 3] = v; grayRgb[i * 3 + 1] = v; grayRgb[i * 3 + 2] = v;
+    }
+    writeFileSync(join(OUT, 'masks', file), encodePNG(W, H, grayRgb));
     rows.push({ image: `images/${file}`, question: t.question, answer: String(t.answer), type: t.type, seed, family });
   }
   seed++;
