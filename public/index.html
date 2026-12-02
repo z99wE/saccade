@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>saccade — the eye exam for AI vision</title>
-  <meta name="description" content="Saccade is the eye exam for AI vision: 31 dermatologist-graded skin-lesion tasks from the ISIC 2018 archive. Bring any model's key, get graded on triage and lesion extent. No human judge, no GPU.">
+  <meta name="description" content="Saccade is the eye exam for AI vision: a 100,000-task synthetic dermoscopy space with ground truth by construction, plus 31 ISIC 2018 expert-graded tasks. Bring any model key — OpenAI, Anthropic, Gemini, Groq, NVIDIA NIM.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@320;330;340;480;540;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
           <a class="btn btn-secondary" href="#method">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
-          <span class="caption">31 TASKS · ISIC 2018 DERMOSCOPY · DERMATOLOGIST-GRADED REFERENCES</span>
+          <span class="caption">100,000-TASK SYNTHETIC SPACE · 200-TASK CERTIFIED SLICE · 31 ISIC 2018 TASKS · BYOK</span>
           <a class="btn btn-magenta" href="#benchmark">See the tasks</a>
         </div>
       </div>
@@ -103,12 +103,12 @@
     <div class="method-split">
       <div class="method-grid">
         <div class="method-step">
-          <span class="caption">01 · SOURCE</span>
-          <p class="body-sm">Tasks come from the ISIC 2018 challenge archive: real hospital-grade dermoscopy images, diagnosis labels curated by dermatologists, lesion masks drawn by hand. The answer existed before we wrote the question.</p>
+          <span class="caption">01 · GENERATE</span>
+          <p class="body-sm">A procedural generator renders dermoscopy-style lesions from seeded geometry — border wobble, asymmetry, pigment shades, speckle. No image model, no GPU: pure math, so every pixel's ground truth (area, symmetry, border, color count) is exact by construction. Ambiguous parameter regions are excluded — no task ships unless its answer is visually unambiguous.</p>
         </div>
         <div class="method-step">
           <span class="caption">02 · FREEZE</span>
-          <p class="body-sm">31 tasks ship as static files — same images, same questions, same reference answers for every model, forever. Nothing regenerates, nothing drifts, nothing argues.</p>
+          <p class="body-sm">The certified slice — the first 200 unambiguous synthetic tasks plus 31 ISIC 2018 expert-graded ones — is frozen: same images, same questions, same answers for every model, forever. Scores are comparable across time and across labs.</p>
         </div>
         <div class="method-step">
           <span class="caption">03 · CALIBRATE</span>
@@ -140,11 +140,16 @@
           <option value="anthropic">Anthropic</option>
           <option value="gemini">Google Gemini</option>
           <option value="workers-ai">Cloudflare Workers AI (free, no key)</option>
+          <option value="custom">Custom — Groq / NVIDIA NIM / any OpenAI-compatible</option>
         </select>
       </div>
       <div class="run-row">
         <label class="caption" for="apikey">API key</label>
         <input id="apikey" class="text-input" type="password" placeholder="sk-… (used only in this browser tab)" autocomplete="off">
+      </div>
+      <div class="run-row" id="baseurl-row" hidden>
+        <label class="caption" for="baseurl">Endpoint base URL (OpenAI-compatible)</label>
+        <input id="baseurl" class="text-input" type="text" placeholder="https://api.groq.com/openai/v1 · https://integrate.api.nvidia.com/v1" autocomplete="off">
       </div>
       <div class="run-row">
         <label class="caption" for="model">Model <span aria-hidden="true">(</span>optional<span aria-hidden="true">)</span></label>
@@ -153,16 +158,17 @@
       <div class="run-row">
         <label class="caption" for="taskset">Task set</label>
         <select id="taskset" class="text-input">
-          <option value="all">All 31 tasks</option>
-          <option value="derma">Skin-lesion triage (24)</option>
-          <option value="mask">Lesion extent (expert masks · 7)</option>
+          <option value="all">Certified slice — 231 tasks (200 synthetic + 31 ISIC)</option>
+          <option value="synthetic">Synthetic dermoscopy — certified 200</option>
+          <option value="derma">Real dermoscopy — ISIC 2018 (31)</option>
+          <option value="practice">Practice — 50 fresh synthetic tasks</option>
         </select>
       </div>
       <div class="run-row">
         <label class="caption" for="orgkey">Org API key <span aria-hidden="true">(</span>optional — tags the run to your workspace<span aria-hidden="true">)</span></label>
         <input id="orgkey" class="text-input" type="password" placeholder="sk_live_… (created below, used only in this browser tab)" autocomplete="off">
       </div>
-      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run all 31 tasks</button>
+      <button type="submit" class="btn btn-secondary-inverse" id="run-btn">Run the selected task set</button>
     </form>
     <div class="run-progress" id="run-progress" hidden>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>

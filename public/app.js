@@ -3,6 +3,7 @@
 // Grading lives in /grader.mjs (shared with the node:test suite).
 
 import { grade, summarize } from '/grader.mjs';
+import { certifiedSlice, taskFor, paramsFor, metricsFor, drawScene } from '/synthetic.mjs';
 
 const state = { tasks: [], filter: 'all', set: 'all', turnstileSiteKey: null, turnstileToken: null };
 const $ = (sel) => document.querySelector(sel);
@@ -85,7 +86,42 @@ const PROVIDERS = {
   anthropic: { label: 'Anthropic', defaultModel: 'claude-3-5-sonnet-latest' },
   gemini: { label: 'Gemini', defaultModel: 'gemini-2.0-flash' },
   'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
+  custom: { label: 'Custom (OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
 };
+
+// ---- synthetic task space: 100,000 seeds × 5 families; certified slice for
+// leaderboard comparability is the FIRST 200 unambiguous tasks (seeds 1..∞,
+// family = seed % 5) — identical for every runner, forever. ----
+const CERTIFIED_SYNTH = certifiedSlice(200);
+const synthImageCache = new Map();
+async function materializeSynthetic(task) {
+  if (synthImageCache.has(task.id)) return { ...task, images: [synthImageCache.get(task.id)] };
+  const p = paramsFor(task.seed);
+  const m = metricsFor(p);
+  const canvas = document.createElement('canvas');
+  drawScene(canvas, p, m);
+  const url = canvas.toDataURL('image/png');
+  synthImageCache.set(task.id, url);
+  return { ...task, images: [url] };
+}
+
+// practice: N random synthetic tasks from the full 100k-seed space
+function practiceSynthetic(n) {
+  const out = [];
+  for (let s = 900001; out.length < n && s < 1000000; s++) {
+    const t = taskFor(s, Math.floor((s * 2654435761) % 5));
+    if (t) out.push(t);
+  }
+  return out;
+}
+
+function tasksForSet(set) {
+  const isic = state.tasks.filter((t) => t.meta?.source === 'isic-2018');
+  if (set === 'derma') return isic;
+  if (set === 'synthetic') return CERTIFIED_SYNTH;
+  if (set === 'practice') return practiceSynthetic(50);
+  return [...CERTIFIED_SYNTH, ...isic]; // 'all' = certified slice + ISIC
+}
 
 const dataUrlCache = new Map();
 async function fetchDataURL(url) {
@@ -143,6 +179,7 @@ async function withRetry(fn, tries = 3) {
 }
 
 async function askProvider(provider, apiKey, model, task) {
+  if (task.meta?.source === 'synthetic') task = await materializeSynthetic(task);
   const question = task.question;
   const images = task.images.map(fetchDataURL);
 
@@ -197,6 +234,22 @@ async function askProvider(provider, apiKey, model, task) {
       const j = await res.json();
       if (!res.ok) throw new Error(j?.error?.message || `Gemini ${res.status}`);
       return j.candidates[0].content.parts[0].text;
+    });
+  }
+
+  if (provider === 'custom') {
+    const base = ($('#baseurl').value.trim() || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
+    const content = [{ type: 'text', text: question }];
+    for (const d of await Promise.all(images)) content.push({ type: 'image_url', image_url: { url: d } });
+    return withRetry(async () => {
+      const res = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 20 }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j?.error?.message || `custom ${res.status}`);
+      return j.choices[0].message.content;
     });
   }
 
@@ -333,16 +386,23 @@ function renderBenchmark() {
         <span class="task-chip">${t.type}</span>
         ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real dermoscopy from the ISIC 2018 challenge archive (CC BY-NC 4.0) — expert-curated labels and masks">REAL · ISIC 2018</span>` : ''}
       </div>
-      <button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
+      ${t.meta?.source === 'synthetic'
+        ? `<div class="syn-thumb" data-syn="${t.seed}" data-family="${t.family}"><canvas width="256" height="256"></canvas></div>`
+        : `<button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
         aria-label="Task ${t.id} (${t.type}): toggle ground-truth mask overlay">
         <img src="${t.images[0]}" alt="Dermoscopy image for ${t.type} task ${t.id}" loading="lazy">
-      </button>
+      </button>`}
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
       <p class="a caption src-note">ISIC 2018 · CC BY-NC 4.0 · dermatologist-curated reference</p>
     </div>`
     )
     .join('');
+
+  grid.querySelectorAll('.syn-thumb').forEach((el) => {
+    const p = paramsFor(Number(el.dataset.syn));
+    drawScene(el.querySelector('canvas'), p, metricsFor(p));
+  });
 
   grid.querySelectorAll('.mask-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -405,14 +465,6 @@ const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ============================================================
-// task-set selection (triage / mask-extent / all)
-// ============================================================
-function tasksForSet(set) {
-  if (set === 'derma') return state.tasks.filter((t) => t.type === 'triage');
-  if (set === 'mask') return state.tasks.filter((t) => t.type === 'extent');
-  return state.tasks;
-}
-
 // ============================================================
 // org workspaces (multi-tenancy) + Turnstile
 // ============================================================
@@ -507,5 +559,8 @@ async function initOrgPanel() {
   loadLeaderboard();
   $('#run-form').addEventListener('submit', runEval);
   $('#taskset').addEventListener('change', (e) => { state.set = e.target.value; renderBenchmark(); });
+  $('#provider').addEventListener('change', (e) => {
+    $('#baseurl-row').hidden = e.target.value !== 'custom';
+  });
   initOrgPanel();
 })();

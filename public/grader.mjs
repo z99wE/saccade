@@ -4,7 +4,8 @@
 
 export function grade(task, response) {
   const text = String(response || '').toLowerCase();
-  if (task.type === 'detection' || task.type === 'triage') {
+  const WORD_TYPES = ['detection', 'triage', 'asymmetry', 'border', 'color'];
+  if (WORD_TYPES.includes(task.type)) {
     const m = text.match(/\b(yes|no)\b/);
     return m ? m[1] === task.answer : false;
   }
@@ -22,7 +23,7 @@ export function grade(task, response) {
 
 export function summarize(detail) {
   const byType = {};
-  for (const t of ['detection', 'extent', 'change', 'triage']) {
+  for (const t of ['detection', 'extent', 'change', 'triage', 'asymmetry', 'border', 'color']) {
     const rows = detail.filter((d) => d.type === t);
     if (rows.length) byType[t] = { total: rows.length, correct: rows.filter((r) => r.ok).length };
   }

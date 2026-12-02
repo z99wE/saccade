@@ -108,7 +108,7 @@ export default {
       } catch {
         return json({ error: 'invalid json' }, 400);
       }
-      const PROVIDERS = new Set(['OpenAI', 'Anthropic', 'Gemini', 'Workers AI (free baseline)']);
+      const PROVIDERS = new Set(['OpenAI', 'Anthropic', 'Gemini', 'Workers AI (free baseline)', 'Custom (OpenAI-compatible)']);
       const provider = String(body.provider ?? '').slice(0, 40);
       const model = String(body.model ?? '').replace(/[^\w.\-/:@ ]/g, '').slice(0, 80);
       const total = Number(body.total);
@@ -116,7 +116,7 @@ export default {
       const duration = Number(body.duration_ms);
       const byTypeObj = typeof body.by_type === 'object' && body.by_type !== null ? body.by_type : {};
       const byType: Record<string, { total: number; correct: number }> = {};
-      for (const t of ['detection', 'extent', 'change', 'triage']) {
+      for (const t of ['detection', 'extent', 'change', 'triage', 'asymmetry', 'border', 'color']) {
         const v = byTypeObj[t];
         if (v && Number.isFinite(v.total) && Number.isFinite(v.correct) && v.total >= 0 && v.correct >= 0 && v.correct <= v.total) {
           byType[t] = { total: Math.min(v.total, 1000), correct: Math.min(v.correct, v.total) };
