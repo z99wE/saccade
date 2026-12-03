@@ -126,8 +126,13 @@ function mulberry32(a) {
 }
 
 // ---------- build task list ----------
+const DATASET = process.env.DATASET ?? 'core'; // core | commercial | all
 const clinical = JSON.parse(readFileSync(join(ROOT, 'public', 'tasks.json'), 'utf8')).tasks;
 const synSlice = certifiedSlice(200);
+const commercialPath = join(ROOT, 'public', 'commercial-tasks.json');
+const commercial = (DATASET === 'commercial' || DATASET === 'all') && existsSync(commercialPath)
+  ? JSON.parse(readFileSync(commercialPath, 'utf8')).tasks
+  : [];
 const tasks = [];
 for (const t of clinical) tasks.push({ ...t, kind: 'clinical' });
 for (const t of synSlice) {

@@ -41,7 +41,7 @@ if (await rc.count()) {
 
 // Visit Benchmark & Leaderboard sections
 for (const hash of ['#/benchmark', '#/leaderboard', '#/run']) {
-  await page.locator(`a[href="${hash}"]`).first().click();
+  await page.locator(`.top-nav a[href="${hash}"]`).first().click();
   await page.waitForTimeout(2000);
 }
 

@@ -12,7 +12,7 @@ const CACHE_DIR = join(ROOT, '.cache');
 const OUT_DIR = join(ROOT, 'public/commercial/pathmnist');
 const NPZ_PATH = join(CACHE_DIR, 'pathmnist.npz');
 const URL = 'https://zenodo.org/records/10519652/files/pathmnist.npz?download=1';
-const TARGET_COUNT = parseInt(process.env.COMMERCIAL_COUNT ?? '5000', 10);
+const TARGET_COUNT = parseInt(process.env.COMMERCIAL_COUNT ?? '10000', 10);
 
 mkdirSync(CACHE_DIR, { recursive: true });
 mkdirSync(OUT_DIR, { recursive: true });
@@ -28,8 +28,8 @@ import json, os, numpy as np
 from PIL import Image
 
 data = np.load(${JSON.stringify(NPZ_PATH)})
-imgs = data['test_images']
-labels = data['test_labels'].flatten()
+imgs = np.concatenate([data['test_images'], data['val_images']], axis=0)
+labels = np.concatenate([data['test_labels'].flatten(), data['val_labels'].flatten()], axis=0)
 n = min(${TARGET_COUNT}, len(imgs))
 
 classes = {

@@ -12,6 +12,7 @@
     "db:init:local": "wrangler d1 execute saccade --local --file=./schema.sql"
   },
   "devDependencies": {
+    "playwright": "^1.65.2",
     "wrangler": "^4.160.0"
   },
   "dependencies": {

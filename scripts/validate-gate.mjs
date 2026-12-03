@@ -1,7 +1,7 @@
 // Validation gate: verifies that a `nop` baseline scores 0.0 and an
 // `oracle` reference solution scores 1.0 across all clinical + synthetic tasks.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { grade, summarize } from '../public/grader.mjs';
@@ -9,8 +9,12 @@ import { certifiedSlice } from '../public/synthetic.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const clinical = JSON.parse(readFileSync(join(ROOT, 'public/tasks.json'), 'utf8')).tasks;
+const commercialPath = join(ROOT, 'public/commercial-tasks.json');
+const commercial = existsSync(commercialPath)
+  ? JSON.parse(readFileSync(commercialPath, 'utf8')).tasks
+  : [];
 const synthetic = certifiedSlice();
-const allTasks = [...clinical, ...synthetic];
+const allTasks = [...clinical, ...synthetic, ...commercial];
 
 // 1. nop agent: empty response must score 0.0
 const nopResults = allTasks.map((t) => ({
@@ -26,7 +30,7 @@ const oracleResults = allTasks.map((t) => ({
 }));
 const oracleSummary = summarize(oracleResults);
 
-console.log(`Validation Gate (${allTasks.length} tasks: ${clinical.length} clinical + ${synthetic.length} synthetic)`);
+console.log(`Validation Gate (${allTasks.length} tasks: ${clinical.length} clinical + ${synthetic.length} synthetic + ${commercial.length} commercial)`);
 console.log(`  nop    accuracy: ${(nopSummary.accuracy * 100).toFixed(0)}% (${nopSummary.correct}/${nopSummary.total})`);
 console.log(`  oracle accuracy: ${(oracleSummary.accuracy * 100).toFixed(0)}% (${oracleSummary.correct}/${oracleSummary.total})`);
 

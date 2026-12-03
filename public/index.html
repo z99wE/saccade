@@ -52,7 +52,7 @@
           <a class="btn btn-secondary" href="#/how">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
-          <span class="caption">100,000+ PRACTICE SKIN CHECKS · 200 VERIFIED TESTS · 32 DOCTOR-CHECKED PHOTOS</span>
+          <span class="caption"><strong id="counter-total">0</strong>+ VERIFIED CANCER CHECKS · 10,000+ COMMERCIAL SCANS · 32 DOCTOR-CHECKED PHOTOS</span>
           <a class="btn btn-magenta" href="#/benchmark">See the tasks</a>
         </div>
       </div>
@@ -97,53 +97,19 @@
     <div class="reality-check-box" id="reality-check">
       <img class="reality-check-img" id="rc-img" src="" alt="Real clinical skin lesion photo">
       <div>
-        <span class="caption">SKIN CANCER TRIAGE · REAL CLINICAL EXAMPLES</span>
-        <h3 class="card-title" style="margin: 0.35rem 0 0.5rem;">See what doctors marked vs. what AI is asked</h3>
+        <span class="caption">DOCTOR'S ABCDE CHECKLIST · AI BLIND-SPOT CHECKER</span>
+        <h3 class="card-title" style="margin: 0.35rem 0 0.5rem;">See what doctors check vs. what AI is asked</h3>
         <div class="reality-check-tabs" id="rc-tabs" role="tablist" aria-label="Clinical skin lesion cases"></div>
-        <p class="body-sm" id="rc-desc" style="margin-bottom: 0.5rem;"></p>
+        <p class="body-sm" id="rc-desc" aria-live="polite" style="margin-bottom: 0.5rem;"></p>
+        <p class="body-sm" style="opacity: 0.75; font-size: 0.82rem; margin-bottom: 0.4rem;">
+          <strong>What doctors look for (ABCDE):</strong> <strong>A</strong>symmetry · <strong>B</strong>order irregularity · <strong>C</strong>olor variation · <strong>D</strong>iameter · <strong>E</strong>volving.
+        </p>
         <p class="body-sm" style="opacity: 0.7; font-size: 0.8rem;">
-          Why this matters: early melanoma screening depends on spotting subtle changes in mole shape, border, and color.
-          Educational &amp; research use only — not medical advice.
+          Educational &amp; research use only — always see a dermatologist for any worrying spot.
         </p>
       </div>
     </div>
-    <script>
-      fetch('/tasks.json').then(r => r.json()).then(data => {
-        const cases = (data.tasks || []).filter(t => t.type === 'triage').slice(0, 3);
-        const tabs = document.getElementById('rc-tabs');
-        const img = document.getElementById('rc-img');
-        const desc = document.getElementById('rc-desc');
-        if (!cases.length || !tabs) return;
-        const show = (i) => {
-          const c = cases[i];
-          img.src = c.images[0];
-          img.alt = 'Clinical skin lesion case ' + (i + 1);
-          const label = c.answer === 'yes' ? 'Melanoma (confirmed by dermatologist)' : 'Benign / Not melanoma (confirmed by dermatologist)';
-          desc.textContent = '';
-          const qStrong = document.createElement('strong');
-          qStrong.textContent = 'Question: ';
-          const aStrong = document.createElement('strong');
-          aStrong.textContent = "Doctor's answer: ";
-          desc.append(qStrong, '"' + c.question + '"', document.createElement('br'), aStrong, label);
-          [...tabs.children].forEach((b, idx) => {
-            const active = idx === i;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-        };
-        cases.forEach((c, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.setAttribute('role', 'tab');
-          b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-          b.className = 'reality-tab' + (i === 0 ? ' active' : '');
-          b.textContent = 'Case ' + (i + 1);
-          b.onclick = () => show(i);
-          tabs.appendChild(b);
-        });
-        show(0);
-      }).catch(() => {});
-    </script>
+    <script src="/reality-check.js" defer></script>
   </section>
 
 

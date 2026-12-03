@@ -442,15 +442,31 @@ section, header.hero { scroll-margin-top: 72px; }
   margin-bottom: 0.75rem;
 }
 .reality-tab {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
   background: transparent;
   cursor: pointer;
   font-size: 0.85rem;
+  font-weight: 500;
 }
 .reality-tab.active {
   background: #111;
   color: #fff;
   border-color: #111;
+}
+
+/* Accessibility: visible keyboard focus & reduced-motion support */
+.reality-tab:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ascii-hero::after,
+  .marquee-track {
+    animation: none !important;
+  }
 }
