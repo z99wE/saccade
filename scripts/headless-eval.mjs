@@ -166,7 +166,7 @@ function askOpenAICompat(base) {
     const res = await fetch(`${base}/chat/completions`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}`, 'user-agent': 'Mozilla/5.0 (compatible; saccade-eval/1.0)' },
-      body: JSON.stringify({ model: conf.model, messages: [{ role: 'user', content }], max_tokens: 20 }),
+      body: JSON.stringify({ model: conf.model, messages: [{ role: 'user', content }], max_tokens: 512 }),
       signal: AbortSignal.timeout(120000),
     });
     const j = await res.json();
@@ -194,7 +194,8 @@ async function askWithRetry(task, imgs) {
 
 const ckptDir = join(ROOT, 'eval-results');
 mkdirSync(ckptDir, { recursive: true });
-const ckptFile = join(ckptDir, `${PROVIDER}-checkpoint.json`);
+const safeModel = conf.model.replace(/[^a-zA-Z0-9._-]+/g, '_');
+const ckptFile = join(ckptDir, `${PROVIDER}-${safeModel}-checkpoint.json`);
 const ckpt = existsSync(ckptFile) ? JSON.parse(readFileSync(ckptFile, 'utf8')) : {};
 
 const imgsFor = (t) => {
@@ -207,9 +208,10 @@ const t0 = Date.now();
 const detail = new Array(RUN_TASKS.length);
 let next = 0;
 async function worker() {
-  while (next < RUN_TASKS.length) {
-    if (DELAY_MS > 0) await sleep(DELAY_MS);
+  while (true) {
     const idx = next++;
+    if (idx >= RUN_TASKS.length) break;
+    if (DELAY_MS > 0) await sleep(DELAY_MS);
     const task = RUN_TASKS[idx];
     if (ckpt[task.id] && !ckpt[task.id].error) {
       detail[idx] = ckpt[task.id];

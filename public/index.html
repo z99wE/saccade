@@ -20,6 +20,7 @@
       <a href="#/how" data-nav="how">How it works</a>
       <a href="#/benchmark" data-nav="benchmark">Benchmark</a>
       <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#reality-check">Evals</a>
     </div>
     <a class="btn btn-primary nav-cta" href="#/run" data-nav="run">Test your model</a>
     <details class="nav-menu">
@@ -38,10 +39,10 @@
   </nav>
 
   <header class="hero" id="top" data-page="home">
-    <p class="eyebrow">Vision evals · medical imaging · free forever</p>
+    <p class="eyebrow">Cancer screening safety · doctor-verified · free forever</p>
     <div class="hero-split">
       <div>
-        <h1 class="display-xl">The eye exam<br>for AI vision.</h1>
+        <h1 class="display-xl">Catch AI blind spots<br>in cancer screening.</h1>
         <p class="body-lg hero-sub">
           People already use AI to check worrying moles and skin spots—but how do we know
           the AI is actually seeing them clearly? Saccade tests AI against real doctor-checked
@@ -106,6 +107,87 @@
         </p>
         <p class="body-sm" style="opacity: 0.7; font-size: 0.8rem;">
           Educational &amp; research use only — always see a dermatologist for any worrying spot.
+        </p>
+      </div>
+    </div>
+    <div class="reality-check-box" style="grid-template-columns: 1fr; margin-top: 1.25rem;">
+      <div>
+        <span class="caption">VERIFIED BENCHMARK SPREAD · 10,232 TASKS</span>
+        <h3 class="card-title" style="margin: 0.35rem 0 0.75rem;">How real AI models score vs. our safety gates</h3>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.12);">
+                <th style="padding: 0.5rem 0.25rem;">Model / Baseline</th>
+                <th style="padding: 0.5rem 0.25rem;">Overall</th>
+                <th style="padding: 0.5rem 0.25rem;">Sens / Spec</th>
+                <th style="padding: 0.5rem 0.25rem;">Extent</th>
+                <th style="padding: 0.5rem 0.25rem;">Asym / Border / Color</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;"><code>nop</code> (blank answer)</td>
+                <td style="padding: 0.5rem 0.25rem;">0.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:0%;height:100%;background:#ef4444;border-radius:3px;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 0%</td>
+                <td style="padding: 0.5rem 0.25rem;">0%</td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 0% / 0%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Gemini 3.8 Flash (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">22.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:22%;height:100%;background:#f59e0b;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 100%</td>
+                <td style="padding: 0.5rem 0.25rem;">18%</td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 17% / 15%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Gemini 4 Neon (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">35.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:35%;height:100%;background:#7c3aed;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">17% / 100%</td>
+                <td style="padding: 0.5rem 0.25rem;">0%</td>
+                <td style="padding: 0.5rem 0.25rem;">58% / 50% / 70%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">GPT-4o-mini (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">43.3%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:43.3%;height:100%;background:#f59e0b;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 100%</td>
+                <td style="padding: 0.5rem 0.25rem;">17%</td>
+                <td style="padding: 0.5rem 0.25rem;">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Pixtral-12B (Mistral)</td>
+                <td style="padding: 0.5rem 0.25rem;">50.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:50%;height:100%;background:#f59e0b;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">0% / 100%</td>
+                <td style="padding: 0.5rem 0.25rem;">54%</td>
+                <td style="padding: 0.5rem 0.25rem;">42% / 67% / 45%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">GPT-6.1 Sol (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">68.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:68%;height:100%;background:#7c3aed;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">59% triage</td>
+                <td style="padding: 0.5rem 0.25rem;">96%</td>
+                <td style="padding: 0.5rem 0.25rem;">50% / 50% / 60%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Claude Fable 5.2 (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">81.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:81%;height:100%;background:#10b981;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">83% / 83%</td>
+                <td style="padding: 0.5rem 0.25rem;">93%</td>
+                <td style="padding: 0.5rem 0.25rem;">67% / 50% / 90%</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem 0.25rem;"><code>oracle</code> (doctor ground truth)</td>
+                <td style="padding: 0.5rem 0.25rem;">100.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:100%;height:100%;background:#10b981;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">100% / 100%</td>
+                <td style="padding: 0.5rem 0.25rem;">100%</td>
+                <td style="padding: 0.5rem 0.25rem;">100% / 100% / 100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="body-sm" style="margin-top: 0.85rem; opacity: 0.85;">
+          <strong>Sensitivity vs. Specificity:</strong> <em>Sensitivity</em> = how many real cancers the AI catches. <em>Specificity</em> = how many harmless spots it correctly clears.<br>
+          <strong>100% repeatable by design:</strong> Every test uses fixed seeds, doctor-verified answers, and simple math grading—never another AI judging the answers. Run the same check today, next month, or inside Docker, and you get the exact same exam and grading every time.
         </p>
       </div>
     </div>

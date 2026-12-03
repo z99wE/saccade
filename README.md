@@ -23,6 +23,14 @@ answers are not invented, sampled, or judged by another model.
 
 ## How it works
 
+```mermaid
+flowchart LR
+  A["10,000 PathMNIST (CC BY 4.0)<br/>+ 32 ISIC 2018<br/>+ 100,000+ Synthetic"] --> B["Model Under Test<br/>(OpenRouter / Mistral / Groq / NIM)"]
+  B --> C["Deterministic Grader<br/>(public/grader.mjs — Zero AI Judge)"]
+  C --> D["Validation Gate<br/>(nop=0% · oracle=100%)"]
+  C --> E["Live Leaderboard<br/>(Cloudflare Workers + D1)"]
+```
+
 - **Browser-side BYOK.** Your provider key (OpenAI / Anthropic / Gemini) goes
   from the run form straight to the provider. Our server never sees it.
   A free baseline runs on Cloudflare Workers AI with no key at all.

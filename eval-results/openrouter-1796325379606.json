@@ -1,0 +1,291 @@
+{
+ "provider": "OpenRouter",
+ "model": "openai/gpt-4o-mini",
+ "summary": {
+  "total": 30,
+  "correct": 13,
+  "byType": {
+   "extent": {
+    "total": 6,
+    "correct": 1
+   },
+   "triage": {
+    "total": 24,
+    "correct": 12
+   }
+  },
+  "accuracy": 0.43333333333333335
+ },
+ "detail": [
+  {
+   "id": "t001",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t002",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t003",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t004",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t005",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t006",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t007",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t008",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t009",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t010",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t011",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t012",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t013",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t014",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t015",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t016",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t017",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t018",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t019",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t020",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t021",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t022",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t023",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t024",
+   "type": "triage",
+   "expected": "no",
+   "response": "no",
+   "ok": true,
+   "error": null,
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t025",
+   "type": "extent",
+   "expected": 60.3,
+   "response": "80",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t026",
+   "type": "extent",
+   "expected": 52,
+   "response": "60",
+   "ok": true,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t027",
+   "type": "extent",
+   "expected": 7.7,
+   "response": "30",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t028",
+   "type": "extent",
+   "expected": 38.1,
+   "response": "65",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t029",
+   "type": "extent",
+   "expected": 68.5,
+   "response": "45",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t030",
+   "type": "extent",
+   "expected": 2.5,
+   "response": "20",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  }
+ ]
+}
