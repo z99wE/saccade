@@ -189,7 +189,8 @@ const PROVIDERS = {
   gemini: { label: 'Gemini', defaultModel: 'gemini-2.0-flash' },
   'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
   mistral: { label: 'Mistral', defaultModel: 'pixtral-12b-2409' },
-  custom: { label: 'Custom (Groq / NVIDIA NIM / OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
+  openrouter: { label: 'OpenRouter', defaultModel: 'qwen/qwen3.8-27b' },
+  custom: { label: 'Custom (Groq / NVIDIA NIM / any OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
 };
 
 // ---- synthetic task space: 100,000 seeds × 5 families; certified slice for
@@ -356,8 +357,8 @@ async function askProvider(provider, apiKey, model, task) {
     });
   }
 
-  if (provider === 'custom') {
-    const base = ($('#baseurl').value.trim() || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
+  if (provider === 'custom' || provider === 'openrouter') {
+    const base = (provider === 'openrouter' ? 'https://openrouter.ai/api/v1' : ($('#baseurl').value.trim() || 'https://api.groq.com/openai/v1')).replace(/\/$/, '');
     const content = [{ type: 'text', text: question }];
     for (const d of await Promise.all(images)) content.push({ type: 'image_url', image_url: { url: d } });
     return withRetry(async () => {

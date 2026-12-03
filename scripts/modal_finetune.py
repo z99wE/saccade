@@ -25,9 +25,10 @@ app = modal.App("saccade-finetune")
 volume = modal.Volume.from_name("saccade-finetune", create_if_missing=True)
 texture_vol = modal.Volume.from_name("saccade-texture", create_if_missing=True)
 
-N_TRAIN = 4000
-N_EVAL = 240  # textured too — the grader needs them; small extra cost
-EPOCHS = 2
+import os as _os
+N_TRAIN = int(_os.environ.get("N_TRAIN", 4000))
+N_EVAL = int(_os.environ.get("N_EVAL", 240))  # textured too — the grader needs them; small extra cost
+EPOCHS = int(_os.environ.get("EPOCHS", 2))
 BASE_MODEL = "Qwen/Qwen2-VL-2B-Instruct"
 # FLUX.1-schnell: Apache-2.0 — fully commercial-usable, high quality at 1-4 steps.
 # We run img2img at low strength, then HARD-COMPOSITE: FLUX pixels are kept only
@@ -65,8 +66,8 @@ image = (
         remote_path="/repo/scripts",
     )
     .add_local_dir(
-        "/Users/souvikchakraborty/shippa/imaginativ/public/synthetic.mjs",
-        remote_path="/repo/public/synthetic.mjs",
+        "/Users/souvikchakraborty/shippa/imaginativ/public",
+        remote_path="/repo/public",
     )
 )
 
