@@ -16,16 +16,32 @@ import { certifiedSlice, paramsFor, metricsFor, maskRaster, W, H } from '../publ
 import { encodePNG } from './lib/png.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+loadDotEnv(join(ROOT, '.env'));
 const PROVIDER = process.env.PROVIDER ?? 'gemini';
 const LIMIT = parseInt(process.argv[2] ?? '0', 10); // 0 = all 232
 const POST_URL = process.env.POST_URL ?? 'https://saccade.festiya.workers.dev/api/runs';
+
+function loadDotEnv(file) {
+  if (!existsSync(file)) return;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (!m || process.env[m[1]]) continue;
+    process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+  }
+}
 
 const PROVIDERS = {
   gemini: {
     label: 'Gemini',
     env: 'GEMINI_API_KEY',
-    model: process.env.EVAL_MODEL ?? 'gemini-2.0-flash',
+    model: process.env.EVAL_MODEL ?? 'gemini-2.5-flash',
     ask: askGemini,
+  },
+  openrouter: {
+    label: 'OpenRouter',
+    env: 'OPENROUTER_API_KEY',
+    model: process.env.EVAL_MODEL ?? 'google/gemini-2.5-flash',
+    ask: askOpenAICompat('https://openrouter.ai/api/v1'),
   },
   mistral: {
     label: 'Mistral',
@@ -154,33 +170,47 @@ function askOpenAICompat(base) {
   };
 }
 
-// ---------- run loop (concurrency 2, retry on 429/5xx) ----------
+// ---------- run loop (concurrency 2, retry on 429/5xx, checkpoint/resume) ----------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function askWithRetry(task, imgs) {
   let lastErr;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     try { return await conf.ask(task, imgs); }
     catch (err) {
       lastErr = err;
       if (!/429|rate|502|503|529|timeout|high demand/i.test(String(err))) throw err;
-      await sleep(15000 * (i + 1));
+      const wait = 15000 * Math.pow(1.5, i);
+      console.warn(`  [retry ${i + 1}/5] ${task.id}: ${err.message} — waiting ${Math.round(wait / 1000)}s`);
+      await sleep(wait);
     }
   }
   throw lastErr;
 }
+
+const ckptDir = join(ROOT, 'eval-results');
+mkdirSync(ckptDir, { recursive: true });
+const ckptFile = join(ckptDir, `${PROVIDER}-checkpoint.json`);
+const ckpt = existsSync(ckptFile) ? JSON.parse(readFileSync(ckptFile, 'utf8')) : {};
 
 const imgsFor = (t) => {
   if (t.kind === 'synthetic') return [t.pngBuffer.toString('base64')];
   return t.images.map((p) => readFileSync(join(ROOT, 'public', p.replace(/^\//, ''))).toString('base64'));
 };
 
+const DELAY_MS = parseInt(process.env.EVAL_DELAY_MS ?? '0', 10);
 const t0 = Date.now();
 const detail = new Array(RUN_TASKS.length);
 let next = 0;
 async function worker() {
   while (next < RUN_TASKS.length) {
+    if (DELAY_MS > 0) await sleep(DELAY_MS);
     const idx = next++;
     const task = RUN_TASKS[idx];
+    if (ckpt[task.id] && !ckpt[task.id].error) {
+      detail[idx] = ckpt[task.id];
+      process.stdout.write(detail[idx].ok ? '✓' : '·');
+      continue;
+    }
     let response = '', ok = false, error = null;
     try {
       response = await askWithRetry(task, imgsFor(task));
@@ -189,6 +219,8 @@ async function worker() {
       error = String(err?.message || err).slice(0, 200);
     }
     detail[idx] = { id: task.id, type: task.type, expected: task.answer, response, ok, error, dx: task.meta?.dx };
+    ckpt[task.id] = detail[idx];
+    if (idx % 10 === 9) writeFileSync(ckptFile, JSON.stringify(ckpt));
     process.stdout.write(`${ok ? '✓' : error ? '✗' : '·'}${idx % 20 === 19 ? ' ' : ''}`);
     if (idx % 40 === 39) process.stdout.write(` [${idx + 1}/${RUN_TASKS.length} ${Math.round((Date.now() - t0) / 1000)}s]\n`);
   }

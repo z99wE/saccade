@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.git/
+.env
+eval-results/
+*.log
+.DS_Store

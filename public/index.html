@@ -43,17 +43,16 @@
       <div>
         <h1 class="display-xl">The eye exam<br>for AI vision.</h1>
         <p class="body-lg hero-sub">
-          AI models now read skin photos and help decide: could this be cancer?
-          But who checks the checker? Saccade is a fixed eye exam for AI — the same
-          lesion questions, with answers that were proven before the model sat down.
-          A model that misreads a mole fails here, not in a clinic.
+          People already use AI to check worrying moles and skin spots—but how do we know
+          the AI is actually seeing them clearly? Saccade tests AI against real doctor-checked
+          skin photos so mistakes get caught here, not when someone's health is on the line.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/run">Test your model — free</a>
           <a class="btn btn-secondary" href="#/how">How answers are proven</a>
         </div>
         <div class="promo-banner-lilac">
-          <span class="caption">100,000-TASK SYNTHETIC SPACE · 200-TASK CERTIFIED SLICE · 31 EXPERT-GRADED CLINICAL TASKS</span>
+          <span class="caption">100,000+ PRACTICE SKIN CHECKS · 200 VERIFIED TESTS · 32 DOCTOR-CHECKED PHOTOS</span>
           <a class="btn btn-magenta" href="#/benchmark">See the tasks</a>
         </div>
       </div>
@@ -71,29 +70,80 @@
   <section class="section" id="problem" data-page="home">
     <h2 class="headline">The problem this solves</h2>
     <p class="body">
-      Two teams have the same blind spot: <strong>clinical teams</strong> evaluating AI
-      copilots over medical imagery, and <strong>AI teams shipping vision products</strong>
-      with no way to regression-test visual accuracy. Human-labeled benchmarks are expensive,
-      noisy, and frozen in the past. Model self-evaluation is circular. Saccade is the third
-      option: tasks whose correct answer exists before the model is ever asked.
+      Doctors and app builders both face the same problem: when an AI looks at a
+      skin photo, how do you know it's not just guessing? Human-checked test sets
+      are slow and expensive, and letting AI grade itself doesn't work. Saccade
+      uses skin photos and practice checks where the right answer is already proven
+      before the AI ever sees it.
     </p>
     <div class="card-grid">
       <div class="feature-card">
-        <span class="caption">FOR RESPONDERS</span>
-        <h3 class="card-title">Trust, per question type</h3>
-        <p class="body-sm">Know whether your model can be trusted for detection but not extent — or the reverse. Route each question to a model that has passed it.</p>
+        <span class="caption">FOR CLINICS &amp; PATIENTS</span>
+        <h3 class="card-title">Know what the AI gets right</h3>
+        <p class="body-sm">See whether an AI can spot a worrying mole, judge its size, or notice uneven borders—so you know where it's reliable and where it isn't.</p>
       </div>
       <div class="feature-card">
-        <span class="caption">FOR AI TEAMS</span>
-        <h3 class="card-title">A regression suite that ships</h3>
-        <p class="body-sm">Freeze the set, run it in CI with your own key, catch visual-reasoning regressions before your customers do. 31 dermoscopy tasks, expert-annotated — zero labeling budget.</p>
+        <span class="caption">FOR APP BUILDERS</span>
+        <h3 class="card-title">Catch mistakes before launch</h3>
+        <p class="body-sm">Run the same fixed set of doctor-checked skin photos anytime you update your AI, and catch blind spots before real people use it.</p>
       </div>
       <div class="feature-card">
         <span class="caption">FOR EVERYONE</span>
-        <h3 class="card-title">Public receipts</h3>
-        <p class="body-sm">Every task ships with its answer, its mask, and its measured cross-check. Nothing here asks you to trust a benchmark you can't inspect.</p>
+        <h3 class="card-title">Open &amp; verifiable</h3>
+        <p class="body-sm">Every test comes with the real photo, the doctor's answer, and the exact measurement. Nothing is hidden behind a black box.</p>
       </div>
     </div>
+
+    <div class="reality-check-box" id="reality-check">
+      <img class="reality-check-img" id="rc-img" src="" alt="Real clinical skin lesion photo">
+      <div>
+        <span class="caption">SKIN CANCER TRIAGE · REAL CLINICAL EXAMPLES</span>
+        <h3 class="card-title" style="margin: 0.35rem 0 0.5rem;">See what doctors marked vs. what AI is asked</h3>
+        <div class="reality-check-tabs" id="rc-tabs" role="tablist" aria-label="Clinical skin lesion cases"></div>
+        <p class="body-sm" id="rc-desc" style="margin-bottom: 0.5rem;"></p>
+        <p class="body-sm" style="opacity: 0.7; font-size: 0.8rem;">
+          Why this matters: early melanoma screening depends on spotting subtle changes in mole shape, border, and color.
+          Educational &amp; research use only — not medical advice.
+        </p>
+      </div>
+    </div>
+    <script>
+      fetch('/tasks.json').then(r => r.json()).then(data => {
+        const cases = (data.tasks || []).filter(t => t.type === 'triage').slice(0, 3);
+        const tabs = document.getElementById('rc-tabs');
+        const img = document.getElementById('rc-img');
+        const desc = document.getElementById('rc-desc');
+        if (!cases.length || !tabs) return;
+        const show = (i) => {
+          const c = cases[i];
+          img.src = c.images[0];
+          img.alt = 'Clinical skin lesion case ' + (i + 1);
+          const label = c.answer === 'yes' ? 'Melanoma (confirmed by dermatologist)' : 'Benign / Not melanoma (confirmed by dermatologist)';
+          desc.textContent = '';
+          const qStrong = document.createElement('strong');
+          qStrong.textContent = 'Question: ';
+          const aStrong = document.createElement('strong');
+          aStrong.textContent = "Doctor's answer: ";
+          desc.append(qStrong, '"' + c.question + '"', document.createElement('br'), aStrong, label);
+          [...tabs.children].forEach((b, idx) => {
+            const active = idx === i;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+        };
+        cases.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          b.className = 'reality-tab' + (i === 0 ? ' active' : '');
+          b.textContent = 'Case ' + (i + 1);
+          b.onclick = () => show(i);
+          tabs.appendChild(b);
+        });
+        show(0);
+      }).catch(() => {});
+    </script>
   </section>
 
 

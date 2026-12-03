@@ -6,3 +6,4 @@ dist/
 *.rtf
 *saccade-keys*
 *keys*.txt
+.cache/
