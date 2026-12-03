@@ -97,6 +97,35 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
 
+    // ---- POST /api/gen-image — free image generation via Workers AI (FLUX.1-schnell) ----
+    // Rate-limited; returns a PNG. Used to texture synthetic tasks into realistic imagery.
+    if (url.pathname === '/api/gen-image' && req.method === 'POST') {
+      if (rateLimited(`genimg:${clientIp(req)}`, 20, 3_600_000)) {
+        return json({ error: 'image generation rate limit reached — try later' }, 429);
+      }
+      let body: any;
+      try { body = await req.json(); } catch { return json({ error: 'invalid json' }, 400); }
+      const prompt = String(body.prompt ?? '').slice(0, 1000);
+      if (prompt.length < 8) return json({ error: 'prompt (8–1000 chars) required' }, 400);
+      const negative = String(body.negative_prompt ?? 'blurry, low quality, watermark, text').slice(0, 500);
+      try {
+        const result: any = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt });
+        let bytes: ArrayBuffer;
+        if (result instanceof ArrayBuffer) bytes = result;
+        else if (result?.image) {
+          const bin = atob(String(result.image));
+          const buf = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+          bytes = buf.buffer;
+        } else throw new Error('unexpected image response shape');
+        const head = new Uint8Array(bytes.slice(0, 4));
+        const isJpeg = head[0] === 0xff && head[1] === 0xd8;
+        return new Response(bytes, { headers: { 'content-type': isJpeg ? 'image/jpeg' : 'image/png', 'cache-control': 'public, max-age=86400' } });
+      } catch (e: any) {
+        return json({ error: 'image generation failed: ' + String(e?.message || e).slice(0, 200) }, 502);
+      }
+    }
+
     // ---- POST /api/runs — store a completed eval run ----
     if (url.pathname === '/api/runs' && req.method === 'POST') {
       if (rateLimited(`runs:${clientIp(req)}`, 20, 60_000)) {
