@@ -190,6 +190,7 @@ const PROVIDERS = {
   'workers-ai': { label: 'Workers AI (free baseline)', defaultModel: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
   mistral: { label: 'Mistral', defaultModel: 'pixtral-12b-2409' },
   openrouter: { label: 'OpenRouter', defaultModel: 'qwen/qwen3.8-27b' },
+  nim: { label: 'NVIDIA NIM', defaultModel: 'nvidia/nemotron-3.5-super-vl-120b-a12b' },
   custom: { label: 'Custom (Groq / NVIDIA NIM / any OpenAI-compatible)', defaultModel: '', needsBaseUrl: true },
 };
 
@@ -357,8 +358,8 @@ async function askProvider(provider, apiKey, model, task) {
     });
   }
 
-  if (provider === 'custom' || provider === 'openrouter') {
-    const base = (provider === 'openrouter' ? 'https://openrouter.ai/api/v1' : ($('#baseurl').value.trim() || 'https://api.groq.com/openai/v1')).replace(/\/$/, '');
+  if (provider === 'custom' || provider === 'openrouter' || provider === 'nim') {
+    const base = (provider === 'openrouter' ? 'https://openrouter.ai/api/v1' : provider === 'nim' ? 'https://integrate.api.nvidia.com/v1' : ($('#baseurl').value.trim() || 'https://api.groq.com/openai/v1')).replace(/\/$/, '');
     const content = [{ type: 'text', text: question }];
     for (const d of await Promise.all(images)) content.push({ type: 'image_url', image_url: { url: d } });
     return withRetry(async () => {
@@ -417,13 +418,25 @@ async function runEval(e) {
   $('#results').hidden = true;
 
   const allTasks = tasksForSet(state.set);
-  const tasks = provider === 'workers-ai' ? allTasks.slice(0, 12) : allTasks;
+  let tasks = provider === 'workers-ai' ? allTasks.slice(0, 12) : allTasks;
+  // ---- budget cap: estimated per-task cost, run stops before overshooting ----
+  const PRICES = { // USD per 1M tokens [input, output]; conservative image estimate below
+    openai: [2.5, 10], anthropic: [3, 15], gemini: [0.1, 0.4], mistral: [0.3, 1],
+    openrouter: [0.2, 0.6], nim: [0.5, 1.5], custom: [0.2, 0.6], 'workers-ai': [0, 0],
+  };
+  const budgetCap = Math.max(0.01, parseFloat($('#budget').value) || (state.defaultBudget ?? 1));
+  const price = PRICES[provider] || [0.2, 0.6];
+  const estPerTask = (1400 * price[0] + 30 * price[1]) / 1e6; // ~1400 tokens per 384px image + prompt
+  let spent = 0, stoppedForBudget = false;
+  const budgetNote = () => ` · est. spend $${spent.toFixed(3)} / cap $${budgetCap.toFixed(2)}`;
   const t0 = performance.now();
   const detail = new Array(tasks.length);
   let done = 0;
 
   const worker = async (queue) => {
     while (queue.length && !abortRun.signal.aborted) {
+      if (spent + estPerTask > budgetCap) { stoppedForBudget = true; queue.length = 0; break; }
+      spent += estPerTask;
       const idx = queue.shift();
       const task = tasks[idx];
       let response = '', ok = false, error = null;
@@ -437,7 +450,7 @@ async function runEval(e) {
       done++;
       const pct = Math.round((done / tasks.length) * 100);
       $('#progress-fill').style.width = pct + '%';
-      $('#progress-text').textContent = `${done}/${tasks.length} tasks · model: ${modelInput}`;
+      $('#progress-text').textContent = `${done}/${tasks.length} tasks · model: ${modelInput}${budgetNote()}`;
     }
   };
   const queue = tasks.map((_, i) => i);
@@ -485,6 +498,7 @@ async function runEval(e) {
   $('#results-note').textContent = failures.length
     ? `${failures.length} task(s) errored — first: ${failures[0].error}`
     : `Graded in ${(duration / 1000).toFixed(1)}s against dermatologist labels and expert masks. Arithmetic, not opinion.`;
+  if (stoppedForBudget) $('#results-note').textContent = `Stopped at budget cap $${budgetCap.toFixed(2)} (estimated) after ${done}/${tasks.length} tasks — raise the cap to continue. ` + $('#results-note').textContent;
 
   try {
     const orgKey = document.getElementById('orgkey')?.value.trim();
@@ -635,6 +649,10 @@ async function initOrgPanel() {
   // Turnstile: render only when the server has a site key configured
   try {
     const cfg = await (await fetch('/api/config')).json();
+    if (Number.isFinite(cfg.default_budget_usd)) {
+      state.defaultBudget = cfg.default_budget_usd;
+      const b = $('#budget'); if (b && !b.dataset.touched) b.value = cfg.default_budget_usd.toFixed(2);
+    }
     if (cfg.turnstile_site_key) {
       state.turnstileSiteKey = cfg.turnstile_site_key;
       $('#turnstile-row').hidden = false;
@@ -721,6 +739,7 @@ async function initOrgPanel() {
   loadLeaderboard();
   $('#run-form').addEventListener('submit', runEval);
   $('#taskset').addEventListener('change', (e) => { state.set = e.target.value; renderBenchmark(); });
+  $('#budget').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
   $('#provider').addEventListener('change', (e) => {
     $('#baseurl-row').hidden = e.target.value !== 'custom';
   });

@@ -150,9 +150,34 @@ export default {
       return json({ runs: results, limit, offset, org: orgId });
     }
 
-    // ---- GET /api/config — public client config (Turnstile site key when set) ----
+    // ---- GET /api/config — public client config (Turnstile site key + default budget cap) ----
     if (url.pathname === '/api/config' && req.method === 'GET') {
-      return json({ turnstile_site_key: env.TURNSTILE_SITE_KEY || null });
+      let defaultBudget = 1.0;
+      try {
+        const row = await env.DB.prepare("SELECT value FROM settings WHERE key='default_budget_usd'").first<{ value: string }>();
+        if (row && Number.isFinite(parseFloat(row.value))) defaultBudget = Math.min(100, Math.max(0.01, parseFloat(row.value)));
+      } catch { /* table may not exist yet */ }
+      return json({ turnstile_site_key: env.TURNSTILE_SITE_KEY || null, default_budget_usd: defaultBudget });
+    }
+
+    // ---- POST /api/admin/budget — set the global default budget cap (org admin code required) ----
+    if (url.pathname === '/api/admin/budget' && req.method === 'POST') {
+      if (rateLimited(`budget:${clientIp(req)}`, 10, 3_600_000)) {
+        return json({ error: 'rate limit reached — try later' }, 429);
+      }
+      let body: any;
+      try { body = await req.json(); } catch { return json({ error: 'invalid json' }, 400); }
+      const adminCode = String(body.admin_code ?? '');
+      const budget = parseFloat(String(body.budget_usd ?? ''));
+      if (!adminCode || !Number.isFinite(budget) || budget < 0.01 || budget > 100) {
+        return json({ error: 'admin_code and budget_usd (0.01–100) required' }, 400);
+      }
+      const hash = await sha256hex(adminCode);
+      const org = await env.DB.prepare('SELECT id, name FROM orgs WHERE admin_code_hash = ?').bind(hash).first<{ id: string; name: string }>();
+      if (!org) return json({ error: 'invalid admin code' }, 403);
+      await env.DB.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('default_budget_usd', ?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at")
+        .bind(String(budget), new Date().toISOString()).run();
+      return json({ ok: true, org: org.name, default_budget_usd: budget });
     }
 
     // ---- POST /api/orgs — create an org (Turnstile-gated), returns key + admin code ONCE ----

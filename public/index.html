@@ -197,6 +197,7 @@
           <option value="workers-ai">Free baseline model (no key needed)</option>
           <option value="mistral">Mistral (Pixtral — free tier available)</option>
           <option value="openrouter">OpenRouter (many models, one key)</option>
+          <option value="nim">NVIDIA NIM (vision models)</option>
           <option value="custom">Custom — Groq / NVIDIA NIM / any OpenAI-compatible</option>
         </select>
       </div>
@@ -220,6 +221,10 @@
           <option value="synthetic">Synthetic dermoscopy — certified 200</option>
           <option value="practice">Practice — 50 fresh synthetic tasks</option>
         </select>
+      </div>
+      <div class="run-row">
+        <label class="caption" for="budget">Budget cap for this run (USD) — the run stops before overshooting</label>
+        <input id="budget" class="text-input" type="number" min="0.01" max="100" step="0.01" value="1.00" autocomplete="off">
       </div>
       <div class="run-row">
         <label class="caption" for="orgkey">Org API key <span aria-hidden="true">(</span>optional — tags the run to your workspace<span aria-hidden="true">)</span></label>
