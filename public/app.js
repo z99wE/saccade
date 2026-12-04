@@ -665,10 +665,10 @@ async function loadLeaderboard() {
     }
     const sorted = [...runs].sort((a, b) => b.correct / b.total - a.correct / a.total);
     body.innerHTML = sorted
-      .map((r) => {
+      .map((r, idx) => {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
         const overall = (100 * r.correct) / r.total;
-        return `<tr>
+        return `<tr class="lb-row" data-lb-idx="${idx}" tabindex="0" role="button" aria-expanded="false">
           <td><strong>${escapeHtml(r.model)}</strong></td>
           <td>${escapeHtml(r.provider)}</td>
           <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
@@ -677,6 +677,30 @@ async function loadLeaderboard() {
         </tr>`;
       })
       .join('');
+    body.querySelectorAll('tr.lb-row').forEach((tr) => {
+      const toggle = () => {
+        const next = tr.nextElementSibling;
+        if (next && next.classList.contains('lb-detail-row')) {
+          next.remove();
+          tr.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        const r = sorted[parseInt(tr.dataset.lbIdx, 10)];
+        const bt = typeof r?.by_type === 'string' ? JSON.parse(r.by_type) : r?.by_type || {};
+        const bars = ['triage', 'extent', 'asymmetry', 'border', 'color'].map((k) => {
+          const s = bt[k];
+          const p = s?.total ? (100 * s.correct) / s.total : 0;
+          return `<div><div class="caption">${k.toUpperCase()} · ${s?.total ? `${s.correct}/${s.total} (${p.toFixed(0)}%)` : '—'}</div><div class="lb-bar-track"><div class="lb-bar-fill" style="width:${p.toFixed(1)}%"></div></div></div>`;
+        }).join('');
+        const detailTr = document.createElement('tr');
+        detailTr.className = 'lb-detail-row';
+        detailTr.innerHTML = `<td colspan="5"><div class="lb-bars">${bars}</div></td>`;
+        tr.after(detailTr);
+        tr.setAttribute('aria-expanded', 'true');
+      };
+      tr.addEventListener('click', toggle);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
   } catch {
     body.innerHTML = '<tr><td colspan="6" class="body-sm">Leaderboard unavailable right now.</td></tr>';
   }
@@ -821,4 +845,11 @@ async function initOrgPanel() {
     $('#baseurl-row').hidden = e.target.value !== 'custom';
   });
   initOrgPanel();
+  const asciiHero = $('#ascii-hero');
+  if (asciiHero && window.mountGrainient) {
+    const wrap = document.createElement('div');
+    wrap.style.minHeight = '260px';
+    asciiHero.replaceWith(wrap);
+    window.mountGrainient(wrap, { colors: ['#fdfcfa', '#f3ebd8', '#cdd3f2', '#d64570', '#221c33'], flow: 0.85, silk: 0.35, speed: 0.6 });
+  }
 })();
