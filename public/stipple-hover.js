@@ -36,8 +36,8 @@
     [63, 31, 55, 23, 61, 29, 53, 21],
   ];
   var CELL = 5;      // px per stipple cell
-  var DOT = 1.5;     // dot size
-  var MAX_ALPHA = 0.22;  // peak opacity at full hover — still light
+  var DOT = 2.2;     // dot size
+  var MAX_ALPHA = 0.75;  // peak opacity at full hover — clearly visible
   var FADE_MS = 550;     // hover fade in/out
   var SPEED = 0.00005;   // very slow fold
 
@@ -86,8 +86,8 @@
           var thresh = (BAYER[gy & 7][gx & 7] + 0.5) / 64;
           if (v <= thresh) continue;
           var c = palette(v);
-          var a = MAX_ALPHA * level * Math.min(1, (v - thresh) * 2.2);
-          ctx.fillStyle = 'rgba(' + (c[0] * 0.55 + 30 | 0) + ',' + (c[1] * 0.55 + 28 | 0) + ',' + (c[2] * 0.55 + 40 | 0) + ',' + a.toFixed(3) + ')';
+          var a = MAX_ALPHA * level * Math.min(1, (v - thresh) * 4.5);
+          ctx.fillStyle = 'rgba(' + (c[0] * 0.72 + 18 | 0) + ',' + (c[1] * 0.72 + 16 | 0) + ',' + (c[2] * 0.72 + 26 | 0) + ',' + a.toFixed(3) + ')';
           ctx.fillRect(gx * CELL + (CELL - DOT) / 2, gy * CELL + (CELL - DOT) / 2, DOT, DOT);
         }
       }
