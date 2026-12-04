@@ -702,7 +702,11 @@ async function loadLeaderboard() {
         const bars = ['triage', 'extent', 'asymmetry', 'border', 'color'].map((k) => {
           const s = bt[k];
           const p = s?.total ? (100 * s.correct) / s.total : 0;
-          return `<div><div class="caption">${k.toUpperCase()} · ${s?.total ? `${s.correct}/${s.total} (${p.toFixed(0)}%)` : '—'}</div><div class="lb-bar-track"><div class="lb-bar-fill" style="width:${p.toFixed(1)}%"></div></div></div>`;
+          const color = p >= 70 ? 'var(--semantic-success)' : p >= 35 ? 'var(--block-navy)' : 'var(--accent-magenta)';
+          return `<div class="lb-skill-card">
+            <div class="lb-skill-head"><span class="caption">${k.toUpperCase()}</span><span class="caption"><strong>${s?.total ? `${p.toFixed(0)}%` : '—'}</strong></span></div>
+            <div class="lb-bar-track"><div class="lb-bar-fill" style="width:${p.toFixed(1)}%;background:${color}"></div></div>
+          </div>`;
         }).join('');
         const detailTr = document.createElement('tr');
         detailTr.className = 'lb-detail-row';

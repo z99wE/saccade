@@ -665,3 +665,7 @@ button:focus-visible {
 @keyframes barPulse { 0% { transform: scaleX(0.92); } 50% { transform: scaleX(1.03); } 100% { transform: scaleX(1); } }
 .lb-bar-fill { transform-origin: left center; transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1); }
 .lb-detail-row.is-pulsed .lb-bar-fill { animation: barPulse 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ---------- Branded comparative leaderboard skill cards ---------- */
+.lb-skill-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: var(--s-sm); }
+.lb-skill-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
