@@ -866,5 +866,11 @@ async function initOrgPanel() {
       compareDivider.style.left = `${val}%`;
     });
   }
+  const orbit = $('#chrome-orbit');
+  if (orbit) {
+    const toggleHalo = () => orbit.classList.toggle('is-halo');
+    orbit.addEventListener('click', toggleHalo);
+    orbit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHalo(); } });
+  }
   initOrgPanel();
 })();

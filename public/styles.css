@@ -565,3 +565,43 @@ button:focus-visible {
   margin: 0;
 }
 .compare-caption { max-width: 640px; margin: var(--s-sm) auto 0; text-align: center; }
+
+/* ---------- Chrome Orbit (3D gyroscope rings) ---------- */
+.chrome-orbit {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: auto;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-full);
+  border: 3px solid transparent;
+  background: linear-gradient(135deg, #fdfcfa, #cdd3f2, #221c33, #d64570) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.orbit-r1 { animation: orbitSpin1 9s linear infinite; }
+.orbit-r2 { inset: 26px; animation: orbitSpin2 12s linear infinite reverse; }
+.orbit-r3 { inset: 54px; animation: orbitSpin3 7s linear infinite; }
+.orbit-core {
+  position: absolute;
+  inset: 96px;
+  border-radius: var(--r-full);
+  background: radial-gradient(circle at 35% 35%, #fdfcfa, #cdd3f2 45%, #221c33 95%);
+  box-shadow: 0 12px 32px rgba(34, 28, 51, 0.25);
+}
+.chrome-orbit.is-halo .orbit-ring {
+  animation: none;
+  transform: rotateX(72deg) rotateY(0deg) scale(1.05);
+}
+@keyframes orbitSpin1 { from { transform: rotateX(62deg) rotateY(0deg); } to { transform: rotateX(62deg) rotateY(360deg); } }
+@keyframes orbitSpin2 { from { transform: rotateX(-55deg) rotateY(0deg); } to { transform: rotateX(-55deg) rotateY(360deg); } }
+@keyframes orbitSpin3 { from { transform: rotateY(65deg) rotateX(0deg); } to { transform: rotateY(65deg) rotateX(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-ring { animation: none; } }
