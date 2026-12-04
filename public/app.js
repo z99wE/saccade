@@ -976,5 +976,22 @@ async function initOrgPanel() {
       if (idx >= full.length) { h1.innerHTML = `${line1}<br>${line2}`; clearInterval(iv); }
     }, 35);
   }
+  const cu = $('#eval-countup');
+  if (cu) {
+    const runCountUp = () => {
+      const target = 10232, start = performance.now(), dur = 1600;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        cu.textContent = Math.round(target * eased).toLocaleString();
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((e) => e.isIntersecting)) { runCountUp(); obs.disconnect(); }
+    }).observe(cu);
+    cu.addEventListener('mouseenter', runCountUp);
+  }
   initOrgPanel();
 })();
