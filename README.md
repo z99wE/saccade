@@ -54,13 +54,18 @@ flowchart LR
   (CI regression gate for your model).
 - `schema.sql` — D1 tables (runs, orgs, org keys, memberships).
 
-## Run it
+## Run & reproduce any score
 
 ```bash
-npm install
-npm test          # grader unit tests
-npm run dev       # wrangler dev on :8787
-npm run deploy    # wrangler deploy
+git clone https://github.com/souvikchakraborty/saccade.git && cd saccade
+npm install                                      # Node 20+, zero Python/GPU needed
+npm test                                         # deterministic grader + dataset tests
+node scripts/validate-gate.mjs                   # sanity gate: nop=0.0%, oracle=100.0%
+PROVIDER=openrouter EVAL_MODEL=qwen/qwen4-max \
+  OPENROUTER_API_KEY=sk-or-... \
+  node scripts/headless-eval.mjs 100             # reproduce any leaderboard score
+npm run dev                                      # local UI on http://127.0.0.1:8787
+npm run deploy                                   # deploy to Cloudflare Workers
 ```
 
 Regenerate the task set from the ISIC archive (network + minutes):
@@ -69,7 +74,22 @@ Regenerate the task set from the ISIC archive (network + minutes):
 node scripts/fetch-isic.mjs
 ```
 
-## Adding a healthcare domain
+## Frequently asked questions
+
+**What does Saccade actually test?**
+It shows an AI model real skin lesion photos and asks five simple questions: Is it cancer or harmless? How much of the photo does it cover? Is the shape even? Is the edge smooth or jagged? How many colors are inside?
+
+**Where do the right answers come from?**
+Real doctors already diagnosed the clinical photos years ago, and the generated photos are built with exact math. No AI grades another AI.
+
+**How is the score calculated?**
+It is the percentage of questions the model gets right. For cancer vs. harmless, we also check how many real cancers the model catches and how many harmless moles it clears, so a model cannot cheat by calling everything cancer.
+
+**Can I test my own photos?**
+Yes. On the Run page, pick "Your own images", drop up to 100 photos with a simple `labels.csv` file, and run it. Your photos stay in your browser and are never uploaded to our servers.
+
+**Why does it cost me nothing to host?**
+Your API key and your photos go straight from your browser to your AI provider. Our servers only store public benchmark scores.
 
 The structure is domain-generic: any archive with (a) expert-curated labels or
 masks and (b) a license that permits redistribution of the shipped subset can

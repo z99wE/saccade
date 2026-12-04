@@ -483,3 +483,30 @@ button:focus-visible {
   .method-step { transition: none; }
   .method-step:hover { transform: none; }
 }
+
+/* ---------- micro-interactions & BYO dropzone ---------- */
+.btn:active { transform: translateY(1px); }
+.method-step { transition: transform 180ms ease, border-color 180ms ease; }
+.method-step:hover { transform: translateY(-2px); }
+.byo-drop {
+  border: 1px dashed rgba(253, 252, 250, 0.35);
+  border-radius: var(--r-md);
+  padding: var(--s-md);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.byo-drop:hover, .byo-drop:focus-within {
+  border-color: var(--block-lime);
+  background: rgba(253, 252, 250, 0.04);
+}
+.byo-drop-input { display: none; }
+.byo-drop-title { margin-bottom: 0.35rem; }
+
+/* ---------- mobile & tablet responsiveness ---------- */
+@media (max-width: 720px) {
+  body { overflow-x: hidden; }
+  .ascii { min-width: 0; width: 100%; font-size: 11px; }
+  .reality-check-box { overflow-x: auto; }
+  .display-xl { font-size: 40px; letter-spacing: -0.8px; }
+}

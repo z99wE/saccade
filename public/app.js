@@ -221,12 +221,52 @@ function practiceSynthetic(n) {
 }
 
 function tasksForSet(set) {
+  if (set === 'byo') return state.byoTasks || [];
   const isic = state.tasks.filter((t) => t.meta?.source === 'isic-2018');
   if (set === 'derma') return isic;
   if (set === 'synthetic') return CERTIFIED_SYNTH;
   if (set === 'practice') return practiceSynthetic(50);
   if (set === 'all') return [...CERTIFIED_SYNTH, ...isic];
   return isic; // default view: the real clinical dataset
+}
+
+async function handleByoFiles(fileList) {
+  const files = Array.from(fileList || []);
+  const csvFile = files.find((f) => f.name.toLowerCase().endsWith('.csv'));
+  const imgs = files.filter((f) => f.type.startsWith('image/') && f.size <= 10 * 1024 * 1024);
+  if (imgs.length > 100) {
+    $('#byo-status').textContent = `Too many images (${imgs.length}). Browser mode is capped at 100 — use scripts/headless-eval.mjs for larger sets.`;
+    state.byoTasks = [];
+    return;
+  }
+  if (!csvFile || imgs.length === 0) {
+    $('#byo-status').textContent = 'Need both images (<=10 MB each) and a labels.csv file (filename,type,answer).';
+    state.byoTasks = [];
+    return;
+  }
+  const byName = new Map(imgs.map((f) => [f.name.toLowerCase(), f]));
+  const text = await csvFile.text();
+  const rows = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const VALID_TYPES = new Set(['triage', 'extent', 'asymmetry', 'border', 'color']);
+  const tasks = [];
+  for (let i = 0; i < rows.length; i++) {
+    const parts = rows[i].split(',').map((s) => s.trim());
+    if (parts.length < 3) continue;
+    const [fname, rawType, ...rest] = parts;
+    if (i === 0 && fname.toLowerCase() === 'filename') continue;
+    const type = rawType.toLowerCase();
+    if (!VALID_TYPES.has(type)) continue;
+    const file = byName.get(fname.toLowerCase());
+    if (!file) continue;
+    const dataUrl = await new Promise((res, rej) => {
+      const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file);
+    });
+    tasks.push({ id: `byo-${tasks.length + 1}`, type, image: dataUrl, answer: rest.join(',').trim(), meta: { source: 'byo' } });
+  }
+  state.byoTasks = tasks;
+  $('#byo-status').textContent = tasks.length
+    ? `Ready: ${tasks.length} matched tasks from ${imgs.length} images (stays in your browser).`
+    : '0 filenames in labels.csv matched your dropped images. Check filename,type,answer.';
 }
 
 const dataUrlCache = new Map();
@@ -418,7 +458,13 @@ async function runEval(e) {
   $('#results').hidden = true;
 
   const allTasks = tasksForSet(state.set);
-  let tasks = provider === 'workers-ai' ? allTasks.slice(0, 12) : allTasks;
+  if (state.set === 'byo' && !allTasks.length) {
+    showRunError('Drop your images + labels.csv first (max 100 images).');
+    return;
+  }
+  const taskLimit = parseInt($('#tasklimit')?.value || '0', 10);
+  const slicedTasks = taskLimit > 0 ? allTasks.slice(0, taskLimit) : allTasks;
+  let tasks = provider === 'workers-ai' ? slicedTasks.slice(0, 12) : slicedTasks;
   // ---- budget cap: estimated per-task cost, run stops before overshooting ----
   const PRICES = { // USD per 1M tokens [input, output]; conservative image estimate below
     openai: [2.5, 10], anthropic: [3, 15], gemini: [0.1, 0.4], mistral: [0.3, 1],
@@ -500,15 +546,17 @@ async function runEval(e) {
     : `Graded in ${(duration / 1000).toFixed(1)}s against dermatologist labels and expert masks. Arithmetic, not opinion.`;
   if (stoppedForBudget) $('#results-note').textContent = `Stopped at budget cap $${budgetCap.toFixed(2)} (estimated) after ${done}/${tasks.length} tasks — raise the cap to continue. ` + $('#results-note').textContent;
 
-  try {
-    const orgKey = document.getElementById('orgkey')?.value.trim();
-    await fetch('/api/runs', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', ...(orgKey ? { authorization: 'Bearer ' + orgKey } : {}) },
-      body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration }),
-    });
-    loadLeaderboard();
-  } catch { /* leaderboard storage is best-effort */ }
+  if (state.set !== 'byo') {
+    try {
+      const orgKey = document.getElementById('orgkey')?.value.trim();
+      await fetch('/api/runs', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...(orgKey ? { authorization: 'Bearer ' + orgKey } : {}) },
+        body: JSON.stringify({ provider: PROVIDERS[provider].label, model: modelInput, total: s.total, correct: s.correct, by_type: s.byType, duration_ms: duration }),
+      });
+      loadLeaderboard();
+    } catch { /* leaderboard storage is best-effort */ }
+  }
 
   running = false;
   abortRun = null;
@@ -738,7 +786,37 @@ async function initOrgPanel() {
   renderBenchmark();
   loadLeaderboard();
   $('#run-form').addEventListener('submit', runEval);
-  $('#taskset').addEventListener('change', (e) => { state.set = e.target.value; renderBenchmark(); });
+  $('#taskset').addEventListener('change', (e) => {
+    state.set = e.target.value;
+    $('#byo-row').hidden = e.target.value !== 'byo';
+    renderBenchmark();
+  });
+  const byoSample = $('#byo-sample-csv');
+  if (byoSample) {
+    byoSample.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const csv = 'filename,type,answer\ncase1.jpg,triage,melanoma\ncase2.jpg,triage,benign\ncase3.jpg,extent,24\ncase4.jpg,asymmetry,asymmetric\ncase5.jpg,border,irregular\ncase6.jpg,color,3\n';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'labels.csv';
+      a.click();
+    });
+  }
+  const byoDrop = $('#byo-drop');
+  const byoFiles = $('#byo-files');
+  if (byoDrop && byoFiles) {
+    byoDrop.addEventListener('click', () => byoFiles.click());
+    byoDrop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); byoFiles.click(); } });
+    byoFiles.addEventListener('change', (e) => handleByoFiles(e.target.files));
+    byoDrop.addEventListener('dragover', (e) => { e.preventDefault(); byoDrop.style.borderColor = 'var(--block-lime)'; });
+    byoDrop.addEventListener('dragleave', () => { byoDrop.style.borderColor = 'rgba(253,252,250,0.35)'; });
+    byoDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      byoDrop.style.borderColor = 'rgba(253,252,250,0.35)';
+      handleByoFiles(e.dataTransfer.files);
+    });
+  }
   $('#budget').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
   $('#provider').addEventListener('change', (e) => {
     $('#baseurl-row').hidden = e.target.value !== 'custom';

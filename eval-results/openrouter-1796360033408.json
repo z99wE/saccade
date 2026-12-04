@@ -1,0 +1,107 @@
+{
+ "provider": "OpenRouter",
+ "model": "stepfun/step-5",
+ "summary": {
+  "total": 10,
+  "correct": 0,
+  "byType": {
+   "triage": {
+    "total": 10,
+    "correct": 0
+   }
+  },
+  "accuracy": 0
+ },
+ "detail": [
+  {
+   "id": "t001",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t002",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t003",
+   "type": "triage",
+   "expected": "yes",
+   "response": "no",
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t004",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t005",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t006",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t007",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t008",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t009",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  },
+  {
+   "id": "t010",
+   "type": "triage",
+   "expected": "yes",
+   "response": null,
+   "ok": false,
+   "error": null,
+   "dx": "melanoma"
+  }
+ ]
+}

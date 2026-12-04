@@ -126,20 +126,40 @@ function mulberry32(a) {
 }
 
 // ---------- build task list ----------
+const dsIdx = process.argv.indexOf('--dataset');
+const DATASET_DIR = process.env.DATASET_DIR ?? (dsIdx !== -1 ? process.argv[dsIdx + 1] : null);
 const DATASET = process.env.DATASET ?? 'core'; // core | commercial | all
-const clinical = JSON.parse(readFileSync(join(ROOT, 'public', 'tasks.json'), 'utf8')).tasks;
-const synSlice = certifiedSlice(200);
-const commercialPath = join(ROOT, 'public', 'commercial-tasks.json');
-const commercial = (DATASET === 'commercial' || DATASET === 'all') && existsSync(commercialPath)
-  ? JSON.parse(readFileSync(commercialPath, 'utf8')).tasks
-  : [];
 const tasks = [];
-for (const t of clinical) tasks.push({ ...t, kind: 'clinical' });
-for (const t of synSlice) {
-  const p = paramsFor(t.seed);
-  metricsFor(p);
-  const png = encodePNG(W, H, renderRGB(p));
-  tasks.push({ ...t, kind: 'synthetic', pngBuffer: png });
+if (DATASET_DIR) {
+  const VALID_TYPES = new Set(['triage', 'extent', 'asymmetry', 'border', 'color']);
+  const csvPath = join(DATASET_DIR, 'labels.csv');
+  if (!existsSync(csvPath)) { console.error(`missing ${csvPath}`); process.exit(1); }
+  const rows = readFileSync(csvPath, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  for (let i = 0; i < rows.length; i++) {
+    const parts = rows[i].split(',').map((s) => s.trim());
+    if (parts.length < 3) continue;
+    const [fname, rawType, ...rest] = parts;
+    if (i === 0 && fname.toLowerCase() === 'filename') continue;
+    const type = rawType.toLowerCase();
+    const imgPath = join(DATASET_DIR, fname);
+    if (!VALID_TYPES.has(type) || !existsSync(imgPath)) continue;
+    tasks.push({ id: `byo-${tasks.length + 1}`, type, answer: rest.join(',').trim(), kind: 'clinical', pngBuffer: readFileSync(imgPath) });
+  }
+} else {
+  const clinical = JSON.parse(readFileSync(join(ROOT, 'public', 'tasks.json'), 'utf8')).tasks;
+  const synSlice = certifiedSlice(200);
+  const commercialPath = join(ROOT, 'public', 'commercial-tasks.json');
+  const commercial = (DATASET === 'commercial' || DATASET === 'all') && existsSync(commercialPath)
+    ? JSON.parse(readFileSync(commercialPath, 'utf8')).tasks
+    : [];
+  for (const t of clinical) tasks.push({ ...t, kind: 'clinical' });
+  for (const t of synSlice) {
+    const p = paramsFor(t.seed);
+    metricsFor(p);
+    const png = encodePNG(W, H, renderRGB(p));
+    tasks.push({ ...t, kind: 'synthetic', pngBuffer: png });
+  }
+  for (const t of commercial) tasks.push({ ...t, kind: 'clinical' });
 }
 const RUN_TASKS = LIMIT ? tasks.slice(0, LIMIT) : tasks;
 console.log(`provider=${PROVIDER} model=${conf.model} tasks=${RUN_TASKS.length}`);
@@ -257,7 +277,7 @@ mkdirSync(outDir, { recursive: true });
 const file = join(outDir, `${PROVIDER}-${Date.now()}.json`);
 writeFileSync(file, JSON.stringify({ provider: conf.label, model: conf.model, summary: s, detail }, null, 1));
 console.log('saved', file);
-try {
+if (!DATASET_DIR) try {
   const res = await fetch(POST_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
