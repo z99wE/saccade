@@ -512,7 +512,7 @@ button:focus-visible {
 }
 
 /* ---------- Grainient & tabular leaderboard ---------- */
-.grainient-container { position: relative; width: 100%; overflow: hidden; border-radius: var(--r-lg); min-height: 240px; }
+.grainient-container { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: var(--r-lg); min-height: 360px; align-self: stretch; }
 .grainient-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 0; }
 .grainient-container > *:not(.grainient-canvas) { position: relative; z-index: 1; }
 #leaderboard-table { font-variant-numeric: tabular-nums; }
