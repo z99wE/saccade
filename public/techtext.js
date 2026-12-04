@@ -26,7 +26,7 @@
     ctx.clearRect(0, 0, w, h);
 
     const size = Math.min(72, Math.max(36, w / 8));
-    ctx.font = `700 ${size}px Inter, sans-serif`;
+    ctx.font = `700 ${size}px 'JetBrains Mono', monospace`;
     ctx.textBaseline = 'middle';
     const totalW = ctx.measureText(text).width;
     let x = (w - totalW) / 2;
