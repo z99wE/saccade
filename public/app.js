@@ -872,5 +872,16 @@ async function initOrgPanel() {
     orbit.addEventListener('click', toggleHalo);
     orbit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHalo(); } });
   }
+  const h1 = $('.hero .display-xl');
+  if (h1 && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    const target = h1.innerText;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let step = 0;
+    const iv = setInterval(() => {
+      h1.textContent = target.split('').map((ch, i) => (ch === '\n' || ch === ' ' || i < step ? ch : chars[Math.floor(Math.random() * chars.length)])).join('');
+      step += 1.2;
+      if (step >= target.length) { h1.innerHTML = 'Catch AI blind spots<br>in cancer screening.'; clearInterval(iv); }
+    }, 24);
+  }
   initOrgPanel();
 })();
