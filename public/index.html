@@ -148,6 +148,13 @@
                 <td style="padding: 0.5rem 0.25rem;">58% / 50% / 70%</td>
               </tr>
               <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Inkling 2 Mini (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">37.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:37%;height:100%;background:#7c3aed;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">58% / 67%</td>
+                <td style="padding: 0.5rem 0.25rem;">4%</td>
+                <td style="padding: 0.5rem 0.25rem;">33% / 50% / 65%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
                 <td style="padding: 0.5rem 0.25rem;">GPT-4o-mini (OpenRouter)</td>
                 <td style="padding: 0.5rem 0.25rem;">43.3%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:43.3%;height:100%;background:#f59e0b;border-radius:3px;transition:width 1s ease;"></div></div></td>
                 <td style="padding: 0.5rem 0.25rem;">0% / 100%</td>
@@ -169,11 +176,25 @@
                 <td style="padding: 0.5rem 0.25rem;">50% / 50% / 60%</td>
               </tr>
               <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">Qwen4 Max (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">73.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:73%;height:100%;background:#10b981;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">62% triage</td>
+                <td style="padding: 0.5rem 0.25rem;">93%</td>
+                <td style="padding: 0.5rem 0.25rem;">58% / 67% / 75%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
                 <td style="padding: 0.5rem 0.25rem;">Claude Fable 5.2 (OpenRouter)</td>
                 <td style="padding: 0.5rem 0.25rem;">81.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:81%;height:100%;background:#10b981;border-radius:3px;transition:width 1s ease;"></div></div></td>
                 <td style="padding: 0.5rem 0.25rem;">83% / 83%</td>
                 <td style="padding: 0.5rem 0.25rem;">93%</td>
                 <td style="padding: 0.5rem 0.25rem;">67% / 50% / 90%</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.06);">
+                <td style="padding: 0.5rem 0.25rem;">GPT-6.2 Astra (OpenRouter)</td>
+                <td style="padding: 0.5rem 0.25rem;">82.0%<div style="height:6px;background:rgba(0,0,0,0.08);border-radius:3px;margin-top:4px;"><div style="width:82%;height:100%;background:#10b981;border-radius:3px;transition:width 1s ease;"></div></div></td>
+                <td style="padding: 0.5rem 0.25rem;">71% triage</td>
+                <td style="padding: 0.5rem 0.25rem;">96%</td>
+                <td style="padding: 0.5rem 0.25rem;">58% / 67% / 100%</td>
               </tr>
               <tr>
                 <td style="padding: 0.5rem 0.25rem;"><code>oracle</code> (doctor ground truth)</td>
@@ -186,6 +207,8 @@
           </table>
         </div>
         <p class="body-sm" style="margin-top: 0.85rem; opacity: 0.85;">
+          <strong>Score Legend:</strong> <span style="color:#10b981;">■</span> 70%+ Strong &nbsp; <span style="color:#7c3aed;">■</span> 35–69% Partial &nbsp; <span style="color:#f59e0b;">■</span> &lt;35% / 0% Sensitivity &nbsp; <span style="color:#ef4444;">■</span> 0% Baseline<br>
+          <strong>Categories:</strong> <em>Triage</em> (cancer yes/no) · <em>Extent</em> (lesion area %) · <em>Asymmetry</em> · <em>Border</em> · <em>Color</em>.<br>
           <strong>Sensitivity vs. Specificity:</strong> <em>Sensitivity</em> = how many real cancers the AI catches. <em>Specificity</em> = how many harmless spots it correctly clears.<br>
           <strong>100% repeatable by design:</strong> Every test uses fixed seeds, doctor-verified answers, and simple math grading—never another AI judging the answers. Run the same check today, next month, or inside Docker, and you get the exact same exam and grading every time.
         </p>

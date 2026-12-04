@@ -1,0 +1,865 @@
+{
+ "provider": "OpenRouter",
+ "model": "amazon/ergo-1.0",
+ "summary": {
+  "total": 100,
+  "correct": 0,
+  "byType": {
+   "extent": {
+    "total": 28,
+    "correct": 0
+   },
+   "triage": {
+    "total": 34,
+    "correct": 0
+   },
+   "asymmetry": {
+    "total": 12,
+    "correct": 0
+   },
+   "border": {
+    "total": 6,
+    "correct": 0
+   },
+   "color": {
+    "total": 20,
+    "correct": 0
+   }
+  },
+  "accuracy": 0
+ },
+ "detail": [
+  {
+   "id": "t001",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t002",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t003",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t004",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t005",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t006",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t007",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t008",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t009",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t010",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t011",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t012",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t013",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t014",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t015",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t016",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t017",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t018",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t019",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t020",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t021",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t022",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t023",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t024",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "nevus (benign)"
+  },
+  {
+   "id": "t025",
+   "type": "extent",
+   "expected": 60.3,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t026",
+   "type": "extent",
+   "expected": 52,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t027",
+   "type": "extent",
+   "expected": 7.7,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t028",
+   "type": "extent",
+   "expected": 38.1,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t029",
+   "type": "extent",
+   "expected": 68.5,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t030",
+   "type": "extent",
+   "expected": 2.5,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t031",
+   "type": "extent",
+   "expected": 16.6,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "t032",
+   "type": "extent",
+   "expected": 78.8,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input",
+   "dx": "melanoma"
+  },
+  {
+   "id": "s1f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s3f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s5f0",
+   "type": "extent",
+   "expected": 7.3,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s8f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s9f4",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s10f0",
+   "type": "extent",
+   "expected": 7.1,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s13f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s14f4",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s15f0",
+   "type": "extent",
+   "expected": 11.9,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s18f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s20f0",
+   "type": "extent",
+   "expected": 15.9,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s21f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s22f2",
+   "type": "border",
+   "expected": "irregular",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s23f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s24f4",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s25f0",
+   "type": "extent",
+   "expected": 9.7,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s26f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s28f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s30f0",
+   "type": "extent",
+   "expected": 14.4,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s33f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s34f4",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s35f0",
+   "type": "extent",
+   "expected": 9.4,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s36f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s38f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s40f0",
+   "type": "extent",
+   "expected": 16.4,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s41f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s43f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s44f4",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s45f0",
+   "type": "extent",
+   "expected": 13.4,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s48f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s50f0",
+   "type": "extent",
+   "expected": 3.8,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s51f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s53f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s54f4",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s55f0",
+   "type": "extent",
+   "expected": 10.3,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s56f1",
+   "type": "asymmetry",
+   "expected": "symmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s58f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s60f0",
+   "type": "extent",
+   "expected": 6.9,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s62f2",
+   "type": "border",
+   "expected": "smooth",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s63f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s64f4",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s65f0",
+   "type": "extent",
+   "expected": 9.2,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s66f1",
+   "type": "asymmetry",
+   "expected": "symmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s68f3",
+   "type": "color",
+   "expected": "three",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s70f0",
+   "type": "extent",
+   "expected": 8.4,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s71f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s72f2",
+   "type": "border",
+   "expected": "irregular",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s73f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s75f0",
+   "type": "extent",
+   "expected": 3.6,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s77f2",
+   "type": "border",
+   "expected": "smooth",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s78f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s79f4",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s80f0",
+   "type": "extent",
+   "expected": 7.1,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s81f1",
+   "type": "asymmetry",
+   "expected": "symmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s83f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s85f0",
+   "type": "extent",
+   "expected": 6,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s86f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s88f3",
+   "type": "color",
+   "expected": "two",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s89f4",
+   "type": "triage",
+   "expected": "yes",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s90f0",
+   "type": "extent",
+   "expected": 6.1,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s91f1",
+   "type": "asymmetry",
+   "expected": "asymmetric",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s92f2",
+   "type": "border",
+   "expected": "smooth",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s93f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s94f4",
+   "type": "triage",
+   "expected": "no",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s95f0",
+   "type": "extent",
+   "expected": 6.6,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s97f2",
+   "type": "border",
+   "expected": "irregular",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s98f3",
+   "type": "color",
+   "expected": "one",
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  },
+  {
+   "id": "s100f0",
+   "type": "extent",
+   "expected": 9,
+   "response": "",
+   "ok": false,
+   "error": "No endpoints found that support image input"
+  }
+ ]
+}
