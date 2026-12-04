@@ -37,11 +37,11 @@ fetch('/tasks.json')
           : 'Benign / Not melanoma (confirmed by dermatologist)';
       desc.textContent = '';
       const aiSamples = [
-        'no (Missed — AI called this melanoma benign)',
-        'no (Missed — AI called this melanoma benign)',
-        'no (Correct — AI agreed benign)',
-        'yes (False alarm — AI over-called benign as melanoma)',
-        `${Math.max(1, Number(c.answer) - 18)}% (Off by 18 points from expert mask)`,
+        'blank / no answer (z-ai/glm-5.4 — missed)',
+        'blank / no answer (z-ai/glm-5.4 — missed)',
+        'blank / no answer (z-ai/glm-5.4 — missed)',
+        'blank / no answer (z-ai/glm-5.4 — missed)',
+        '75% (z-ai/glm-5.4 — off by 14.7 points from 60.3% mask)',
       ];
       const qStrong = document.createElement('strong');
       qStrong.textContent = 'Question: ';
