@@ -16,7 +16,11 @@
 fetch('/tasks.json')
   .then((r) => r.json())
   .then((data) => {
-    const cases = (data.tasks || []).filter((t) => t.type === 'triage').slice(0, 3);
+    const all = data.tasks || [];
+    const mel = all.filter((t) => t.type === 'triage' && t.answer === 'yes').slice(0, 2);
+    const ben = all.filter((t) => t.type === 'triage' && t.answer === 'no').slice(0, 2);
+    const ext = all.filter((t) => t.type === 'extent').slice(0, 1);
+    const cases = [...mel, ...ben, ...ext].slice(0, 5);
     const tabs = document.getElementById('rc-tabs');
     const img = document.getElementById('rc-img');
     const desc = document.getElementById('rc-desc');
@@ -26,8 +30,9 @@ fetch('/tasks.json')
       const c = cases[i];
       img.src = c.images[0];
       img.alt = 'Clinical skin lesion case ' + (i + 1);
-      const label =
-        c.answer === 'yes'
+      const label = c.type === 'extent'
+        ? `${c.answer}% lesion coverage (expert segmentation mask)`
+        : c.answer === 'yes'
           ? 'Melanoma (confirmed by dermatologist)'
           : 'Benign / Not melanoma (confirmed by dermatologist)';
       desc.textContent = '';
