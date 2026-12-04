@@ -703,3 +703,15 @@ button:focus-visible {
   transition: opacity 200ms ease;
 }
 .clinical-blur.is-revealed .blur-warn { opacity: 0; pointer-events: none; }
+
+/* ---------- Branded terminal style for #ascii-how & #ascii-method ---------- */
+.ascii.ascii-dark {
+  background: var(--block-navy);
+  color: var(--canvas);
+  border: 1px solid rgba(253, 252, 250, 0.14);
+  border-radius: var(--r-lg);
+  padding: var(--s-lg);
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: 0 20px 40px rgba(22, 24, 26, 0.12);
+}
