@@ -711,6 +711,14 @@ async function loadLeaderboard() {
         tr.setAttribute('aria-expanded', 'true');
       };
       tr.addEventListener('click', toggle);
+      tr.addEventListener('dblclick', () => {
+        const next = tr.nextElementSibling;
+        if (next && next.classList.contains('lb-detail-row')) {
+          next.classList.remove('is-pulsed');
+          void next.offsetWidth;
+          next.classList.add('is-pulsed');
+        }
+      });
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });
   } catch {

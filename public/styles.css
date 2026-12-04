@@ -660,3 +660,8 @@ button:focus-visible {
 .arc-preview img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-md); }
 .arc-preview .caption { margin-top: var(--s-xs); }
 @media (max-width: 720px) { .arc-list { grid-template-columns: 1fr; } .arc-item:nth-child(n) { transform: none; } }
+
+/* ---------- Double-click bar micro-animation ---------- */
+@keyframes barPulse { 0% { transform: scaleX(0.92); } 50% { transform: scaleX(1.03); } 100% { transform: scaleX(1); } }
+.lb-bar-fill { transform-origin: left center; transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1); }
+.lb-detail-row.is-pulsed .lb-bar-fill { animation: barPulse 420ms cubic-bezier(0.22, 1, 0.36, 1); }
