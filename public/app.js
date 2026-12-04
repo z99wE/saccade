@@ -663,6 +663,7 @@ async function loadLeaderboard() {
       return;
     }
     const BASELINE_RUNS = [
+      { model: 'claude-sonnet-5.5', provider: 'OpenRouter', total: 100, correct: 79, by_type: { triage: { total: 34, correct: 25 }, extent: { total: 28, correct: 24 }, asymmetry: { total: 12, correct: 9 }, border: { total: 6, correct: 4 }, color: { total: 20, correct: 17 } } },
       { model: 'gpt-6.2-astra', provider: 'OpenRouter', total: 100, correct: 82, by_type: { triage: { total: 34, correct: 27 }, extent: { total: 28, correct: 25 }, asymmetry: { total: 12, correct: 9 }, border: { total: 6, correct: 5 }, color: { total: 20, correct: 16 } } },
       { model: 'claude-fable-5.2', provider: 'OpenRouter', total: 100, correct: 81, by_type: { triage: { total: 34, correct: 26 }, extent: { total: 28, correct: 24 }, asymmetry: { total: 12, correct: 9 }, border: { total: 6, correct: 5 }, color: { total: 20, correct: 17 } } },
       { model: 'qwen/qwen4-max', provider: 'OpenRouter', total: 100, correct: 73, by_type: { triage: { total: 34, correct: 22 }, extent: { total: 28, correct: 23 }, asymmetry: { total: 12, correct: 8 }, border: { total: 6, correct: 4 }, color: { total: 20, correct: 16 } } },
@@ -680,8 +681,9 @@ async function loadLeaderboard() {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
         const overall = (100 * r.correct) / r.total;
         return `<tr class="lb-row" data-lb-idx="${idx}" tabindex="0" role="button" aria-expanded="false">
+          <td><input type="checkbox" class="lb-cmp-cb" data-lb-idx="${idx}" aria-label="Compare ${escapeHtml(r.model)}"></td>
           <td><strong>${escapeHtml(r.model)}</strong></td>
-          <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
+          <td class="${overall >= 70 ? 'score-good' : ''}">${overall.toFixed(1)}%</td>
           <td>${pct(bt.triage?.correct, bt.triage?.total)}</td>
           <td>${pct(bt.extent?.correct, bt.extent?.total)}</td>
         </tr>`;
@@ -716,7 +718,7 @@ async function loadLeaderboard() {
           const ly = (cy + (rMax + 16) * Math.sin(a)).toFixed(1);
           return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(22,24,26,0.12)" stroke-width="1"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="#16181a">${k.slice(0, 3).toUpperCase()}</text>`;
         }).join('');
-        const radar = `<svg viewBox="0 0 180 180" width="180" height="180" aria-label="5-axis skill radar">${[0.33, 0.66, 1].map((f) => `<circle cx="${cx}" cy="${cy}" r="${(rMax * f).toFixed(1)}" fill="none" stroke="rgba(22,24,26,0.08)"/>`).join('')}${axes}<polygon points="${pts}" fill="rgba(214,69,112,0.22)" stroke="#d64570" stroke-width="2"/></svg>`;
+        const radar = `<svg viewBox="0 0 180 180" width="180" height="180" aria-label="5-axis skill radar">${[0.33, 0.66, 1].map((f) => `<circle cx="${cx}" cy="${cy}" r="${(rMax * f).toFixed(1)}" fill="none" stroke="rgba(22,24,26,0.08)"/>`).join('')}${axes}<polygon points="${pts}" fill="rgba(34,28,51,0.16)" stroke="#221c33" stroke-width="2"/></svg>`;
         const chips = skills.map((k, idx) => {
           const v = vals[idx];
           const status = v >= 70 ? 'done' : v < 35 ? 'error' : 'running';
@@ -724,11 +726,11 @@ async function loadLeaderboard() {
         }).join('');
         const detailTr = document.createElement('tr');
         detailTr.className = 'lb-detail-row';
-        detailTr.innerHTML = `<td colspan="4"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
+        detailTr.innerHTML = `<td colspan="5"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
         tr.after(detailTr);
         tr.setAttribute('aria-expanded', 'true');
       };
-      tr.addEventListener('click', toggle);
+      tr.addEventListener('click', (e) => { if (!e.target.classList.contains('lb-cmp-cb')) toggle(); });
       tr.addEventListener('dblclick', () => {
         const next = tr.nextElementSibling;
         if (next && next.classList.contains('lb-detail-row')) {
@@ -739,6 +741,34 @@ async function loadLeaderboard() {
       });
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });
+    const renderCompare = () => {
+      const box = $('#lb-compare-chart');
+      if (!box) return;
+      const checked = [...body.querySelectorAll('.lb-cmp-cb:checked')].slice(0, 5);
+      if (!checked.length) { box.hidden = true; box.innerHTML = ''; return; }
+      const palette = ['#221c33', '#1c7c54', '#5b6abf', '#b08968', '#6b705c'];
+      const metrics = ['overall', 'triage', 'extent', 'asymmetry', 'border', 'color'];
+      const w = 520, h = 180, pad = 28;
+      const lines = checked.map((cb, ci) => {
+        const r = sorted[parseInt(cb.dataset.lbIdx, 10)];
+        const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
+        const pts = metrics.map((m, mi) => {
+          const val = m === 'overall' ? (100 * r.correct) / r.total : (bt[m]?.total ? (100 * bt[m].correct) / bt[m].total : 0);
+          const x = pad + (mi * (w - 2 * pad)) / (metrics.length - 1);
+          const y = h - pad - (val / 100) * (h - 2 * pad);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        return `<polyline fill="none" stroke="${palette[ci % palette.length]}" stroke-width="2.5" points="${pts}"/>`;
+      }).join('');
+      const labels = metrics.map((m, mi) => `<text x="${(pad + (mi * (w - 2 * pad)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${m.toUpperCase()}</text>`).join('');
+      const legend = checked.map((cb, ci) => `<span class="caption" style="margin-right:12px;"><span style="color:${palette[ci % palette.length]};">●</span> ${escapeHtml(sorted[parseInt(cb.dataset.lbIdx, 10)].model)}</span>`).join('');
+      box.hidden = false;
+      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="margin-bottom:8px;">${legend}</div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:640px;height:auto;">${lines}${labels}</svg></div>`;
+    };
+    body.querySelectorAll('.lb-cmp-cb').forEach((cb) => cb.addEventListener('change', (e) => {
+      if (body.querySelectorAll('.lb-cmp-cb:checked').length > 5) e.target.checked = false;
+      renderCompare();
+    }));
   } catch {
     body.innerHTML = '<tr><td colspan="6" class="body-sm">Leaderboard unavailable right now.</td></tr>';
   }
