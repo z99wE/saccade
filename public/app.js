@@ -780,7 +780,7 @@ async function loadLeaderboard() {
         return `<span class="caption" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--canvas);border:1px solid var(--hairline);"><span style="width:10px;height:10px;border-radius:999px;background:${col};display:inline-block;"></span>${escapeHtml(r.model)} (${((100 * r.correct) / r.total).toFixed(1)}%)</span>`;
       }).join('');
       box.hidden = false;
-      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">${legend}</div><button type="button" class="btn btn-secondary" id="cmp-replay" style="padding:4px 12px;font-size:12px;">Replay</button></div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
+      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${legend}</div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
       const animateLines = () => {
         box.querySelectorAll('.cmp-line').forEach((pl) => {
           const len = pl.getTotalLength ? pl.getTotalLength() : 800;
