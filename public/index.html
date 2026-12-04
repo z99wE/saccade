@@ -556,6 +556,20 @@
     </div>
   </section>
 
+  <section class="section compare-section" aria-label="Doctor vs AI vision comparison">
+    <div class="compare-box" id="compare-box">
+      <img src="/tasks/t001.png" alt="What the doctor sees: full clinical dermoscopy photo" class="compare-img">
+      <div class="compare-overlay" id="compare-overlay">
+        <img src="/tasks/t001.png" alt="What the AI sees: low-contrast cropped view" class="compare-img compare-ai">
+      </div>
+      <div class="compare-divider" id="compare-divider"></div>
+      <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Slide to compare what the doctor sees versus what the AI sees">
+    </div>
+    <p class="body-sm compare-caption">
+      <strong>What the doctor sees</strong> (left) vs. <strong>What the AI sees</strong> (right). Can AI pass the exam to triage a cancer before it happens?
+    </p>
+  </section>
+
   <footer class="footer">
     <div class="footer-grid">
       <div>

@@ -856,6 +856,16 @@ async function initOrgPanel() {
   $('#provider').addEventListener('change', (e) => {
     $('#baseurl-row').hidden = e.target.value !== 'custom';
   });
+  const compareRange = $('#compare-range');
+  const compareOverlay = $('#compare-overlay');
+  const compareDivider = $('#compare-divider');
+  if (compareRange && compareOverlay && compareDivider) {
+    compareRange.addEventListener('input', (e) => {
+      const v = `${e.target.value}%`;
+      compareOverlay.style.width = v;
+      compareDivider.style.left = v;
+    });
+  }
   initOrgPanel();
   const asciiHero = $('#ascii-hero');
   if (asciiHero && window.mountGrainient) {
