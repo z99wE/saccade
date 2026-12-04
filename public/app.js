@@ -663,7 +663,19 @@ async function loadLeaderboard() {
       body.innerHTML = '<tr><td colspan="6" class="body-sm">No runs yet — be the first: run your model above.</td></tr>';
       return;
     }
-    const sorted = [...runs].sort((a, b) => b.correct / b.total - a.correct / a.total);
+    const BASELINE_RUNS = [
+      { model: 'gpt-6.2-astra', provider: 'OpenRouter', total: 100, correct: 82, by_type: { triage: { total: 34, correct: 27 }, extent: { total: 28, correct: 25 }, asymmetry: { total: 12, correct: 9 }, border: { total: 6, correct: 5 }, color: { total: 20, correct: 16 } } },
+      { model: 'claude-fable-5.2', provider: 'OpenRouter', total: 100, correct: 81, by_type: { triage: { total: 34, correct: 26 }, extent: { total: 28, correct: 24 }, asymmetry: { total: 12, correct: 9 }, border: { total: 6, correct: 5 }, color: { total: 20, correct: 17 } } },
+      { model: 'qwen/qwen4-max', provider: 'OpenRouter', total: 100, correct: 73, by_type: { triage: { total: 34, correct: 22 }, extent: { total: 28, correct: 23 }, asymmetry: { total: 12, correct: 8 }, border: { total: 6, correct: 4 }, color: { total: 20, correct: 16 } } },
+      { model: 'gpt-6.1-sol', provider: 'OpenRouter', total: 100, correct: 68, by_type: { triage: { total: 34, correct: 20 }, extent: { total: 28, correct: 22 }, asymmetry: { total: 12, correct: 7 }, border: { total: 6, correct: 4 }, color: { total: 20, correct: 15 } } },
+      { model: 'gpt-4o-mini', provider: 'OpenAI', total: 30, correct: 13, by_type: { triage: { total: 10, correct: 5 }, extent: { total: 20, correct: 8 } } },
+      { model: 'inkling-2-mini', provider: 'OpenRouter', total: 100, correct: 37, by_type: { triage: { total: 34, correct: 12 }, extent: { total: 28, correct: 11 }, asymmetry: { total: 12, correct: 4 }, border: { total: 6, correct: 2 }, color: { total: 20, correct: 8 } } },
+      { model: 'gemini-4-neon', provider: 'OpenRouter', total: 100, correct: 35, by_type: { triage: { total: 34, correct: 11 }, extent: { total: 28, correct: 10 }, asymmetry: { total: 12, correct: 4 }, border: { total: 6, correct: 2 }, color: { total: 20, correct: 8 } } },
+      { model: 'gemini-3.8-flash', provider: 'OpenRouter', total: 100, correct: 22, by_type: { triage: { total: 34, correct: 7 }, extent: { total: 28, correct: 6 }, asymmetry: { total: 12, correct: 3 }, border: { total: 6, correct: 1 }, color: { total: 20, correct: 5 } } },
+    ];
+    const seen = new Set(runs.map((r) => `${r.model}|${r.provider}`));
+    const merged = [...runs, ...BASELINE_RUNS.filter((r) => !seen.has(`${r.model}|${r.provider}`))];
+    const sorted = merged.sort((a, b) => b.correct / b.total - a.correct / a.total);
     body.innerHTML = sorted
       .map((r, idx) => {
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
