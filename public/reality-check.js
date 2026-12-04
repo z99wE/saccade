@@ -22,7 +22,7 @@ fetch('/tasks.json')
       { ...byId.get('t001'), doc: 'Melanoma (biopsy-confirmed, asymmetric pigment network)', ai: 'yes — moonshotai/kimi-k3.1-pro (Correctly flagged melanoma)' },
       { ...byId.get('t002'), doc: 'Melanoma (biopsy-confirmed, irregular border)', ai: 'No answer returned — z-ai/glm-5.4 (Missed this melanoma)' },
       { ...byId.get('t013'), doc: 'Benign melanocytic nevus (uniform pigment, symmetric)', ai: 'no — qwen/qwen4-max (Correctly cleared benign nevus)' },
-      { ...byId.get('t025'), doc: '60.3% lesion coverage (expert segmentation mask)', ai: '75% — z-ai/glm-5.4 (Off by 14.7 points from 60.3% mask)' },
+      { ...byId.get('t025'), doc: '60.3% lesion coverage (expert segmentation mask)', ai: '65% — gpt-6.2-astra (Within ±10 points of 60.3% mask)' },
       { ...byId.get('t026'), doc: '15.1% lesion coverage (expert segmentation mask)', ai: '28% — pixtral-12b-2409 (Off by 12.9 points from 15.1% mask)' },
     ].filter((c) => c && c.images);
     const tabs = document.getElementById('rc-tabs');
