@@ -157,7 +157,13 @@ img { max-width: 100%; display: block; }
    background, below its content. */
 [data-stipple-hover] { position: relative; isolation: isolate; overflow: hidden; }
 [data-stipple-hover] .stipple-hover-canvas {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+}
+/* full-page background stipple canvas (class used instead of inline styles —
+   the CSP blocks style attributes) */
+.stipple-bg-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 0; opacity: 0.55;
 }
 [data-stipple-hover] > :not(.stipple-hover-canvas) { position: relative; z-index: 1; }
 

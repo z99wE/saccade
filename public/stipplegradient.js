@@ -7,8 +7,8 @@
   }
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText =
-    'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.55;';
+  // Class-based styling: the CSP (style-src 'self') blocks inline style attrs.
+  canvas.className = 'stipple-bg-canvas';
   document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;

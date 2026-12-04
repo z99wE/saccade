@@ -59,8 +59,8 @@
       h = Math.max(1, Math.round(r.height));
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
+      // CSS sizes the element (100%/100% via stylesheet); only the bitmap is
+      // set here, because the CSP blocks inline style attributes.
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.ceil(w / CELL);
       rows = Math.ceil(h / CELL);
