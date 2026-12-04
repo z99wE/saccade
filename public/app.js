@@ -608,12 +608,14 @@ function renderBenchmark() {
         <span class="blur-warn caption">Clinical skin lesion photo · Click to reveal</span>
       </button>`
         : `<button type="button" class="clinical-blur" aria-label="Clinical dermoscopy photo, click to reveal"><img class="static-img" src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy"><span class="blur-warn caption">Clinical skin lesion photo · Click to reveal</span></button>`}
-      <p class="q">${t.question}</p>
-      <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
-      <p class="a caption src-note">${t.meta?.source === 'synthetic' ? 'Generated image · answer fixed by construction' : 'Real clinical image · dermatologist-confirmed reference'}</p>
+      <p class="q">${t.meta?.source === 'synthetic' ? `Synthetic ${t.type} puzzle` : t.type === 'extent' ? `Lesion coverage: ${t.answer}% (expert mask)` : t.answer === 'yes' ? 'Melanoma (biopsy-confirmed)' : 'Benign nevus (dermatologist-confirmed)'}</p>
     </div>`
     )
     .join('');
+
+  grid.querySelectorAll('.clinical-blur').forEach((btn) => {
+    btn.addEventListener('click', () => btn.classList.add('is-revealed'));
+  });
 
   if (tasks.length > shown.length) {
     const note = document.createElement('p');
