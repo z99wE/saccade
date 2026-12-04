@@ -758,3 +758,20 @@ button:focus-visible {
 }
 @keyframes grainMassDrift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .grain-mass-stage { animation: none; } }
+
+/* ---------- Wave Lettering under saccade logo ---------- */
+.wave-lettering { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 14px; overflow: hidden; }
+.wave-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(22, 24, 26, 0.42);
+  animation: waveSwell 5.5s ease-in-out infinite alternate;
+}
+.wave-l2 { animation-delay: -2.75s; }
+@keyframes waveSwell {
+  0% { transform: translateY(2px); opacity: 0.28; filter: blur(1px); }
+  50% { transform: translateY(-2px); opacity: 0.72; filter: blur(0px); }
+  100% { transform: translateY(2px); opacity: 0.35; filter: blur(0.6px); }
+}
+@media (prefers-reduced-motion: reduce) { .wave-line { animation: none; filter: none; opacity: 0.6; } }

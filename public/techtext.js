@@ -26,5 +26,4 @@
   };
   requestAnimationFrame(() => requestAnimationFrame(reveal));
   el.addEventListener('click', replay);
-  el.addEventListener('mouseenter', replay);
 })();
