@@ -1027,5 +1027,9 @@ async function initOrgPanel() {
   if (gmStage && window.mountGrainient) {
     window.mountGrainient(gmStage, { colors: ['#fdfcfa', '#f3ebd8', '#cdd3f2', '#d64570', '#221c33'], flow: 0.85, silk: 0.35, speed: 0.6 });
   }
+  const navBrand = $('#nav-brand');
+  if (navBrand && window.mountGrainient) {
+    window.mountGrainient(navBrand, { colors: ['#fdfcfa', '#f3ebd8', '#cdd3f2', '#d64570', '#221c33'], flow: 0.85, silk: 0.35, speed: 0.6 });
+  }
   initOrgPanel();
 })();
