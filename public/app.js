@@ -756,7 +756,7 @@ async function loadLeaderboard() {
       const metrics = cmpScope === 'clinical'
         ? ['overall', 'triage', 'extent']
         : cmpScope === 'abcd'
-          ? ['asymmetry', 'border', 'color']
+          ? ['asymmetry', 'border', 'color', 'extent']
           : ['overall', 'triage', 'extent', 'asymmetry', 'border', 'color'];
       const w = 620, h = 210, padL = 38, padR = 20, padT = 18, padB = 30;
       const grid = [0, 50, 100].map((v) => {
