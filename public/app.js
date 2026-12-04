@@ -874,14 +874,18 @@ async function initOrgPanel() {
   }
   const h1 = $('.hero .display-xl');
   if (h1 && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    const target = h1.innerText;
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let step = 0;
+    const line1 = 'Catch AI blind spots';
+    const line2 = 'in cancer screening.';
+    const full = `${line1}\n${line2}`;
+    let idx = 0;
     const iv = setInterval(() => {
-      h1.textContent = target.split('').map((ch, i) => (ch === '\n' || ch === ' ' || i < step ? ch : chars[Math.floor(Math.random() * chars.length)])).join('');
-      step += 1.2;
-      if (step >= target.length) { h1.innerHTML = 'Catch AI blind spots<br>in cancer screening.'; clearInterval(iv); }
-    }, 24);
+      idx++;
+      const typed = full.slice(0, idx);
+      const ghost = full.slice(idx);
+      const render = (s) => s.replace(/\n/g, '<br>');
+      h1.innerHTML = `${render(typed)}<span style="opacity:0.25">${render(ghost)}</span>`;
+      if (idx >= full.length) { h1.innerHTML = `${line1}<br>${line2}`; clearInterval(iv); }
+    }, 35);
   }
   initOrgPanel();
 })();
