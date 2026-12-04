@@ -4,7 +4,7 @@
   if (!el) return;
   const word = 'saccade';
   el.innerHTML = '';
-  el.style.cssText = 'display:flex;align-items:center;justify-content:center;height:140px;position:relative;z-index:2;cursor:pointer;user-select:none;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(2.75rem,6vw,4.75rem);letter-spacing:-0.02em;color:#000000;';
+  el.style.cssText = 'display:flex;align-items:center;justify-content:center;padding:1.5rem 0;position:relative;z-index:2;cursor:pointer;user-select:none;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(5rem,16vw,12rem);line-height:1;letter-spacing:-0.03em;color:#000000;';
 
   const spans = Array.from(word).map((ch, i) => {
     const outer = document.createElement('span');
