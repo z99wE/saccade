@@ -669,3 +669,11 @@ button:focus-visible {
 /* ---------- Branded comparative leaderboard skill cards ---------- */
 .lb-skill-card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: var(--s-sm); }
 .lb-skill-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+
+/* ---------- Card-style leaderboard rows (no raw table lines) ---------- */
+#leaderboard-table { border-collapse: separate; border-spacing: 0 10px; }
+#leaderboard-table th { border-bottom: none; padding-bottom: 4px; }
+#leaderboard-table tbody tr.lb-row td { background: var(--surface-soft); border-bottom: none; padding: 14px 16px; }
+#leaderboard-table tbody tr.lb-row td:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+#leaderboard-table tbody tr.lb-row td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+#leaderboard-table tbody tr.lb-row:hover td { background: var(--block-cream); }
