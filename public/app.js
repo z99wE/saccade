@@ -699,18 +699,34 @@ async function loadLeaderboard() {
         }
         const r = sorted[parseInt(tr.dataset.lbIdx, 10)];
         const bt = typeof r?.by_type === 'string' ? JSON.parse(r.by_type) : r?.by_type || {};
-        const bars = ['triage', 'extent', 'asymmetry', 'border', 'color'].map((k) => {
+        const skills = ['triage', 'extent', 'asymmetry', 'border', 'color'];
+        const vals = skills.map((k) => {
           const s = bt[k];
-          const p = s?.total ? (100 * s.correct) / s.total : 0;
-          const color = p >= 70 ? 'var(--semantic-success)' : p >= 35 ? 'var(--block-navy)' : 'var(--accent-magenta)';
-          return `<div class="lb-skill-card">
-            <div class="lb-skill-head"><span class="caption">${k.toUpperCase()}</span><span class="caption"><strong>${s?.total ? `${p.toFixed(0)}%` : '—'}</strong></span></div>
-            <div class="lb-bar-track"><div class="lb-bar-fill" style="width:${p.toFixed(1)}%;background:${color}"></div></div>
-          </div>`;
+          return s?.total ? Math.round((100 * s.correct) / s.total) : 0;
+        });
+        const cx = 90, cy = 90, rMax = 64;
+        const pts = vals.map((v, idx) => {
+          const a = (-Math.PI / 2) + (idx * 2 * Math.PI) / 5;
+          const r = (v / 100) * rMax;
+          return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+        }).join(' ');
+        const axes = skills.map((k, idx) => {
+          const a = (-Math.PI / 2) + (idx * 2 * Math.PI) / 5;
+          const x2 = (cx + rMax * Math.cos(a)).toFixed(1);
+          const y2 = (cy + rMax * Math.sin(a)).toFixed(1);
+          const lx = (cx + (rMax + 16) * Math.cos(a)).toFixed(1);
+          const ly = (cy + (rMax + 16) * Math.sin(a)).toFixed(1);
+          return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(22,24,26,0.12)" stroke-width="1"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="#16181a">${k.slice(0, 3).toUpperCase()}</text>`;
+        }).join('');
+        const radar = `<svg viewBox="0 0 180 180" width="180" height="180" aria-label="5-axis skill radar">${[0.33, 0.66, 1].map((f) => `<circle cx="${cx}" cy="${cy}" r="${(rMax * f).toFixed(1)}" fill="none" stroke="rgba(22,24,26,0.08)"/>`).join('')}${axes}<polygon points="${pts}" fill="rgba(214,69,112,0.22)" stroke="#d64570" stroke-width="2"/></svg>`;
+        const chips = skills.map((k, idx) => {
+          const v = vals[idx];
+          const status = v >= 70 ? 'done' : v < 35 ? 'error' : 'running';
+          return `<span class="call-chip" data-status="${status}"><span class="call-chip__fill" style="transform:scaleX(${(v / 100).toFixed(2)})"></span><span class="call-chip__name">${k.toUpperCase()}</span><span class="call-chip__timer">${v}%</span></span>`;
         }).join('');
         const detailTr = document.createElement('tr');
         detailTr.className = 'lb-detail-row';
-        detailTr.innerHTML = `<td colspan="5"><div class="lb-bars">${bars}</div></td>`;
+        detailTr.innerHTML = `<td colspan="5"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
         tr.after(detailTr);
         tr.setAttribute('aria-expanded', 'true');
       };

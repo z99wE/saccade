@@ -677,3 +677,18 @@ button:focus-visible {
 #leaderboard-table tbody tr.lb-row td:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
 #leaderboard-table tbody tr.lb-row td:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
 #leaderboard-table tbody tr.lb-row:hover td { background: var(--block-cream); }
+
+/* ---------- Radar triangulation + CallChip skill pills ---------- */
+.lb-viz { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-lg); }
+.lb-chips { display: flex; flex-wrap: wrap; gap: var(--s-xs); flex: 1; }
+.call-chip {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 12px; border-radius: 10px; overflow: hidden;
+  background: var(--canvas); border: 1px solid var(--hairline); font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.call-chip__fill { position: absolute; inset: 0; transform-origin: left center; pointer-events: none; background: rgba(34, 28, 51, 0.08); }
+.call-chip[data-status='done'] .call-chip__fill { background: rgba(28, 124, 84, 0.14); }
+.call-chip[data-status='error'] .call-chip__fill { background: rgba(214, 69, 112, 0.14); }
+.call-chip__name, .call-chip__timer { position: relative; }
+.call-chip__timer { font-weight: 540; }
