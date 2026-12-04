@@ -75,7 +75,7 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 3, cy - size * 0.45, cw + 6, size * 0.9);
       } else {
-        ctx.fillStyle = (i === 4 || ch === '.') ? '#ff8382' : '#fdfcfa';
+        ctx.fillStyle = (i === 4 || ch === '.') ? '#d64570' : '#16181a';
         ctx.fillText(ch, x, cy);
       }
       x += cw;

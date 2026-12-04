@@ -754,7 +754,7 @@ button:focus-visible {
   border-radius: var(--r-lg);
   overflow: hidden;
   margin-bottom: var(--s-md);
-  background: #4d5354;
+  background: #fdfcfa;
 }
 @keyframes grainMassDrift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .grain-mass-stage { animation: none; } }

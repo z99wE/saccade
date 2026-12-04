@@ -157,7 +157,7 @@
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now; sim += dt * 0.35;
     me += ((active ? 1 : 0) - me) * Math.min(1, dt * 6);
-    gl.clearColor(0.306, 0.322, 0.341, 1.0);
+    gl.clearColor(0.992, 0.988, 0.980, 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uTime, sim);
     gl.uniform2f(uRes, canvas.width, canvas.height);
