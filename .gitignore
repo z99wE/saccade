@@ -8,3 +8,4 @@ dist/
 *keys*.txt
 .cache/
 demo-sets/
+demo/
