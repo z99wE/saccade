@@ -558,15 +558,15 @@
 
   <section class="section compare-section" aria-label="Doctor vs AI vision comparison">
     <div class="compare-box" id="compare-box">
-      <img src="/tasks/t001.png" alt="What the doctor sees: full clinical dermoscopy photo" class="compare-img">
+      <img src="/tasks/t013.png" alt="Benign skin lesion (doctor confirmed)" class="compare-img">
       <div class="compare-overlay" id="compare-overlay">
-        <img src="/tasks/t001.png" alt="What the AI sees: low-contrast cropped view" class="compare-img compare-ai">
+        <img src="/tasks/t001.png" alt="Melanoma skin lesion (doctor confirmed)" class="compare-img">
       </div>
-      <div class="compare-divider" id="compare-divider"></div>
-      <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Slide to compare what the doctor sees versus what the AI sees">
+      <div class="compare-divider" id="compare-divider"><span class="compare-knob" aria-hidden="true">↔</span></div>
+      <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Slide to compare benign vs melanoma lesion">
     </div>
     <p class="body-sm compare-caption">
-      <strong>What the doctor sees</strong> (left) vs. <strong>What the AI sees</strong> (right). Can AI pass the exam to triage a cancer before it happens?
+      <strong>Benign mole</strong> (left) vs. <strong>Melanoma</strong> (right). Can AI pass the exam to triage a cancer before it happens?
     </p>
   </section>
 
