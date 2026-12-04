@@ -778,7 +778,7 @@ async function loadLeaderboard() {
         const areaPts = `${coords[0].x.toFixed(1)},${(h - padB).toFixed(1)} ${pts} ${coords[coords.length - 1].x.toFixed(1)},${(h - padB).toFixed(1)}`;
         return `<polygon fill="${col}" fill-opacity="0.08" points="${areaPts}"/><polyline class="cmp-line" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
       }).join('');
-      const labels = metrics.map((m, mi) => `<text x="${(padL + (mi * (w - padL - padR)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${m.toUpperCase()}</text>`).join('');
+      const labels = metrics.map((m, mi) => `<text x="${(padL + (mi * (w - padL - padR)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${(m === 'extent' && cmpScope === 'abcd' ? 'DIAMETER' : m).toUpperCase()}</text>`).join('');
       const legend = checked.map((cb, ci) => {
         const r = sorted[parseInt(cb.dataset.lbIdx, 10)];
         const col = palette[ci % palette.length];
