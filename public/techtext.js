@@ -1,5 +1,34 @@
-// Lightweight vanilla JS TechText wordmark in Saccade brand colors
+// Lightweight vanilla JS TechText wordmark + Grain Mass particle silk
 (function () {
+  const stage = document.getElementById('grain-mass-stage');
+  if (stage && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    const bg = document.createElement('canvas');
+    bg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;';
+    stage.prepend(bg);
+    const bctx = bg.getContext('2d');
+    const pts = Array.from({ length: 140 }, (_, i) => ({
+      x: Math.random(), y: Math.random(),
+      r: 1 + (i % 3) * 0.7,
+      vx: 0.0004 + (i % 5) * 0.00015,
+      phase: i * 0.4,
+      col: i % 3 === 0 ? 'rgba(214,69,112,0.35)' : i % 3 === 1 ? 'rgba(34,28,51,0.22)' : 'rgba(28,124,84,0.25)'
+    }));
+    const drawBg = (t) => {
+      const w = bg.width = Math.max(1, stage.clientWidth);
+      const h = bg.height = Math.max(1, stage.clientHeight);
+      bctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x = (p.x + p.vx) % 1;
+        const py = ((p.y + Math.sin(t * 0.001 + p.phase) * 0.04 + 1) % 1) * h;
+        bctx.fillStyle = p.col;
+        bctx.beginPath();
+        bctx.arc(p.x * w, py, p.r, 0, Math.PI * 2);
+        bctx.fill();
+      }
+      requestAnimationFrame(drawBg);
+    };
+    requestAnimationFrame(drawBg);
+  }
   const el = document.getElementById('brand-techtext');
   if (!el) return;
   const text = 'saccade.';

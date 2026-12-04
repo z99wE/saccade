@@ -1005,5 +1005,23 @@ async function initOrgPanel() {
     }).observe(cu);
     cu.addEventListener('mouseenter', runCountUp);
   }
+  const term = $('#terminal-replay');
+  if (term) {
+    const lines = [
+      '$ docker build -t saccade .',
+      '$ docker run --rm saccade',
+      '✔ 20/20 grader + dataset tests passed',
+      '✔ sanity gate: nop=0.0% · oracle=100.0%',
+      '$ PROVIDER=openrouter EVAL_MODEL=qwen/qwen4-max node scripts/headless-eval.mjs 100',
+      '→ overall: 73.0% (posted to leaderboard)',
+    ];
+    let li = 0;
+    const step = () => {
+      term.textContent = lines.slice(0, li + 1).join('\n');
+      li = (li + 1) % lines.length;
+    };
+    step();
+    setInterval(step, 1400);
+  }
   initOrgPanel();
 })();
