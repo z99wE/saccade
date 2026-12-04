@@ -2,7 +2,7 @@
 (function () {
   const el = document.getElementById('brand-techtext');
   if (!el) return;
-  const text = 'saccade';
+  const text = 'saccade.';
   const canvas = document.createElement('canvas');
   canvas.style.width = '100%';
   canvas.style.height = '100%';
@@ -26,7 +26,7 @@
     ctx.clearRect(0, 0, w, h);
 
     const size = Math.min(72, Math.max(36, w / 8));
-    ctx.font = `700 ${size}px 'JetBrains Mono', monospace`;
+    ctx.font = `700 ${size}px Inter, sans-serif`;
     ctx.textBaseline = 'middle';
     const totalW = ctx.measureText(text).width;
     let x = (w - totalW) / 2;
@@ -46,7 +46,7 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 3, cy - size * 0.45, cw + 6, size * 0.9);
       } else {
-        ctx.fillStyle = '#2b2d30';
+        ctx.fillStyle = (i === 4 || ch === '.') ? '#d64570' : '#16181a';
         ctx.fillText(ch, x, cy);
       }
       x += cw;

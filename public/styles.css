@@ -745,10 +745,4 @@ button:focus-visible {
 @media (max-width: 720px) { .flow-arrow { display: none; } }
 @media (prefers-reduced-motion: reduce) { .flow-step { animation: none; } }
 
-/* ---------- Unified futuristic small-caps SACCADE brand ---------- */
-.brand {
-  font-family: 'JetBrains Mono', monospace;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
+
