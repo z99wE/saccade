@@ -6,12 +6,12 @@
     bg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;';
     stage.prepend(bg);
     const bctx = bg.getContext('2d');
-    const pts = Array.from({ length: 140 }, (_, i) => ({
-      x: Math.random(), y: Math.random(),
-      r: 1 + (i % 3) * 0.7,
-      vx: 0.0004 + (i % 5) * 0.00015,
-      phase: i * 0.4,
-      col: i % 3 === 0 ? 'rgba(214,69,112,0.35)' : i % 3 === 1 ? 'rgba(34,28,51,0.22)' : 'rgba(28,124,84,0.25)'
+    const pts = Array.from({ length: 220 }, (_, i) => ({
+      x: Math.random(), y: (i % 14) / 14,
+      r: 1.1 + (i % 3) * 0.5,
+      vx: 0.0005 + (i % 5) * 0.00018,
+      phase: (i % 14) * 0.45,
+      col: i % 2 === 0 ? 'rgba(255,131,130,0.65)' : 'rgba(255,220,192,0.6)'
     }));
     const drawBg = (t) => {
       const w = bg.width = Math.max(1, stage.clientWidth);
@@ -75,7 +75,7 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 3, cy - size * 0.45, cw + 6, size * 0.9);
       } else {
-        ctx.fillStyle = (i === 4 || ch === '.') ? '#d64570' : '#16181a';
+        ctx.fillStyle = (i === 4 || ch === '.') ? '#ff8382' : '#fdfcfa';
         ctx.fillText(ch, x, cy);
       }
       x += cw;
