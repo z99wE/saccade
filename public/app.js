@@ -679,7 +679,6 @@ async function loadLeaderboard() {
         const overall = (100 * r.correct) / r.total;
         return `<tr class="lb-row" data-lb-idx="${idx}" tabindex="0" role="button" aria-expanded="false">
           <td><strong>${escapeHtml(r.model)}</strong></td>
-          <td>${escapeHtml(r.provider)}</td>
           <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
           <td>${pct(bt.triage?.correct, bt.triage?.total)}</td>
           <td>${pct(bt.extent?.correct, bt.extent?.total)}</td>
@@ -723,7 +722,7 @@ async function loadLeaderboard() {
         }).join('');
         const detailTr = document.createElement('tr');
         detailTr.className = 'lb-detail-row';
-        detailTr.innerHTML = `<td colspan="5"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
+        detailTr.innerHTML = `<td colspan="4"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
         tr.after(detailTr);
         tr.setAttribute('aria-expanded', 'true');
       };
