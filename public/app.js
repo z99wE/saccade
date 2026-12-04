@@ -867,11 +867,4 @@ async function initOrgPanel() {
     });
   }
   initOrgPanel();
-  const asciiHero = $('#ascii-hero');
-  if (asciiHero && window.mountGrainient) {
-    const wrap = document.createElement('div');
-    wrap.style.minHeight = '260px';
-    asciiHero.replaceWith(wrap);
-    window.mountGrainient(wrap, { colors: ['#fdfcfa', '#f3ebd8', '#cdd3f2', '#d64570', '#221c33'], flow: 0.85, silk: 0.35, speed: 0.6 });
-  }
 })();
