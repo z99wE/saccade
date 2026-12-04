@@ -599,18 +599,15 @@ function renderBenchmark() {
     .map(
       (t) => `
     <div class="bench-card">
-      <div class="chip-row">
-        <span class="task-chip">${t.type}</span>
-        ${t.meta?.source === 'isic-2018' ? `<span class="task-chip chip-real" title="Real clinical dermoscopy — diagnosis confirmed by dermatologists, lesion boundary traced by hand for ground truth">REAL · CLINICAL</span>` : ''}
-      </div>
       ${t.meta?.source === 'synthetic'
         ? `<div class="syn-placeholder"><span class="caption">SYNTHETIC TASK · NO IMAGE PREVIEW</span></div>`
         : t.type === 'extent'
-        ? `<button type="button" class="mask-toggle" data-task="${t.id}" aria-pressed="false"
-        aria-label="Task ${t.id} (${t.type}): toggle expert-drawn ground-truth mask overlay">
+        ? `<button type="button" class="mask-toggle clinical-blur" data-task="${t.id}" aria-pressed="false"
+        aria-label="Task ${t.id} (${t.type}): clinical dermoscopy photo, click to reveal and toggle mask">
         <img src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy">
+        <span class="blur-warn caption">Clinical skin lesion photo · Click to reveal</span>
       </button>`
-        : `<img class="static-img" src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy">`}
+        : `<button type="button" class="clinical-blur" aria-label="Clinical dermoscopy photo, click to reveal"><img class="static-img" src="${t.images[0]}" alt="Clinical dermoscopy image for ${t.type} task ${t.id}" loading="lazy"><span class="blur-warn caption">Clinical skin lesion photo · Click to reveal</span></button>`}
       <p class="q">${t.question}</p>
       <p class="a caption">REFERENCE: <strong>${t.answer}</strong>${t.tolerance ? ` ±${t.tolerance}` : ''}</p>
       <p class="a caption src-note">${t.meta?.source === 'synthetic' ? 'Generated image · answer fixed by construction' : 'Real clinical image · dermatologist-confirmed reference'}</p>

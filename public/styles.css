@@ -692,3 +692,14 @@ button:focus-visible {
 .call-chip[data-status='error'] .call-chip__fill { background: rgba(214, 69, 112, 0.14); }
 .call-chip__name, .call-chip__timer { position: relative; }
 .call-chip__timer { font-weight: 540; }
+
+/* ---------- Clinical image blur-to-reveal disclaimer ---------- */
+.clinical-blur { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; border-radius: var(--r-md); }
+.clinical-blur img { filter: blur(18px); transform: scale(1.06); transition: filter 260ms ease, transform 260ms ease; }
+.clinical-blur.is-revealed img { filter: blur(0); transform: scale(1); }
+.blur-warn {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: var(--s-sm); background: rgba(22, 24, 26, 0.45); color: var(--canvas);
+  transition: opacity 200ms ease;
+}
+.clinical-blur.is-revealed .blur-warn { opacity: 0; pointer-events: none; }
