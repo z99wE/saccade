@@ -152,6 +152,15 @@ img { max-width: 100%; display: block; }
 }
 .brand-chip:hover { text-decoration: none; filter: saturate(1.15); }
 
+/* stipple gradient hover: fine dithered brand-gradient stipple that fades in
+   only on hover (see stipple-hover.js). Canvas sits above the element's own
+   background, below its content. */
+[data-stipple-hover] { position: relative; isolation: isolate; overflow: hidden; }
+[data-stipple-hover] .stipple-hover-canvas {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+[data-stipple-hover] > :not(.stipple-hover-canvas) { position: relative; z-index: 1; }
+
 /* plain wordmark (footer): bold black lowercase, per the brand mockup */
 .wordmark {
   font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--ink);
