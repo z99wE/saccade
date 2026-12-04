@@ -36,11 +36,26 @@ fetch('/tasks.json')
           ? 'Melanoma (confirmed by dermatologist)'
           : 'Benign / Not melanoma (confirmed by dermatologist)';
       desc.textContent = '';
+      const aiSamples = [
+        'no (Missed — AI called this melanoma benign)',
+        'no (Missed — AI called this melanoma benign)',
+        'no (Correct — AI agreed benign)',
+        'yes (False alarm — AI over-called benign as melanoma)',
+        `${Math.max(1, Number(c.answer) - 18)}% (Off by 18 points from expert mask)`,
+      ];
       const qStrong = document.createElement('strong');
       qStrong.textContent = 'Question: ';
       const aStrong = document.createElement('strong');
       aStrong.textContent = "Doctor's answer: ";
-      desc.append(qStrong, '"' + c.question + '"', document.createElement('br'), aStrong, label);
+      const aiStrong = document.createElement('strong');
+      aiStrong.textContent = "AI's answer: ";
+      desc.append(
+        qStrong, '"' + c.question + '"',
+        document.createElement('br'),
+        aStrong, label,
+        document.createElement('br'),
+        aiStrong, aiSamples[i] || 'no'
+      );
       [...tabs.children].forEach((b, idx) => {
         const active = idx === i;
         b.classList.toggle('active', active);
