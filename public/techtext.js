@@ -122,5 +122,7 @@
     if (!raf) raf = requestAnimationFrame(tick);
   });
   new ResizeObserver(draw).observe(el);
+  requestAnimationFrame(draw);
+  window.addEventListener('load', draw);
   draw();
 })();
