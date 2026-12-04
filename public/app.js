@@ -861,9 +861,9 @@ async function initOrgPanel() {
   const compareDivider = $('#compare-divider');
   if (compareRange && compareOverlay && compareDivider) {
     compareRange.addEventListener('input', (e) => {
-      const v = `${e.target.value}%`;
-      compareOverlay.style.width = v;
-      compareDivider.style.left = v;
+      const val = Number(e.target.value);
+      compareOverlay.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      compareDivider.style.left = `${val}%`;
     });
   }
   initOrgPanel();

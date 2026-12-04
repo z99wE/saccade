@@ -536,7 +536,7 @@ button:focus-visible {
   border: 1px solid var(--hairline);
 }
 .compare-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.compare-overlay { position: absolute; inset: 0; width: 50%; overflow: hidden; pointer-events: none; will-change: width; }
+.compare-overlay { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(0 50% 0 0); pointer-events: none; will-change: clip-path; }
 .compare-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--canvas); pointer-events: none; will-change: left; }
 .compare-knob {
   position: absolute;
