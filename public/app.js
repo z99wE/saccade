@@ -748,22 +748,45 @@ async function loadLeaderboard() {
       if (!checked.length) { box.hidden = true; box.innerHTML = ''; return; }
       const palette = ['#221c33', '#1c7c54', '#5b6abf', '#b08968', '#6b705c'];
       const metrics = ['overall', 'triage', 'extent', 'asymmetry', 'border', 'color'];
-      const w = 520, h = 180, pad = 28;
+      const w = 620, h = 210, padL = 38, padR = 20, padT = 18, padB = 30;
+      const grid = [0, 50, 100].map((v) => {
+        const y = h - padB - (v / 100) * (h - padT - padB);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(22,24,26,0.08)" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="rgba(22,24,26,0.5)">${v}%</text>`;
+      }).join('');
       const lines = checked.map((cb, ci) => {
         const r = sorted[parseInt(cb.dataset.lbIdx, 10)];
         const bt = typeof r.by_type === 'string' ? JSON.parse(r.by_type) : r.by_type || {};
-        const pts = metrics.map((m, mi) => {
+        const col = palette[ci % palette.length];
+        const coords = metrics.map((m, mi) => {
           const val = m === 'overall' ? (100 * r.correct) / r.total : (bt[m]?.total ? (100 * bt[m].correct) / bt[m].total : 0);
-          const x = pad + (mi * (w - 2 * pad)) / (metrics.length - 1);
-          const y = h - pad - (val / 100) * (h - 2 * pad);
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        return `<polyline fill="none" stroke="${palette[ci % palette.length]}" stroke-width="2.5" points="${pts}"/>`;
+          const x = padL + (mi * (w - padL - padR)) / (metrics.length - 1);
+          const y = h - padB - (val / 100) * (h - padT - padB);
+          return { x, y, val };
+        });
+        const pts = coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const dots = coords.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${col}"/>`).join('');
+        return `<polyline class="cmp-line" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
       }).join('');
-      const labels = metrics.map((m, mi) => `<text x="${(pad + (mi * (w - 2 * pad)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${m.toUpperCase()}</text>`).join('');
-      const legend = checked.map((cb, ci) => `<span class="caption" style="margin-right:12px;"><span style="color:${palette[ci % palette.length]};">●</span> ${escapeHtml(sorted[parseInt(cb.dataset.lbIdx, 10)].model)}</span>`).join('');
+      const labels = metrics.map((m, mi) => `<text x="${(padL + (mi * (w - padL - padR)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${m.toUpperCase()}</text>`).join('');
+      const legend = checked.map((cb, ci) => {
+        const r = sorted[parseInt(cb.dataset.lbIdx, 10)];
+        const col = palette[ci % palette.length];
+        return `<span class="caption" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--canvas);border:1px solid var(--hairline);"><span style="width:10px;height:10px;border-radius:999px;background:${col};display:inline-block;"></span>${escapeHtml(r.model)} (${((100 * r.correct) / r.total).toFixed(1)}%)</span>`;
+      }).join('');
       box.hidden = false;
-      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="margin-bottom:8px;">${legend}</div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:640px;height:auto;">${lines}${labels}</svg></div>`;
+      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">${legend}</div><button type="button" class="btn btn-secondary" id="cmp-replay" style="padding:4px 12px;font-size:12px;">Replay</button></div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
+      const animateLines = () => {
+        box.querySelectorAll('.cmp-line').forEach((pl) => {
+          const len = pl.getTotalLength ? pl.getTotalLength() : 800;
+          pl.style.strokeDasharray = `${len}`;
+          pl.style.strokeDashoffset = `${len}`;
+          pl.getBoundingClientRect();
+          pl.style.transition = 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+          pl.style.strokeDashoffset = '0';
+        });
+      };
+      animateLines();
+      $('#cmp-replay')?.addEventListener('click', animateLines);
     };
     body.querySelectorAll('.lb-cmp-cb').forEach((cb) => cb.addEventListener('change', (e) => {
       if (body.querySelectorAll('.lb-cmp-cb:checked').length > 5) e.target.checked = false;
