@@ -746,13 +746,18 @@ async function loadLeaderboard() {
       });
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     });
+    let cmpScope = 'all';
     const renderCompare = () => {
       const box = $('#lb-compare-chart');
       if (!box) return;
       const checked = [...body.querySelectorAll('.lb-cmp-cb:checked')].slice(0, 5);
       if (!checked.length) { box.hidden = true; box.innerHTML = ''; return; }
       const palette = ['#221c33', '#1c7c54', '#5b6abf', '#b08968', '#6b705c'];
-      const metrics = ['overall', 'triage', 'extent', 'asymmetry', 'border', 'color'];
+      const metrics = cmpScope === 'clinical'
+        ? ['overall', 'triage', 'extent']
+        : cmpScope === 'abcd'
+          ? ['asymmetry', 'border', 'color']
+          : ['overall', 'triage', 'extent', 'asymmetry', 'border', 'color'];
       const w = 620, h = 210, padL = 38, padR = 20, padT = 18, padB = 30;
       const grid = [0, 50, 100].map((v) => {
         const y = h - padB - (v / 100) * (h - padT - padB);
@@ -780,7 +785,8 @@ async function loadLeaderboard() {
         return `<span class="caption" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--canvas);border:1px solid var(--hairline);"><span style="width:10px;height:10px;border-radius:999px;background:${col};display:inline-block;"></span>${escapeHtml(r.model)} (${((100 * r.correct) / r.total).toFixed(1)}%)</span>`;
       }).join('');
       box.hidden = false;
-      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${legend}</div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
+      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">${legend}</div><select id="cmp-scope" class="text-input" style="width:auto;padding:4px 10px;font-size:12px;" aria-label="Filter metrics"><option value="all"${cmpScope === 'all' ? ' selected' : ''}>All metrics</option><option value="clinical"${cmpScope === 'clinical' ? ' selected' : ''}>Triage &amp; Extent</option><option value="abcd"${cmpScope === 'abcd' ? ' selected' : ''}>ABCD features</option></select></div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
+      $('#cmp-scope')?.addEventListener('change', (e) => { cmpScope = e.target.value; renderCompare(); });
       const animateLines = () => {
         box.querySelectorAll('.cmp-line').forEach((pl) => {
           const len = pl.getTotalLength ? pl.getTotalLength() : 800;
