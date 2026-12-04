@@ -37,11 +37,11 @@ fetch('/tasks.json')
           : 'Benign / Not melanoma (confirmed by dermatologist)';
       desc.textContent = '';
       const aiSamples = [
-        'blank / no answer (z-ai/glm-5.4 — missed)',
-        'blank / no answer (z-ai/glm-5.4 — missed)',
-        'blank / no answer (z-ai/glm-5.4 — missed)',
-        'blank / no answer (z-ai/glm-5.4 — missed)',
-        '75% (z-ai/glm-5.4 — off by 14.7 points from 60.3% mask)',
+        'No answer returned by z-ai/glm-5.4 (missed this melanoma)',
+        'No answer returned by z-ai/glm-5.4 (missed this melanoma)',
+        'No answer returned by z-ai/glm-5.4 (failed to clear benign mole)',
+        'No answer returned by z-ai/glm-5.4 (failed to clear benign mole)',
+        '75% predicted by z-ai/glm-5.4 (off by 14.7 points from 60.3% mask)',
       ];
       const qStrong = document.createElement('strong');
       qStrong.textContent = 'Question: ';
