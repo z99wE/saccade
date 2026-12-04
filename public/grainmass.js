@@ -75,11 +75,11 @@
 
       float diff=clamp(dot(normal,normalize(vec3(-0.35,0.65,0.72)))*0.5+0.5,0.0,1.0);
       float crest=clamp(diff*0.62+smoothstep(-0.32,0.36,pos.z)*0.55,0.0,1.0);
-      vec3 cShadow=vec3(0.424,0.427,0.439);
-      vec3 cMid=vec3(0.722,0.643,0.580);
-      vec3 cHigh=vec3(0.922,0.835,0.745);
-      vec3 cAcc1=vec3(0.918,0.588,0.525);
-      vec3 cAcc2=vec3(0.851,0.494,0.475);
+      vec3 cShadow=vec3(0.169,0.180,0.204);
+      vec3 cMid=vec3(0.431,0.416,0.392);
+      vec3 cHigh=vec3(0.671,0.635,0.592);
+      vec3 cAcc1=vec3(0.612,0.471,0.424);
+      vec3 cAcc2=vec3(0.478,0.396,0.384);
       float b1=snoise(vec3(pos.x*0.95-t*0.08,pos.y*1.4,2.5));
       float b2=snoise(vec3(pos.x*1.35+t*0.06,pos.y*1.8-1.2,7.1));
       vec3 col=mix(cShadow,cMid,smoothstep(0.12,0.58,crest));
