@@ -674,7 +674,6 @@ async function loadLeaderboard() {
           <td class="${overall >= 70 ? 'score-good' : overall < 40 ? 'score-low' : ''}">${overall.toFixed(1)}%</td>
           <td>${pct(bt.triage?.correct, bt.triage?.total)}</td>
           <td>${pct(bt.extent?.correct, bt.extent?.total)}</td>
-          <td class="body-sm">${new Date(r.created_at).toISOString().slice(0, 16).replace('T', ' ')}</td>
         </tr>`;
       })
       .join('');
