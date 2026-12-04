@@ -43,6 +43,9 @@ fetch('/tasks.json')
         'No answer returned by z-ai/glm-5.4 (failed to clear benign mole)',
         '75% predicted by z-ai/glm-5.4 (off by 14.7 points from 60.3% mask)',
       ];
+      const shortQ = c.type === 'extent'
+        ? 'What percentage of the photo does this skin lesion cover?'
+        : 'Is this skin lesion melanoma? (Answer: yes or no)';
       const qStrong = document.createElement('strong');
       qStrong.textContent = 'Question: ';
       const aStrong = document.createElement('strong');
@@ -50,11 +53,11 @@ fetch('/tasks.json')
       const aiStrong = document.createElement('strong');
       aiStrong.textContent = "AI's answer: ";
       desc.append(
-        qStrong, '"' + c.question + '"',
+        qStrong, shortQ,
         document.createElement('br'),
         aStrong, label,
         document.createElement('br'),
-        aiStrong, aiSamples[i] || 'no'
+        aiStrong, aiSamples[i] || 'No answer returned'
       );
       [...tabs.children].forEach((b, idx) => {
         const active = idx === i;
