@@ -715,3 +715,32 @@ button:focus-visible {
   line-height: 1.55;
   box-shadow: 0 20px 40px rgba(22, 24, 26, 0.12);
 }
+
+/* ---------- Animated medical-verification terminal flowchart ---------- */
+.engine-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  margin-top: var(--s-lg);
+  padding: var(--s-lg);
+  background: var(--block-navy);
+  color: var(--canvas);
+  border-radius: var(--r-lg);
+  font-family: 'JetBrains Mono', monospace;
+}
+.flow-step { flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; padding: var(--s-sm); border-radius: var(--r-md); border: 1px solid rgba(253, 252, 250, 0.14); animation: flowPulse 8s infinite; }
+.flow-s1 { animation-delay: 0s; }
+.flow-s2 { animation-delay: 2s; }
+.flow-s3 { animation-delay: 4s; }
+.flow-s4 { animation-delay: 6s; }
+.flow-num { font-size: 11px; color: var(--block-lilac); }
+.flow-sub { font-size: 12px; opacity: 0.72; font-family: 'Inter', sans-serif; }
+.flow-arrow { opacity: 0.45; font-size: 18px; }
+@keyframes flowPulse {
+  0%, 20% { border-color: var(--block-lime); background: rgba(226, 233, 198, 0.08); }
+  25%, 100% { border-color: rgba(253, 252, 250, 0.14); background: transparent; }
+}
+@media (max-width: 720px) { .flow-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .flow-step { animation: none; } }
