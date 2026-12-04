@@ -137,6 +137,7 @@ img { max-width: 100%; display: block; }
 /* brand chip: the saccade logo lockup — bold black lowercase wordmark on the
    yellow→lavender→pink gradient with speckles, as defined in the brand mockup. */
 .brand-chip {
+  font-family: Arial, Helvetica, sans-serif; /* brand wordmark: Arial bold lowercase */
   font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--ink);
   text-decoration: none; display: inline-flex; align-items: center;
   padding: 5px 14px; border-radius: var(--r-pill);
@@ -151,6 +152,32 @@ img { max-width: 100%; display: block; }
   box-shadow: inset 0 0 0 1px rgba(22,24,26,0.06);
 }
 .brand-chip:hover { text-decoration: none; filter: saturate(1.15); }
+
+/* footer brand techtext: big Arial bold 'saccade' with staggered reveal.
+   Class-based because the CSP blocks inline style attributes. */
+#brand-techtext { width: 100%; height: 110px; position: relative; z-index: 2; }
+.techtext {
+  display: flex; align-items: center; justify-content: center; padding: 1.5rem 0;
+  cursor: pointer; user-select: none;
+  font-family: Arial, Helvetica, sans-serif; font-weight: 700;
+  font-size: clamp(5rem, 16vw, 12rem); line-height: 1; letter-spacing: -0.03em; color: #000;
+}
+.techtext-outer { display: inline-block; overflow: hidden; padding: 0.08em 0; }
+.techtext-inner {
+  display: inline-block; color: #000;
+  transform: translate3d(0, 115%, 0); opacity: 0; filter: blur(6px);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.techtext.is-in .techtext-inner { transform: translate3d(0, 0, 0); opacity: 1; filter: blur(0); }
+.techtext-outer:nth-child(1) .techtext-inner { transition-delay: 0s; }
+.techtext-outer:nth-child(2) .techtext-inner { transition-delay: 0.055s; }
+.techtext-outer:nth-child(3) .techtext-inner { transition-delay: 0.11s; }
+.techtext-outer:nth-child(4) .techtext-inner { transition-delay: 0.165s; }
+.techtext-outer:nth-child(5) .techtext-inner { transition-delay: 0.22s; }
+.techtext-outer:nth-child(6) .techtext-inner { transition-delay: 0.275s; }
+.techtext-outer:nth-child(7) .techtext-inner { transition-delay: 0.33s; }
 
 /* stipple gradient hover: fine dithered brand-gradient stipple that fades in
    only on hover (see stipple-hover.js). Canvas sits above the element's own
