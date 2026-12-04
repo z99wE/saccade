@@ -775,3 +775,7 @@ button:focus-visible {
   100% { transform: translateY(2px); opacity: 0.35; filter: blur(0.6px); }
 }
 @media (prefers-reduced-motion: reduce) { .wave-line { animation: none; filter: none; opacity: 0.6; } }
+
+/* ---------- Grainient logo card hover ---------- */
+#grain-mass-stage { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease; }
+#grain-mass-stage:hover { transform: translateY(-3px) scale(1.005); box-shadow: 0 24px 48px rgba(34, 28, 51, 0.14); }
