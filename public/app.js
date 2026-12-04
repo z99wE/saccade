@@ -718,7 +718,12 @@ async function loadLeaderboard() {
           const ly = (cy + (rMax + 16) * Math.sin(a)).toFixed(1);
           return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(22,24,26,0.12)" stroke-width="1"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="#16181a">${k.slice(0, 3).toUpperCase()}</text>`;
         }).join('');
-        const radar = `<svg viewBox="0 0 180 180" width="180" height="180" aria-label="5-axis skill radar">${[0.33, 0.66, 1].map((f) => `<circle cx="${cx}" cy="${cy}" r="${(rMax * f).toFixed(1)}" fill="none" stroke="rgba(22,24,26,0.08)"/>`).join('')}${axes}<polygon points="${pts}" fill="rgba(34,28,51,0.16)" stroke="#221c33" stroke-width="2"/></svg>`;
+        const radarDots = vals.map((v, idx) => {
+          const a = (-Math.PI / 2) + (idx * 2 * Math.PI) / 5;
+          const r = (v / 100) * rMax;
+          return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="3.5" fill="#221c33"/>`;
+        }).join('');
+        const radar = `<svg viewBox="0 0 180 180" width="180" height="180" aria-label="5-axis skill radar">${[0.33, 0.66, 1].map((f) => `<circle cx="${cx}" cy="${cy}" r="${(rMax * f).toFixed(1)}" fill="none" stroke="rgba(22,24,26,0.08)"/>`).join('')}${axes}<polygon points="${pts}" fill="rgba(34,28,51,0.18)" stroke="#221c33" stroke-width="2"/>${radarDots}</svg>`;
         const chips = skills.map((k, idx) => {
           const v = vals[idx];
           const status = v >= 70 ? 'done' : v < 35 ? 'error' : 'running';
@@ -765,7 +770,8 @@ async function loadLeaderboard() {
         });
         const pts = coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
         const dots = coords.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${col}"/>`).join('');
-        return `<polyline class="cmp-line" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
+        const areaPts = `${coords[0].x.toFixed(1)},${(h - padB).toFixed(1)} ${pts} ${coords[coords.length - 1].x.toFixed(1)},${(h - padB).toFixed(1)}`;
+        return `<polygon fill="${col}" fill-opacity="0.08" points="${areaPts}"/><polyline class="cmp-line" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
       }).join('');
       const labels = metrics.map((m, mi) => `<text x="${(padL + (mi * (w - padL - padR)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${m.toUpperCase()}</text>`).join('');
       const legend = checked.map((cb, ci) => {
