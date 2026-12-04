@@ -866,11 +866,21 @@ async function initOrgPanel() {
       compareDivider.style.left = `${val}%`;
     });
   }
-  const orbit = $('#chrome-orbit');
-  if (orbit) {
-    const toggleHalo = () => orbit.classList.toggle('is-halo');
-    orbit.addEventListener('click', toggleHalo);
-    orbit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHalo(); } });
+  const arcItems = document.querySelectorAll('#arc-list .arc-item');
+  const arcImg = $('#arc-img');
+  const arcCap = $('#arc-caption');
+  if (arcItems.length && arcImg && arcCap) {
+    const activate = (btn) => {
+      arcItems.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      arcImg.src = btn.dataset.img;
+      arcCap.textContent = btn.dataset.caption;
+    };
+    arcItems.forEach((btn) => {
+      btn.addEventListener('click', () => activate(btn));
+      btn.addEventListener('mouseenter', () => activate(btn));
+    });
   }
   const h1 = $('.hero .display-xl');
   if (h1 && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {

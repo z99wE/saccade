@@ -634,3 +634,22 @@ button:focus-visible {
     radial-gradient(600px 420px at 18% 20%, rgba(205, 211, 242, 0.45), transparent 70%),
     radial-gradient(520px 380px at 82% 72%, rgba(214, 69, 112, 0.14), transparent 70%);
 }
+
+/* ---------- Arc List (ABCD hero interactive) ---------- */
+.arc-list { display: grid; grid-template-columns: auto 1fr; gap: var(--s-md); align-items: center; }
+.arc-items { display: flex; flex-direction: column; gap: var(--s-xs); }
+.arc-item {
+  background: none; border: none; text-align: left; cursor: pointer;
+  font-family: inherit; font-size: 1.15rem; font-weight: 480; color: rgba(22, 24, 26, 0.4);
+  padding: 6px 12px; border-radius: var(--r-pill);
+  transition: transform 240ms ease, color 240ms ease, background-color 240ms ease;
+}
+.arc-item:nth-child(1) { transform: translateX(14px); }
+.arc-item:nth-child(2) { transform: translateX(0px); }
+.arc-item:nth-child(3) { transform: translateX(0px); }
+.arc-item:nth-child(4) { transform: translateX(14px); }
+.arc-item.active, .arc-item:hover { color: var(--ink); background: var(--block-cream); }
+.arc-preview { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--hairline); background: var(--canvas); padding: var(--s-xs); }
+.arc-preview img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-md); }
+.arc-preview .caption { margin-top: var(--s-xs); }
+@media (max-width: 720px) { .arc-list { grid-template-columns: 1fr; } .arc-item:nth-child(n) { transform: none; } }
