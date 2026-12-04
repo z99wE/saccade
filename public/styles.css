@@ -746,3 +746,20 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) { .flow-step { animation: none; } }
 
 
+
+/* ---------- Grain Mass silk particle stage under saccade. logo ---------- */
+.grain-mass-stage {
+  position: relative;
+  width: 100%;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-bottom: var(--s-md);
+  background:
+    radial-gradient(60% 120% at 20% 50%, rgba(205, 211, 242, 0.45), transparent 70%),
+    radial-gradient(60% 120% at 80% 50%, rgba(214, 69, 112, 0.14), transparent 70%),
+    var(--surface-soft);
+  background-size: 200% 200%;
+  animation: grainMassDrift 10s ease-in-out infinite alternate;
+}
+@keyframes grainMassDrift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .grain-mass-stage { animation: none; } }
