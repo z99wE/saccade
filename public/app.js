@@ -495,7 +495,7 @@ async function runEval(e) {
       detail[idx] = { id: task.id, type: task.type, expected: task.answer, response, ok, error, dx: task.meta?.dx };
       done++;
       const pct = Math.round((done / tasks.length) * 100);
-      $('#progress-fill').style.width = pct + '%';
+      $('#progress-fill').animate([{ width: pct + '%' }], { duration: 150, fill: 'forwards' });
       $('#progress-text').textContent = `${done}/${tasks.length} tasks · model: ${modelInput}${budgetNote()}`;
     }
   };
@@ -620,7 +620,7 @@ function renderBenchmark() {
   if (tasks.length > shown.length) {
     const note = document.createElement('p');
     note.className = 'caption';
-    note.style.marginTop = '16px';
+    note.classList.add('mt-16');
     note.textContent = `Showing ${shown.length} of ${tasks.length} tasks — select a narrower set or filter to see the rest.`;
     grid.after(note);
   }
@@ -727,12 +727,13 @@ async function loadLeaderboard() {
         const chips = skills.map((k, idx) => {
           const v = vals[idx];
           const status = v >= 70 ? 'done' : v < 35 ? 'error' : 'running';
-          return `<span class="call-chip" data-status="${status}"><span class="call-chip__fill" style="transform:scaleX(${(v / 100).toFixed(2)})"></span><span class="call-chip__name">${k.toUpperCase()}</span><span class="call-chip__timer">${v}%</span></span>`;
+          return `<span class="call-chip" data-status="${status}"><span class="call-chip__fill" data-v="${v}"></span><span class="call-chip__name">${k.toUpperCase()}</span><span class="call-chip__timer">${v}%</span></span>`;
         }).join('');
         const detailTr = document.createElement('tr');
         detailTr.className = 'lb-detail-row';
         detailTr.innerHTML = `<td colspan="5"><div class="lb-viz">${radar}<div class="lb-chips">${chips}</div></div></td>`;
         tr.after(detailTr);
+        detailTr.querySelectorAll('.call-chip__fill').forEach((f) => { f.animate([{ transform: `scaleX(${(Number(f.dataset.v) / 100).toFixed(2)})` }], { duration: 0, fill: 'forwards' }); });
         tr.setAttribute('aria-expanded', 'true');
       };
       tr.addEventListener('click', (e) => { if (!e.target.classList.contains('lb-cmp-cb')) toggle(); });
@@ -776,26 +777,20 @@ async function loadLeaderboard() {
         const pts = coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
         const dots = coords.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${col}"/>`).join('');
         const areaPts = `${coords[0].x.toFixed(1)},${(h - padB).toFixed(1)} ${pts} ${coords[coords.length - 1].x.toFixed(1)},${(h - padB).toFixed(1)}`;
-        return `<polygon fill="${col}" fill-opacity="0.08" points="${areaPts}"/><polyline class="cmp-line" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
+        return `<polygon fill="${col}" fill-opacity="0.08" points="${areaPts}"/><polyline class="cmp-line" pathLength="1" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>${dots}`;
       }).join('');
       const labels = metrics.map((m, mi) => `<text x="${(padL + (mi * (w - padL - padR)) / (metrics.length - 1)).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="#16181a">${(m === 'extent' && cmpScope === 'abcd' ? 'DIAMETER' : m).toUpperCase()}</text>`).join('');
       const legend = checked.map((cb, ci) => {
         const r = sorted[parseInt(cb.dataset.lbIdx, 10)];
         const col = palette[ci % palette.length];
-        return `<span class="caption" style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:#ffffff;border:1px solid var(--hairline);"><span style="width:12px;height:12px;border-radius:3px;background:${col};flex-shrink:0;"></span><span>${escapeHtml(r.model)} <strong>${((100 * r.correct) / r.total).toFixed(1)}%</strong></span></span>`;
+        return `<span class="caption cmp-legend-item"><span class="cmp-swatch" data-col="${col}"></span><span>${escapeHtml(r.model)} <strong>${((100 * r.correct) / r.total).toFixed(1)}%</strong></span></span>`;
       }).join('');
       box.hidden = false;
-      box.innerHTML = `<div style="background:var(--surface-soft);border:1px solid var(--hairline);border-radius:var(--r-md);padding:16px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">${legend}</div><select id="cmp-scope" class="text-input" style="width:auto;padding:4px 10px;font-size:12px;" aria-label="Filter metrics"><option value="all"${cmpScope === 'all' ? ' selected' : ''}>All metrics</option><option value="clinical"${cmpScope === 'clinical' ? ' selected' : ''}>Triage &amp; Extent</option><option value="abcd"${cmpScope === 'abcd' ? ' selected' : ''}>ABCD features</option></select></div><svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:720px;height:auto;">${grid}${lines}${labels}</svg></div>`;
+      box.innerHTML = `<div class="cmp-box"><div class="cmp-head"><div class="cmp-legend">${legend}</div><select id="cmp-scope" class="text-input cmp-scope" aria-label="Filter metrics"><option value="all"${cmpScope === 'all' ? ' selected' : ''}>All metrics</option><option value="clinical"${cmpScope === 'clinical' ? ' selected' : ''}>Triage &amp; Extent</option><option value="abcd"${cmpScope === 'abcd' ? ' selected' : ''}>ABCD features</option></select></div><svg viewBox="0 0 ${w} ${h}" class="cmp-svg">${grid}${lines}${labels}</svg></div>`;
+      box.querySelectorAll('.cmp-swatch').forEach((sw) => { sw.animate([{ background: sw.dataset.col }], { duration: 0, fill: 'forwards' }); });
       $('#cmp-scope')?.addEventListener('change', (e) => { cmpScope = e.target.value; renderCompare(); });
       const animateLines = () => {
-        box.querySelectorAll('.cmp-line').forEach((pl) => {
-          const len = pl.getTotalLength ? pl.getTotalLength() : 800;
-          pl.style.strokeDasharray = `${len}`;
-          pl.style.strokeDashoffset = `${len}`;
-          pl.getBoundingClientRect();
-          pl.style.transition = 'stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)';
-          pl.style.strokeDashoffset = '0';
-        });
+        box.querySelectorAll('.cmp-line').forEach((pl) => pl.classList.add('draw'));
       };
       animateLines();
       $('#cmp-replay')?.addEventListener('click', animateLines);
@@ -935,11 +930,11 @@ async function initOrgPanel() {
     byoDrop.addEventListener('click', () => byoFiles.click());
     byoDrop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); byoFiles.click(); } });
     byoFiles.addEventListener('change', (e) => handleByoFiles(e.target.files));
-    byoDrop.addEventListener('dragover', (e) => { e.preventDefault(); byoDrop.style.borderColor = 'var(--block-lime)'; });
-    byoDrop.addEventListener('dragleave', () => { byoDrop.style.borderColor = 'rgba(253,252,250,0.35)'; });
+    byoDrop.addEventListener('dragover', (e) => { e.preventDefault(); byoDrop.classList.add('is-dragover'); });
+    byoDrop.addEventListener('dragleave', () => { byoDrop.classList.remove('is-dragover'); });
     byoDrop.addEventListener('drop', (e) => {
       e.preventDefault();
-      byoDrop.style.borderColor = 'rgba(253,252,250,0.35)';
+      byoDrop.classList.remove('is-dragover');
       handleByoFiles(e.dataTransfer.files);
     });
   }
@@ -953,8 +948,8 @@ async function initOrgPanel() {
   if (compareRange && compareOverlay && compareDivider) {
     compareRange.addEventListener('input', (e) => {
       const val = Number(e.target.value);
-      compareOverlay.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-      compareDivider.style.left = `${val}%`;
+      compareOverlay.animate([{ clipPath: `inset(0 ${100 - val}% 0 0)` }], { duration: 60, fill: 'forwards' });
+      compareDivider.animate([{ left: `${val}%` }], { duration: 60, fill: 'forwards' });
     });
   }
   const arcItems = document.querySelectorAll('#arc-list .arc-item');
@@ -984,7 +979,7 @@ async function initOrgPanel() {
       const typed = full.slice(0, idx);
       const ghost = full.slice(idx);
       const render = (s) => s.replace(/\n/g, '<br>');
-      h1.innerHTML = `${render(typed)}<span style="opacity:0.25">${render(ghost)}</span>`;
+      h1.innerHTML = `${render(typed)}<span class="type-ghost">${render(ghost)}</span>`;
       if (idx >= full.length) { h1.innerHTML = `${line1}<br>${line2}`; clearInterval(iv); }
     }, 35);
   }

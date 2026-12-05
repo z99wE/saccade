@@ -105,16 +105,16 @@
     <div class="reality-check-box" id="reality-check">
       <img class="reality-check-img" id="rc-img" src="/tasks/t001.png" alt="Real clinical skin lesion photo">
       <div>
-        <h3 class="card-title" style="margin: 0 0 0.5rem;">See what doctors check vs. what AI is asked</h3>
+        <h3 class="card-title rc-title">See what doctors check vs. what AI is asked</h3>
         <div class="reality-check-tabs" id="rc-tabs" role="tablist" aria-label="Clinical skin lesion cases"></div>
-        <p class="body-sm" id="rc-desc" aria-live="polite" style="margin-bottom: 0.5rem;"></p>
-        <details class="body-sm" style="opacity: 0.82; font-size: 0.82rem; margin-bottom: 0.4rem; cursor: pointer;">
+        <p class="body-sm rc-desc" id="rc-desc" aria-live="polite"></p>
+        <details class="body-sm rc-details">
           <summary><strong>What doctors look for (ABCDE):</strong> Asymmetry · Border irregularity · Color variation · Diameter · Evolving</summary>
-          <p style="margin-top: 0.35rem; line-height: 1.45;">
+          <p class="rc-details-body">
             <strong>A</strong>symmetry: one half doesn't match the other. <strong>B</strong>order: edges are irregular, ragged, or blurred. <strong>C</strong>olor: multiple shades of brown, black, red, or white. <strong>D</strong>iameter: larger than 6 mm (pencil eraser). <strong>E</strong>volving: changing in size, shape, or color over time.
           </p>
         </details>
-        <p class="body-sm" style="opacity: 0.7; font-size: 0.8rem;">
+        <p class="body-sm rc-note">
           Educational &amp; research use only. Always see a dermatologist for any worrying spot.
         </p>
       </div>
@@ -139,7 +139,7 @@
         <strong>Safety report card</strong>
         <span class="flow-sub">Catch missed cancers before launch</span>
       </div>
-      <div style="flex-basis:100%;margin-top:8px;padding-top:8px;border-top:1px solid rgba(253,252,250,0.14);font-size:12px;opacity:0.85;">
+      <div class="flow-benefit">
         Clinical benefit: catch missed melanomas and false alarms for ~$0.02–$0.15 USD per 100-photo check before a model ever sees a patient.
       </div>
     </div>
@@ -191,7 +191,7 @@
     </div>
     <div class="how-audience">
       <h3 class="card-title">What the scores mean</h3>
-      <p class="body-sm" style="margin-bottom: 0.9rem;">
+      <p class="body-sm how-sub">
         <strong>Overall score</strong> is the share of tasks the model gets right — pure arithmetic, no AI judge.
         For <strong>Triage</strong>, we also track <strong>Sensitivity</strong> (cancers caught) and <strong>Specificity</strong> (benign moles cleared), so a model can't game the score by guessing "melanoma" on everything.
       </p>
@@ -220,7 +220,7 @@
     </div>
     <div class="how-audience">
       <h3 class="card-title">How to run &amp; verify with Docker</h3>
-      <pre class="ascii ascii-dark" id="terminal-replay" style="min-height:150px;" aria-label="Terminal replay of Docker verification"></pre>
+      <pre class="ascii ascii-dark replay-min" id="terminal-replay" aria-label="Terminal replay of Docker verification"></pre>
     </div>
     <div class="bench-controls">
       <a class="btn btn-primary" href="#/run">Sit your model down for the exam</a>
@@ -325,7 +325,7 @@
         <div id="byo-drop" class="byo-drop" role="button" tabindex="0" aria-label="Drop up to 100 images and labels.csv, or press Enter to browse">
           <input id="byo-files" class="byo-drop-input" type="file" multiple accept="image/*,.csv">
           <p class="body-sm byo-drop-title">Drag &amp; drop up to 100 images + <code>labels.csv</code> here, or <u>click to browse</u>.</p>
-          <p class="caption" id="byo-status">CSV format: <code>filename,type,answer</code> (e.g. <code>case1.jpg,triage,melanoma</code>). <a href="#" id="byo-sample-csv" style="color:var(--block-lime);text-decoration:underline;">Download sample labels.csv</a> · Need 1,000+ images? Use <code>scripts/headless-eval.mjs</code>.</p>
+          <p class="caption" id="byo-status">CSV format: <code>filename,type,answer</code> (e.g. <code>case1.jpg,triage,melanoma</code>). <a href="#" id="byo-sample-csv" class="lime-link">Download sample labels.csv</a> · Need 1,000+ images? Use <code>scripts/headless-eval.mjs</code>.</p>
         </div>
       </div>
       <div class="run-row">
@@ -420,7 +420,7 @@
     </p>
     <div class="how-audience">
       <h3 class="card-title">How to run &amp; verify with Docker</h3>
-      <pre class="ascii ascii-dark" id="terminal-replay" style="min-height:150px;" aria-label="Terminal replay of Docker verification"></pre>
+      <pre class="ascii ascii-dark replay-min" id="terminal-replay" aria-label="Terminal replay of Docker verification"></pre>
     </div>
     <div class="bench-controls">
       <a class="btn btn-primary" href="#/run">Test your model on triage</a>
@@ -465,7 +465,7 @@
     <h2 class="headline">Leaderboard</h2>
     <p class="body">Community-submitted runs across the 232-task certified slice. Same set, same grading, any model with an API key.</p>
     <div class="leaderboard-wrap">
-      <div id="lb-compare-chart" style="margin-bottom: 1rem;" hidden></div>
+      <div id="lb-compare-chart" class="lb-chart" hidden></div>
       <table class="results-table" id="leaderboard-table">
         <thead>
           <tr><th>Compare</th><th>Model</th><th>Overall</th><th>Triage</th><th>Extent</th></tr>
@@ -499,9 +499,9 @@
         <span class="wave-line wave-l2">asymmetry · border · color · diameter · melanoma triage</span>
       </div>
     </div>
-    <div style="margin-bottom: 1.25rem;">
-      <div id="eval-countup" style="font-size:clamp(6rem,18vw,14rem);line-height:0.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.05em;cursor:pointer;" title="Hover to replay">232</div>
-      <p class="caption" style="font-size:clamp(1rem,2vw,1.5rem);font-weight:540;margin-top:0.5rem;">CERTIFIED EXAM TASKS (200 SYNTHETIC + 32 CLINICAL ISIC 2018)</p>
+    <div class="countup-wrap">
+      <div id="eval-countup" class="countup" title="Hover to replay">232</div>
+      <p class="caption countup-caption">CERTIFIED EXAM TASKS (200 SYNTHETIC + 32 CLINICAL ISIC 2018)</p>
     </div>
     <p class="luminous-type">Can AI pass the exam to triage a cancer before it happens?</p>
     <div class="footer-grid">

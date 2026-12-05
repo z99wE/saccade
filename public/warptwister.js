@@ -3,7 +3,7 @@
   const stage = document.getElementById('grain-mass-stage');
   if (!stage || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;';
+  canvas.className = 'warptwister-canvas'; // class-based: CSP blocks inline styles
   stage.prepend(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;

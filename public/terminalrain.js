@@ -3,7 +3,7 @@
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0;transition:opacity 300ms ease;';
+  canvas.className = 'terminalrain-canvas'; // class-based: CSP blocks inline styles
   document.body.prepend(canvas);
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -22,9 +22,9 @@
 
   window.addEventListener('pointermove', (e) => {
     mx = e.clientX; my = e.clientY;
-    canvas.style.opacity = '1';
+    canvas.classList.add('is-on');
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { canvas.style.opacity = '0'; });
+  document.addEventListener('pointerleave', () => { canvas.classList.remove('is-on'); });
 
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);

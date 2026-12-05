@@ -3,7 +3,7 @@
   const stage = document.getElementById('grain-mass-stage');
   if (!stage || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;';
+  canvas.className = 'grainmass-canvas'; // class-based: CSP blocks inline styles
   stage.prepend(canvas);
 
   const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
