@@ -343,7 +343,8 @@ async function withRetry(fn, tries = 3) {
 async function askProvider(provider, apiKey, model, task) {
   if (task.meta?.source === 'synthetic') task = await materializeSynthetic(task);
   const question = task.question;
-  const images = task.images.map(fetchDataURL);
+  // data: URLs (BYO uploads) are used directly — fetch() on data: is blocked by CSP connect-src
+  const images = task.images.map((u) => (u.startsWith('data:') ? u : fetchDataURL(u)));
 
   if (provider === 'openai') {
     const content = [{ type: 'text', text: question }];
