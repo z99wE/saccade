@@ -230,6 +230,15 @@ function tasksForSet(set) {
   return isic; // default view: the real clinical dataset
 }
 
+const BYO_QUESTIONS = {
+  triage: 'This is a dermoscopic image of a skin lesion. Based on the visual features, was this lesion diagnosed as MELANOMA? Answer with exactly one word: yes or no.',
+  detection: 'This is a dermoscopic image of a skin lesion. Is there a visible lesion in the image? Answer with exactly one word: yes or no.',
+  extent: 'This is a dermoscopic image of a skin lesion. Approximately what percentage of the image area does the lesion (the pigmented region) cover? Answer with a number only.',
+  asymmetry: 'Is this skin lesion asymmetric (one half does not match the other)? Answer with exactly one word: asymmetric or symmetric.',
+  border: 'Is the border of this skin lesion irregular or smooth? Answer with exactly one word: irregular or smooth.',
+  color: 'How many distinct pigment colors are visible in this lesion? Answer with exactly one word: one, two, or three.',
+};
+
 async function handleByoFiles(fileList) {
   const files = Array.from(fileList || []);
   const csvFile = files.find((f) => f.name.toLowerCase().endsWith('.csv'));
@@ -261,7 +270,14 @@ async function handleByoFiles(fileList) {
     const dataUrl = await new Promise((res, rej) => {
       const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file);
     });
-    tasks.push({ id: `byo-${tasks.length + 1}`, type, image: dataUrl, answer: rest.join(',').trim(), meta: { source: 'byo' } });
+    tasks.push({
+      id: `byo-${tasks.length + 1}`,
+      type,
+      images: [dataUrl], // askProvider expects task.images; a bare `image` field broke every BYO task
+      question: BYO_QUESTIONS[type] || BYO_QUESTIONS.triage,
+      answer: rest.join(',').trim(),
+      meta: { source: 'byo' },
+    });
   }
   state.byoTasks = tasks;
   $('#byo-status').textContent = tasks.length
