@@ -9,3 +9,4 @@ dist/
 .cache/
 demo-sets/
 demo/
+eval-results/
