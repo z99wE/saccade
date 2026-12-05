@@ -886,3 +886,4 @@ button:focus-visible {
 .body-inverse a { color: var(--block-lime); }
 .body-inverse-dim { opacity: 0.72; }
 .body-inverse-dim a { color: inherit; text-decoration: underline; }
+.block-navy .headline { color: var(--inverse-ink); }
