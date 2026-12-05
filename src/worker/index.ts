@@ -287,6 +287,36 @@ export default {
       return json({ ok: true });
     }
 
+    // ---- POST /api/feedback — contact/feedback inbox (stored in D1, no keys/images accepted) ----
+    if (url.pathname === '/api/feedback' && req.method === 'POST') {
+      if (rateLimited(`feedback:${clientIp(req)}`, 5, 600_000)) {
+        return json({ error: 'too many messages — slow down' }, 429);
+      }
+      let body: any;
+      try {
+        body = await req.json();
+      } catch {
+        return json({ error: 'invalid json' }, 400);
+      }
+      const name = String(body.name ?? '').trim().slice(0, 80);
+      const email = String(body.email ?? '').trim().toLowerCase().slice(0, 120);
+      const message = String(body.message ?? '').trim().slice(0, 2000);
+      const honeypot = String(body.website ?? ''); // bots fill this; humans never see it
+      if (honeypot) return json({ ok: true }, 201); // silently accept, store nothing
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'valid email required' }, 400);
+      if (message.length < 10) return json({ error: 'message too short (min 10 chars)' }, 400);
+      if (env.TURNSTILE_SECRET && !(await turnstileOk(String(body.turnstile_token ?? ''), clientIp(req), env))) {
+        return json({ error: 'human verification failed' }, 403);
+      }
+      await env.DB.prepare(
+        'INSERT INTO feedback (id, name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+      ).bind(
+        crypto.randomUUID(), name, email, message,
+        await sha256hex(clientIp(req)), new Date().toISOString()
+      ).run();
+      return json({ ok: true }, 201);
+    }
+
     // ---- POST /api/baseline — free Workers AI vision model (no key needed) ----
     if (url.pathname === '/api/baseline' && req.method === 'POST') {
       if (rateLimited(`baseline:${clientIp(req)}`, 30, 60_000)) {

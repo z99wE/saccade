@@ -22,6 +22,7 @@
       <a href="#/benchmark" data-nav="benchmark">Benchmark</a>
       <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
       <a href="#reality-check">Evals</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
     </div>
     <a class="btn btn-primary nav-cta" href="#/run" data-nav="run">Test your model</a>
     <details class="nav-menu">
@@ -491,6 +492,60 @@
     </p>
 </section>
 
+  <section class="section color-block block-navy" id="contact" data-page="contact">
+    <h2 class="headline">Contact &amp; feedback</h2>
+    <p class="body body-inverse">
+      Questions, suggestions, or a model you want on the leaderboard — tell us here.
+      Leave your email and we'll get back to you. Your message is stored only to reply;
+      API keys and images are never accepted through this form.
+    </p>
+    <form class="run-form feedback-form" id="feedback-form" novalidate>
+      <input id="fb-name" class="text-input" type="text" maxlength="80" placeholder="Name (optional)" autocomplete="name">
+      <input id="fb-email" class="text-input" type="email" required maxlength="120" placeholder="Email — so we can reply" autocomplete="email">
+      <textarea id="fb-message" class="text-input" required maxlength="2000" rows="5" placeholder="Feedback, suggestions, questions… (min 10 characters)"></textarea>
+      <input id="fb-website" class="fb-honeypot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="fb-turnstile"></div>
+      <button type="submit" class="btn btn-secondary-inverse" id="fb-btn">Send feedback</button>
+      <p class="caption fb-status" id="fb-status" aria-live="polite"></p>
+    </form>
+    <p class="caption body-inverse-dim">By sending, you agree to our <a href="#/privacy">privacy note</a>. Research tool — not a medical device; see the <a href="#/disclaimer">disclaimer</a>.</p>
+  </section>
+
+  <section class="section" id="privacy" data-page="privacy">
+    <h2 class="headline">Privacy</h2>
+    <p class="body">
+      Saccade is built so that your secrets stay yours. Model API keys are typed into your
+      browser and sent only to the model provider you chose — never to our servers, never
+      stored in your browser. Uploaded images are processed in memory and sent only to that
+      same provider; they are never stored by us.
+    </p>
+    <p class="body">
+      Our server stores only aggregate, anonymous benchmark scores on the public leaderboard
+      and — if you create a team workspace — scores scoped to your organization, with keys
+      kept only as salted hashes. The contact form stores your name, email, and message so
+      we can reply; IP addresses are stored hashed for abuse prevention. We don't sell data,
+      we don't run third-party analytics or ads, and we don't use tracking cookies.
+    </p>
+    <p class="body">
+      You can ask us to delete your feedback or workspace data at any time via the
+      <a href="#/contact">contact form</a>.
+    </p>
+  </section>
+
+  <section class="section" id="disclaimer" data-page="disclaimer">
+    <h2 class="headline">Disclaimer</h2>
+    <p class="body">
+      Saccade is an educational and research tool. It is <strong>not a medical device</strong>,
+      does not provide medical advice, and is not a substitute for a dermatologist or any
+      other qualified clinician. Lesion images shown are for evaluation of AI vision models;
+      any result produced here says nothing about any real patient.
+    </p>
+    <p class="body">
+      Always see a dermatologist for any worrying skin spot. Scores measure model behavior
+      on a fixed task set — they are arithmetic, not clinical judgment.
+    </p>
+  </section>
+
   <footer class="footer">
     <div class="grain-mass-stage" id="grain-mass-stage">
       <div id="brand-techtext" role="img" aria-label="SACCADE"></div>
@@ -527,6 +582,12 @@
         <span class="caption">Principles</span>
         <span class="body-sm">Answers proven, never judged.</span>
         <span class="body-sm">Your keys stay in your browser.</span>
+      </div>
+      <div>
+        <span class="caption">Legal &amp; contact</span>
+        <a href="#/contact" class="body-sm">Contact &amp; feedback</a>
+        <a href="#/privacy" class="body-sm">Privacy</a>
+        <a href="#/disclaimer" class="body-sm">Disclaimer</a>
       </div>
     </div>
   </footer>

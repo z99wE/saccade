@@ -877,3 +877,12 @@ button:focus-visible {
 /* BYO dropzone drag state (was inline borderColor) */
 .byo-drop.is-dragover { border-color: var(--block-lime); }
 .type-ghost { opacity: 0.25; }
+
+/* ---------- contact / feedback form ---------- */
+.feedback-form { max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.feedback-form textarea { resize: vertical; min-height: 110px; }
+.fb-honeypot { position: absolute; left: -9999px; top: -9999px; height: 1px; width: 1px; overflow: hidden; }
+.fb-status { min-height: 1.2em; color: var(--block-lime); }
+.body-inverse a { color: var(--block-lime); }
+.body-inverse-dim { opacity: 0.72; }
+.body-inverse-dim a { color: inherit; text-decoration: underline; }

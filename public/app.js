@@ -9,7 +9,7 @@ import { certifiedSlice, taskFor, paramsFor, metricsFor, drawScene } from '/synt
 // ============================================================
 // router — separate views, not one long page
 // ============================================================
-const PAGES = ['home', 'how', 'benchmark', 'run', 'leaderboard'];
+const PAGES = ['home', 'how', 'benchmark', 'run', 'leaderboard', 'contact', 'privacy', 'disclaimer'];
 function currentPage() {
   const m = location.hash.match(/^#\/([a-z]+)/);
   return m && PAGES.includes(m[1]) ? m[1] : 'home';
@@ -27,7 +27,7 @@ function applyRoute() {
 }
 window.addEventListener('hashchange', applyRoute);
 
-const state = { tasks: [], filter: 'all', set: 'derma', turnstileSiteKey: null, turnstileToken: null };
+const state = { tasks: [], filter: 'all', set: 'derma', turnstileSiteKey: null, turnstileToken: null, fbTurnstileToken: null };
 const $ = (sel) => document.querySelector(sel);
 
 // ============================================================
@@ -856,6 +856,12 @@ async function initOrgPanel() {
           callback: (token) => { state.turnstileToken = token; },
           'expired-callback': () => { state.turnstileToken = null; },
         });
+        // second widget for the contact/feedback form
+        window.turnstile.render('#fb-turnstile', {
+          sitekey: cfg.turnstile_site_key,
+          callback: (token) => { state.fbTurnstileToken = token; },
+          'expired-callback': () => { state.fbTurnstileToken = null; },
+        });
       }
     }
   } catch { /* config is optional */ }
@@ -908,6 +914,49 @@ async function initOrgPanel() {
       }
     });
   });
+}
+
+// ---- contact / feedback form ----
+{
+  const form = $('#feedback-form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = $('#fb-status');
+      const btn = $('#fb-btn');
+      status.textContent = '';
+      const email = $('#fb-email').value.trim();
+      const message = $('#fb-message').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Please enter a valid email so we can reply.'; return; }
+      if (message.length < 10) { status.textContent = 'Message is a bit short — min 10 characters.'; return; }
+      if (state.turnstileSiteKey && !state.fbTurnstileToken) { status.textContent = 'Complete the human verification first.'; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name: $('#fb-name').value.trim(),
+            email,
+            message,
+            website: $('#fb-website').value, // honeypot
+            turnstile_token: state.fbTurnstileToken || undefined,
+          }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (res.ok) {
+          status.textContent = 'Thanks — your message is in. We’ll reply to ' + email + '.';
+          form.reset();
+        } else {
+          status.textContent = j.error || `Could not send (HTTP ${res.status}).`;
+        }
+      } catch {
+        status.textContent = 'Network error — please try again.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send feedback';
+      }
+    });
+  }
 }
 
 // ============================================================
