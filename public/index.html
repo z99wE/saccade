@@ -3,13 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>saccade — the eye exam for AI vision</title>
-  <meta name="description" content="Saccade is the eye exam for AI vision: a 100,000-task synthetic dermoscopy space with ground truth by construction, plus a set of expert-graded real clinical lesion images. Bring any model key — OpenAI, Anthropic, Gemini, Groq, NVIDIA NIM.">
+  <title>Saccade — AI vision benchmark for skin cancer detection (melanoma triage &amp; lesion measurement)</title>
+  <meta name="description" content="Saccade is a free, open-source benchmark that tests whether AI vision models can read dermoscopic skin-lesion photos: melanoma triage, lesion coverage, asymmetry, border and color. Ground truth comes from dermatologist-verified ISIC 2018 labels and exact-by-construction synthetic images — no AI judges. Bring any model key (OpenAI, Anthropic, Gemini, Groq, NVIDIA, OpenRouter); keys stay in your browser.">
+  <meta name="keywords" content="AI vision benchmark, multimodal model evaluation, melanoma triage, skin cancer AI, dermoscopy dataset, vision-language model test, ISIC 2018, lesion segmentation, LLM evaluation, model leaderboard">
+  <meta name="author" content="Saccade">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#fdfcfa">
+  <link rel="canonical" href="https://saccade.festiya.workers.dev/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saccade">
+  <meta property="og:title" content="Saccade — the eye exam for AI vision">
+  <meta property="og:description" content="Free open-source benchmark: can AI vision models reliably triage melanoma and measure skin lesions? Dermatologist-verified answers, deterministic grading, live leaderboard.">
+  <meta property="og:url" content="https://saccade.festiya.workers.dev/">
+  <meta property="og:image" content="https://saccade.festiya.workers.dev/og-image.png">
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Saccade — the eye exam for AI vision">
+  <meta name="twitter:description" content="Three frontier models, one frozen exam: who catches the cancers, who misses them? Free benchmark for AI vision on skin lesions.">
+  <meta name="twitter:image" content="https://saccade.festiya.workers.dev/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@320;330;340;480;540;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Saccade",
+        "url": "https://saccade.festiya.workers.dev/",
+        "description": "Free open-source benchmark for AI vision models on dermoscopic skin-lesion imagery."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Saccade",
+        "applicationCategory": "ScienceApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://saccade.festiya.workers.dev/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Benchmark that tests AI vision models on skin-lesion triage, lesion extent, asymmetry, border irregularity and color variegation, using dermatologist-verified answers and deterministic grading."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is Saccade?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Saccade is a free, open-source benchmark that measures whether AI vision models can read dermoscopic skin-lesion photos correctly. It asks models five questions per image: melanoma or benign, what percentage of the image the lesion covers, whether the shape is asymmetric, whether the border is irregular, and how many pigment colors are present." } },
+          { "@type": "Question", "name": "Who provides the correct answers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Clinical answers come from the ISIC 2018 challenge archive — dermatologist-curated diagnosis labels and expert hand-drawn lesion masks, published years before any model is graded. Synthetic answers are exact by construction because the images are rendered from seeded geometry. No AI judges another AI; grading is deterministic arithmetic." } },
+          { "@type": "Question", "name": "Is Saccade free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The benchmark, task set and code are open source (MIT). Evaluations run in your browser with your own model provider key; a free baseline model needs no key at all. Hosting runs on Cloudflare's free tier." } },
+          { "@type": "Question", "name": "Are my API keys and images private?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Provider keys go straight from your browser to the model provider and are never sent to Saccade's servers or stored anywhere. Uploaded images are processed in-memory in your browser and are never stored. The public leaderboard records aggregate scores only." } },
+          { "@type": "Question", "name": "Is Saccade a medical device?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Saccade is an educational and research tool. It is not a medical device, does not provide medical advice, and is not a substitute for a dermatologist. Always see a dermatologist for any worrying skin spot." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#/run">Skip to eval runner</a>
@@ -75,6 +129,32 @@
       <span>EVERY ANSWER PROVEN BEFORE THE QUESTION&nbsp;·&nbsp;NO JUDGE, NO OPINION&nbsp;·&nbsp;KEYS NEVER LEAVE YOUR BROWSER&nbsp;·&nbsp;CLINICAL + SYNTHETIC EVIDENCE&nbsp;·&nbsp;</span>
     </div>
   </div>
+
+  <section class="section" id="about" data-page="home">
+    <h2 class="headline">About Saccade</h2>
+    <p class="body">
+      <strong>What is Saccade?</strong> Saccade is a free, open-source benchmark that
+      tests whether AI vision models can read dermoscopic skin-lesion photos correctly.
+      For every image it asks five questions: melanoma or benign, what percentage of the
+      photo the lesion covers, whether the shape is asymmetric, whether the border is
+      irregular, and how many pigment colors are visible.
+    </p>
+    <p class="body">
+      <strong>Who provides the correct answers?</strong> Clinical answers come from the
+      ISIC 2018 challenge archive — dermatologist-curated diagnosis labels and expert
+      hand-drawn masks, published years before any model was graded. Synthetic practice
+      images are rendered from seeded geometry, so their answers are exact by construction.
+      No AI grades another AI: scoring is deterministic arithmetic, and a validation gate
+      proves a random model scores 0% while a perfect model scores 100%.
+    </p>
+    <p class="body">
+      <strong>Is it free, and is my data private?</strong> Yes — the benchmark and code
+      are open source (MIT), evaluations run in your browser with your own model key
+      (never sent to our servers or stored), uploaded images stay in your browser, and the
+      public leaderboard stores aggregate scores only. Saccade is an educational and
+      research tool — not a medical device, and never a substitute for a dermatologist.
+    </p>
+  </section>
 
   <section class="section" id="problem" data-page="home">
     <h2 class="headline">The problem this solves</h2>
