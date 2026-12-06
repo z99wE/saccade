@@ -11,8 +11,10 @@ test('worker allows OpenRouter provider', () => {
   assert.match(src, /'OpenRouter'/);
 });
 
-test('public/index.html has no inline script tags (CSP script-src self)', () => {
+test('public/index.html has no inline executable script tags (CSP script-src self)', () => {
   const html = readFileSync(join(ROOT, 'public/index.html'), 'utf8');
-  const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>/gi)];
+  // Non-executable data blocks (e.g. type="application/ld+json") never run,
+  // so CSP script-src does not apply to them; everything else must have src=.
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*\btype="application\/ld\+json")[^>]*>/gi)];
   assert.equal(inlineScripts.length, 0);
 });
