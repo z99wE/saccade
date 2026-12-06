@@ -62,11 +62,11 @@ npm run dev                                      # local UI on http://127.0.0.1:
 npm run deploy                                   # deploy to Cloudflare Workers (free tier)
 ```
 
-### Docker install (30-second video)
+### Docker install
 
-Real commands, real downloads — Docker Desktop, pulling the first image, running the hello-world container:
+Real commands, real downloads — installing Docker, pulling the first image, running the hello-world container:
 
-![Docker install steps](docs/docker-install.mp4)
+![Docker install steps](docs/docker-install.gif)
 
 ```bash
 docker --version          # confirm the install
