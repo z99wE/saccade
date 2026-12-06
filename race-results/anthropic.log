@@ -1,0 +1,17 @@
+SACCADE SCORE ▸ anthropic/claude-sonnet-4.5
+  company: Anthropic · exam: 12 clinical tasks · frozen set
+  t001 triage  answered: I cannot provide a diagn ✗  0/1
+  t002 triage  answered: I cannot provide a defin ✗  0/2
+  t003 triage  answered: No                       ✗  0/3
+  t004 triage  answered: no                       ✗  0/4
+  t013 triage  answered: No                       ✓  1/5
+  t014 triage  answered: no                       ✓  2/6
+  t015 triage  answered: No                       ✓  3/7
+  t016 triage  answered: No                       ✓  4/8
+  t025 extent  answered: 65                       ✓  5/9
+  t026 extent  answered: 35                       ✗  5/10
+  t027 extent  answered: 8                        ✓  6/11
+  t028 extent  answered: 25                       ✗  6/12
+  ────────────────────────────────────────
+  FINAL ▸ 6/12 correct · 50.0% · sensitivity 0% · specificity 100%
+  saccade score ▸ 50.0

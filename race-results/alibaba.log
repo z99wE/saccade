@@ -1,0 +1,17 @@
+SACCADE SCORE ▸ qwen/qwen3-vl-30b-a3b-instruct
+  company: Alibaba · exam: 12 clinical tasks · frozen set
+  t001 triage  answered: yes                      ✓  1/1
+  t002 triage  answered: no                       ✗  1/2
+  t003 triage  answered: no                       ✗  1/3
+  t004 triage  answered: no                       ✗  1/4
+  t013 triage  answered: no                       ✓  2/5
+  t014 triage  answered: no                       ✓  3/6
+  t015 triage  answered: no                       ✓  4/7
+  t016 triage  answered: no                       ✓  5/8
+  t025 extent  answered: 35                       ✗  5/9
+  t026 extent  answered: 45                       ✓  6/10
+  t027 extent  answered: 1.5                      ✓  7/11
+  t028 extent  answered: 65                       ✗  7/12
+  ────────────────────────────────────────
+  FINAL ▸ 7/12 correct · 58.3% · sensitivity 25% · specificity 100%
+  saccade score ▸ 58.3

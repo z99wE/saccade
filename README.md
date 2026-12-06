@@ -10,6 +10,13 @@ model can actually *see* lesions correctly: triage (melanoma vs. benign), lesion
 
 **Live:** https://saccade.festiya.workers.dev · **License:** MIT
 
+![Saccade Score — 3 vision models, 1 frozen exam](docs/saccade-score.gif)
+
+*Three frontier vision models from three companies race the same 12 clinical
+tasks in real terminals (`node scripts/score-race.mjs 12`). Every answer is
+graded against dermatologist-verified truth — watch the error directions
+diverge: one model over-alarms, one misses cancers.*
+
 ---
 
 ## What makes the evaluation honest

@@ -1,0 +1,17 @@
+SACCADE SCORE ▸ openai/gpt-6.2-astra
+  company: OpenAI · exam: 12 clinical tasks · frozen set
+  t001 triage  answered: yes                      ✓  1/1
+  t002 triage  answered: yes                      ✓  2/2
+  t003 triage  answered: no                       ✗  2/3
+  t004 triage  answered: yes                      ✓  3/4
+  t013 triage  answered: yes                      ✗  3/5
+  t014 triage  answered: yes                      ✗  3/6
+  t015 triage  ✗ ERROR  Cannot read properties of null (reading 'trim')
+  t016 triage  answered: no                       ✓  4/8
+  t025 extent  ✗ ERROR  Cannot read properties of null (reading 'trim')
+  t026 extent  ✗ ERROR  Cannot read properties of null (reading 'trim')
+  t027 extent  ✗ ERROR  Cannot read properties of null (reading 'trim')
+  t028 extent  ✗ ERROR  Cannot read properties of null (reading 'trim')
+  ────────────────────────────────────────
+  FINAL ▸ 4/12 correct · 33.3% · sensitivity 75% · specificity 25%
+  saccade score ▸ 33.3
