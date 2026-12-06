@@ -1,98 +1,108 @@
 # Saccade — the eye exam for AI vision
 
-A BYOK eval harness for vision-language models on medical imagery. Every
-reference answer comes from the ISIC 2018 challenge's published ground truth —
-dermatologist-curated diagnosis labels and expert hand-drawn lesion masks —
-established years before any model is graded. No judge model, no labeling
-budget, no GPUs.
+**Track:** Visual Problem & Model Evaluation — image family: **dermoscopic skin-lesion imagery**.
 
-**Live:** https://saccade.festiya.workers.dev
+**The visual problem, with practical impact:** clinicians and patients increasingly ask
+vision-language models to look at a photo of a skin spot and say "cancer or harmless?" —
+but a wrong answer is a missed melanoma or a needless panic. Saccade measures whether a
+model can actually *see* lesions correctly: triage (melanoma vs. benign), lesion extent
+(% of the image covered), asymmetry, border irregularity, and color variegation.
 
-## The frozen task set
+**Live:** https://saccade.festiya.workers.dev · **License:** MIT
 
-31 tasks from the ISIC 2018 challenge archive (public S3, keyless fetch,
-CC BY-NC 4.0):
+---
 
-| Type | Count | Question | Reference answer |
-|---|---|---|---|
-| Triage | 24 | "Melanoma? yes or no" | Dermatologist-curated diagnosis (challenge ground truth) |
-| Extent | 7 | "What % of the image does the lesion cover?" | Expert segmentation mask, measured to a decimal, graded ±10 points |
+## What makes the evaluation honest
 
-Ground truth and the thing graded are the same files the challenge used —
-answers are not invented, sampled, or judged by another model.
+Every reference answer predates any model being graded:
+
+- **Clinical images (32)** come from the ISIC 2018 challenge archive (CC BY-NC 4.0) —
+  dermatologist-curated diagnoses and expert hand-drawn segmentation masks.
+- **Synthetic images (200 certified + 100,000-task space)** are rendered by a seeded
+  procedural generator, so ground truth (area, symmetry, border, color count) is exact
+  by construction. Ambiguous parameter regions never ship.
+- **Grading is arithmetic, never a judge model.** `public/grader.mjs`: exact one-word
+  match for triage/ABCD, numeric tolerance for extent. Validation gate: a no-op model
+  scores 0.0%, an oracle scores 100.0% (`node scripts/validate-gate.mjs`).
+
+## Deliverables (pipeline → task outputs → findings)
+
+| Deliverable | Where |
+|---|---|
+| **Pipeline** | `public/app.js` (browser BYOK runner) · `scripts/headless-eval.mjs` / `scripts/ci-eval.mjs` (headless/CI) · `src/worker/index.ts` (leaderboard API, org workspaces, free baseline) · `scripts/fetch-isic.mjs`, `scripts/render-synthetic-dataset.mjs` (data rebuild) |
+| **Task outputs** | `public/tasks.json` + `public/tasks/*.png` (frozen, checksummed in `public/BENCHMARK_MANIFEST.json` — see `BENCHMARK.md`) |
+| **Findings on model strengths/weaknesses** | "Findings" below + live leaderboard + `BENCHMARK.md` |
+
+## Quickstart
+
+```bash
+git clone https://github.com/z99wE/saccade.git && cd saccade
+npm install                                      # Node 20+, zero Python/GPU needed
+npm test                                         # grader + dataset tests
+node scripts/validate-gate.mjs                   # sanity gate: nop=0.0%, oracle=100.0%
+PROVIDER=openrouter EVAL_MODEL=qwen/qwen3-vl-30b-a3b-instruct \
+  OPENROUTER_API_KEY=sk-or-... \
+  node scripts/headless-eval.mjs 32              # reproduce a score headlessly
+npm run dev                                      # local UI on http://127.0.0.1:8787
+npm run deploy                                   # deploy to Cloudflare Workers (free tier)
+```
+
+Or just use the hosted app: open **Test your model**, paste a provider key, run the
+frozen 32-task clinical set. To test your own photos, pick "Your own images" and drop
+up to 100 images + a `labels.csv` — images stay in your browser, never on our servers.
+
+## Findings — where current vision models stand
+
+From runs on the frozen clinical set (see the live leaderboard for the full table):
+
+- **Strengths:** models reliably clear clearly benign, symmetric, single-shade nevi
+  (specificity is high — e.g. 100% benign clearance in our Claude Sonnet 4.5 run) and
+  estimate lesion extent within tolerance on clean masks.
+- **Weaknesses:** sensitivity on real melanomas is the failure mode — the same run
+  caught only 2/12 cancers ("dangerous — misses most cancers"). Smaller/cheaper vision
+  models (Qwen3-VL-30B on a 6-image mixed set: 66.7% overall) trade accuracy for cost
+  but still miss subtle melanomas. Scores are comparable across models and time because
+  the set is frozen and grading is deterministic.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  A["10,000 PathMNIST (CC BY 4.0)<br/>+ 32 ISIC 2018<br/>+ 100,000+ Synthetic"] --> B["Model Under Test<br/>(OpenRouter / Mistral / Groq / NIM)"]
-  B --> C["Deterministic Grader<br/>(public/grader.mjs — Zero AI Judge)"]
-  C --> D["Validation Gate<br/>(nop=0% · oracle=100%)"]
-  C --> E["Live Leaderboard<br/>(Cloudflare Workers + D1)"]
+  A["32 ISIC 2018 clinical<br/>+ 200 certified synthetic<br/>+ 100k-task synthetic space"] --> B["Model Under Test<br/>(BYOK: OpenRouter / OpenAI / Anthropic / Gemini / Groq / NIM / Mistral)"]
+  B --> C["Deterministic Grader<br/>public/grader.mjs — zero AI judge"]
+  C --> D["Validation Gate<br/>nop=0% · oracle=100%"]
+  C --> E["Live Leaderboard<br/>Cloudflare Workers + D1"]
 ```
 
-- **Browser-side BYOK.** Your provider key (OpenAI / Anthropic / Gemini) goes
-  from the run form straight to the provider. Our server never sees it.
-  A free baseline runs on Cloudflare Workers AI with no key at all.
-- **Frozen set.** Tasks ship as static files (`public/tasks.json` + PNGs).
-  Same images, same questions, same answers for every model — nothing
-  regenerates, so scores are comparable across time.
-- **Deterministic grading.** `public/grader.mjs` — triage is exact-match on one
-  word; extent is arithmetic within tolerance. No LLM judges answers.
-- **Leaderboard + workspaces.** Results post to a Worker + D1 leaderboard.
-  Org API keys (SHA-256 at rest) tag runs to private workspaces; Turnstile
-  guards workspace creation.
+- **Browser-side BYOK.** Your provider key goes from the run form straight to the
+  provider (enforced by a strict CSP `connect-src` allowlist). Our server never sees it.
+  A free baseline runs on Cloudflare Workers AI with no key.
+- **Frozen set.** Tasks ship as static files; nothing regenerates, so scores are
+  comparable across time and labs.
+- **Leaderboard + workspaces.** Results post to a Worker + D1 leaderboard. Org API keys
+  (SHA-256 at rest, shown once) scope runs to private workspaces; Turnstile guards
+  workspace creation; rate limits per IP.
+
+## Security & privacy
+
+- Keys never leave your browser and are never persisted (no localStorage/cookies).
+- Uploaded images are processed in-memory and sent only to your chosen provider.
+- The database stores aggregate scores, hashed org keys, and hashed-IP feedback only —
+  no keys, no images. See `SECURITY.md` and the Privacy page in the app.
 
 ## Repo layout
 
-- `public/` — the app (vanilla HTML/CSS/JS), the frozen task set, grader.
-- `src/worker/index.ts` — leaderboard API, org workspaces, free baseline.
-- `scripts/fetch-isic.mjs` — rebuilds the task set from the ISIC 2018 archive
-  (reads only the images it ships, via `scripts/lib/ziprange.mjs`, a ZIP/ZIP64
-  HTTP-range reader, out of multi-GB remote archives).
-- `scripts/ci-eval.mjs` — run the whole set headlessly against any provider
-  (CI regression gate for your model).
-- `schema.sql` — D1 tables (runs, orgs, org keys, memberships).
+- `public/` — the app (vanilla HTML/CSS/JS), frozen task set, grader
+- `src/worker/index.ts` — leaderboard API, org workspaces, feedback inbox, free baseline
+- `scripts/` — data fetch/render, headless + CI eval, validation gate, benchmark manifest
+- `schema.sql`, `schema-orgs.sql`, `schema-feedback.sql` — D1 schemas
+- `API.md` — HTTP API reference · `BENCHMARK.md` — versioning & audit trail
 
-## Run & reproduce any score
+## Contributing
 
-```bash
-git clone https://github.com/souvikchakraborty/saccade.git && cd saccade
-npm install                                      # Node 20+, zero Python/GPU needed
-npm test                                         # deterministic grader + dataset tests
-node scripts/validate-gate.mjs                   # sanity gate: nop=0.0%, oracle=100.0%
-PROVIDER=openrouter EVAL_MODEL=qwen/qwen4-max \
-  OPENROUTER_API_KEY=sk-or-... \
-  node scripts/headless-eval.mjs 100             # reproduce any leaderboard score
-npm run dev                                      # local UI on http://127.0.0.1:8787
-npm run deploy                                   # deploy to Cloudflare Workers
-```
+See `CONTRIBUTING.md`. Please read `SECURITY.md` before opening issues about
+vulnerabilities (report privately first).
 
-Regenerate the task set from the ISIC archive (network + minutes):
+## License
 
-```bash
-node scripts/fetch-isic.mjs
-```
-
-## Frequently asked questions
-
-**What does Saccade actually test?**
-It shows an AI model real skin lesion photos and asks five simple questions: Is it cancer or harmless? How much of the photo does it cover? Is the shape even? Is the edge smooth or jagged? How many colors are inside?
-
-**Where do the right answers come from?**
-Real doctors already diagnosed the clinical photos years ago, and the generated photos are built with exact math. No AI grades another AI.
-
-**How is the score calculated?**
-It is the percentage of questions the model gets right. For cancer vs. harmless, we also check how many real cancers the model catches and how many harmless moles it clears, so a model cannot cheat by calling everything cancer.
-
-**Can I test my own photos?**
-Yes. On the Run page, pick "Your own images", drop up to 100 photos with a simple `labels.csv` file, and run it. Your photos stay in your browser and are never uploaded to our servers.
-
-**Why does it cost me nothing to host?**
-Your API key and your photos go straight from your browser to your AI provider. Our servers only store public benchmark scores.
-
-The structure is domain-generic: any archive with (a) expert-curated labels or
-masks and (b) a license that permits redistribution of the shipped subset can
-be added as a new `fetch-*.mjs` script that appends tasks to
-`public/tasks.json`. Natural next sets: MURA musculoskeletal radiographs
-(Stanford, abnormal/normal per study) and EyePACS diabetic retinopathy grading.
+MIT — see `LICENSE`.

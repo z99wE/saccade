@@ -11,7 +11,7 @@ curl -X POST https://saccade.festiya.workers.dev/api/runs \
   -d '{"provider":"OpenAI","model":"gpt-4o-mini","total":31,"correct":27,"by_type":{"triage":{"total":24,"correct":21},"extent":{"total":7,"correct":6}},"duration_ms":91000}'
 ```
 
-Validation: provider ∈ {OpenAI, Anthropic, Gemini, Workers AI (free baseline)};
+Validation: provider ∈ {OpenAI, Anthropic, Gemini, Workers AI (free baseline), Custom (OpenAI-compatible), Mistral, OpenRouter};
 model ≤ 80 chars; 0 < total ≤ 1000; 0 ≤ correct ≤ total. Optional
 `Authorization: Bearer <org key>` scopes the run to that org (hidden from the
 public leaderboard). Rate limit: 20 req/min/IP. Returns `201 {ok, id, org}`.
