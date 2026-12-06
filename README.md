@@ -62,6 +62,19 @@ npm run dev                                      # local UI on http://127.0.0.1:
 npm run deploy                                   # deploy to Cloudflare Workers (free tier)
 ```
 
+### Docker install (30-second video)
+
+Real commands, real downloads — Docker Desktop, pulling the first image, running the hello-world container:
+
+![Docker install steps](docs/docker-install.mp4)
+
+```bash
+docker --version          # confirm the install
+docker pull hello-world   # first image download
+docker run hello-world    # verify Docker works end-to-end
+docker pull alpine        # a real image (13 MB)
+```
+
 Or just use the hosted app: open **Test your model**, paste a provider key, run the
 frozen 32-task clinical set. To test your own photos, pick "Your own images" and drop
 up to 100 images + a `labels.csv` — images stay in your browser, never on our servers.
