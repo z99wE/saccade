@@ -1052,12 +1052,14 @@ async function initOrgPanel() {
   const cu = $('#eval-countup');
   if (cu) {
     const runCountUp = () => {
-      const target = 232, start = performance.now(), dur = 1200;
+      const target = 232, start = performance.now(), dur = 1400;
+      cu.classList.add('counting'); // digital-counter glow while rolling
       const tick = (now) => {
         const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
+        const eased = 1 - Math.pow(1 - t, 4); // fast start, soft landing — odometer feel
         cu.textContent = Math.round(target * eased).toLocaleString();
         if (t < 1) requestAnimationFrame(tick);
+        else cu.classList.remove('counting');
       };
       requestAnimationFrame(tick);
     };

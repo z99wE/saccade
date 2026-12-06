@@ -155,13 +155,13 @@ img { max-width: 100%; display: block; }
 
 /* footer brand techtext: big Arial bold 'saccade' with staggered reveal.
    Class-based because the CSP blocks inline style attributes. */
-#brand-techtext { width: 100%; height: 110px; position: relative; z-index: 2; }
+#brand-techtext { width: 100%; height: auto; position: relative; z-index: 2; }
 .techtext {
   display: flex; align-items: center; justify-content: center; text-align: center;
-  width: 100%; padding: 1.5rem 0;
+  width: 100%; padding: 0;
   cursor: pointer; user-select: none;
   font-family: Arial, Helvetica, sans-serif; font-weight: 700;
-  font-size: clamp(5rem, 16vw, 12rem); line-height: 1; letter-spacing: -0.03em; color: #000;
+  font-size: clamp(4.5rem, 17vw, 15rem); line-height: 1; letter-spacing: -0.03em; color: #000;
 }
 .techtext-outer { display: inline-block; overflow: hidden; padding: 0.08em 0; }
 .techtext-inner {
@@ -814,6 +814,8 @@ button:focus-visible {
   overflow: hidden;
   margin-bottom: var(--s-md);
   background: #fdfcfa;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: clamp(240px, 32vw, 400px);
 }
 @keyframes grainMassDrift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .grain-mass-stage { animation: none; } }
@@ -858,7 +860,9 @@ button:focus-visible {
   font-variant-numeric: tabular-nums; letter-spacing: -0.05em; cursor: pointer;
   color: #b7b0c6; /* soft lavender-grey instead of pure black */
   text-shadow: 0 0 18px rgba(230, 211, 238, 0.55), 0 0 55px rgba(248, 187, 217, 0.35);
+  transition: text-shadow 0.25s ease;
 }
+.countup.counting { text-shadow: 0 0 26px rgba(230, 211, 238, 0.95), 0 0 80px rgba(248, 187, 217, 0.6); }
 .countup-caption { font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 540; margin-top: 0.5rem; }
 .mt-16 { margin-top: 16px; }
 
