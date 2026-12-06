@@ -66,7 +66,7 @@ From runs on the frozen clinical set (see the live leaderboard for the full tabl
 - **Strengths:** models reliably clear clearly benign, symmetric, single-shade nevi
   (specificity is high — e.g. 100% benign clearance in our Claude Sonnet 4.5 run) and
   estimate lesion extent within tolerance on clean masks.
-- **Weaknesses:** sensitivity on real melanomas is the failure mode — the same run
+- **Weaknesses:** sensitivity on real melanomas is the failure mode (frontier models differ sharply: gpt-6.2-astra caught 92% of cancers at 58% specificity, while Claude Sonnet 4.5 cleared 100% of benign lesions but caught only 2/12 cancers — full outputs in `docs/results/`) — the same run
   caught only 2/12 cancers ("dangerous — misses most cancers"). Smaller/cheaper vision
   models (Qwen3-VL-30B on a 6-image mixed set: 66.7% overall) trade accuracy for cost
   but still miss subtle melanomas. Scores are comparable across models and time because
