@@ -31,7 +31,15 @@ Every reference answer predates any model being graded:
 |---|---|
 | **Pipeline** | `public/app.js` (browser BYOK runner) · `scripts/headless-eval.mjs` / `scripts/ci-eval.mjs` (headless/CI) · `src/worker/index.ts` (leaderboard API, org workspaces, free baseline) · `scripts/fetch-isic.mjs`, `scripts/render-synthetic-dataset.mjs` (data rebuild) |
 | **Task outputs** | `public/tasks.json` + `public/tasks/*.png` (frozen, checksummed in `public/BENCHMARK_MANIFEST.json` — see `BENCHMARK.md`) |
-| **Findings on model strengths/weaknesses** | "Findings" below + live leaderboard + `BENCHMARK.md` |
+| **Findings on model strengths/weaknesses** | "Findings" below + `docs/FINDINGS.md` + live leaderboard |
+
+### Submission package checklist
+
+1. **Runnable source code** — this repo; setup & run in Quickstart above (tests 23/23, gate nop=0%/oracle=100%).
+2. **Sample outputs** — generated tasks: `public/tasks.json` + `public/tasks/`; model evaluation findings: `docs/FINDINGS.md` + live leaderboard.
+3. **Validation evidence** — `docs/VALIDATION.md` (test suite output, validation-gate output, benchmark checksums, documented failure cases).
+4. **Technical explanation** — `docs/TECHNICAL.md` (visual capabilities, pipeline design, assumptions, reused components, declared models/tools, variation strategy).
+5. **Walkthrough demo video** — `docs/walkthrough.webm` (full eval run end-to-end: pick provider, enter key, run 32-task frozen set, results report card).
 
 ## Quickstart
 
