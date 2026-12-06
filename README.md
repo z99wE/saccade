@@ -82,15 +82,7 @@ From runs on the frozen clinical set (see the live leaderboard for the full tabl
 ## How it works
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "primaryColor": "#1a1f2e", "primaryTextColor": "#ffffff", "primaryBorderColor": "#7ee2a8",
-    "lineColor": "#9aa4b2", "secondaryColor": "#111417", "tertiaryColor": "#161b26",
-    "clusterBkg": "#0d1117", "clusterBorder": "#3b4454", "edgeLabelBackground": "#0d1117",
-    "fontFamily": "Inter, Helvetica, sans-serif", "fontSize": "14px"
-  }
-}}%%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#1a1f2e","primaryTextColor":"#ffffff","primaryBorderColor":"#7ee2a8","lineColor":"#9aa4b2","clusterBkg":"#0d1117","clusterBorder":"#3b4454","edgeLabelBackground":"#0d1117","fontFamily":"Inter,Helvetica,sans-serif","fontSize":"14px"}}}%%
 flowchart TB
   subgraph BROWSER["🧑‍💻 USER'S BROWSER — the eval runs here"]
     direction TB
@@ -114,7 +106,7 @@ flowchart TB
     GATE["Validation gate<br/>nop = 0% · oracle = 100%"]
   end
 
-  subgraph DB[("D1 DATABASE — aggregates only, never keys/images")]
+  subgraph DB["🗄️ D1 DATABASE — aggregates only, never keys/images"]
     T1[("runs")]
     T2[("orgs + SHA-256 hashed keys")]
     T3[("feedback (hashed IP)")]
