@@ -82,11 +82,62 @@ From runs on the frozen clinical set (see the live leaderboard for the full tabl
 ## How it works
 
 ```mermaid
-flowchart LR
-  A["32 ISIC 2018 clinical<br/>+ 200 certified synthetic<br/>+ 100k-task synthetic space"] --> B["Model Under Test<br/>(BYOK: OpenRouter / OpenAI / Anthropic / Gemini / Groq / NIM / Mistral)"]
-  B --> C["Deterministic Grader<br/>public/grader.mjs — zero AI judge"]
-  C --> D["Validation Gate<br/>nop=0% · oracle=100%"]
-  C --> E["Live Leaderboard<br/>Cloudflare Workers + D1"]
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#1a1f2e", "primaryTextColor": "#ffffff", "primaryBorderColor": "#7ee2a8",
+    "lineColor": "#9aa4b2", "secondaryColor": "#111417", "tertiaryColor": "#161b26",
+    "clusterBkg": "#0d1117", "clusterBorder": "#3b4454", "edgeLabelBackground": "#0d1117",
+    "fontFamily": "Inter, Helvetica, sans-serif", "fontSize": "14px"
+  }
+}}%%
+flowchart TB
+  subgraph BROWSER["🧑‍💻 USER'S BROWSER — the eval runs here"]
+    direction TB
+    UI["Run form<br/>provider + API key (never stored)"]
+    RUN["Eval runner<br/>concurrency 3 · budget cap · abortable"]
+    GRADE["Deterministic grader — public/grader.mjs<br/>arithmetic only · zero AI judge"]
+    UI --> RUN --> GRADE
+  end
+
+  subgraph TASKS["🔒 FROZEN TASK SET — static assets, checksummed"]
+    TASKSDB["public/tasks.json + PNGs<br/>32 clinical (ISIC 2018) + 200 certified synthetic<br/>+ 100,000-task seeded space"]
+  end
+
+  subgraph PROVIDERS["☁️ MODEL PROVIDERS — user's own key, direct"]
+    P["OpenAI · Anthropic · Gemini · Mistral<br/>Groq · NVIDIA · OpenRouter"]
+  end
+
+  subgraph WORKER["⚡ CLOUDFLARE WORKER — free tier (src/worker)"]
+    API["Leaderboard API<br/>/api/runs · org workspaces · feedback inbox"]
+    FREE["Free no-key baseline<br/>Workers AI"]
+    GATE["Validation gate<br/>nop = 0% · oracle = 100%"]
+  end
+
+  subgraph DB[("D1 DATABASE — aggregates only, never keys/images")]
+    T1[("runs")]
+    T2[("orgs + SHA-256 hashed keys")]
+    T3[("feedback (hashed IP)")]
+  end
+
+  TASKS -->|"images + questions"| RUN
+  RUN ==>|"image + question<br/>Bearer: user's key"| P
+  P -.->|"answer text"| GRADE
+  GRADE ==>|"aggregate score only"| API
+  API --> T1 & T2 & T3
+  FREE --> API
+  GATE -.-> GRADE
+
+  classDef user fill:#1f6f54,stroke:#7ee2a8,color:#ffffff,stroke-width:2px
+  classDef data fill:#233a8f,stroke:#7ea8ff,color:#ffffff,stroke-width:2px
+  classDef prov fill:#5b2a49,stroke:#ff9ec4,color:#ffffff,stroke-width:2px
+  classDef infra fill:#3a2f14,stroke:#ffd166,color:#ffffff,stroke-width:2px
+  classDef store fill:#2c2f36,stroke:#c9d1d9,color:#ffffff,stroke-width:2px
+  class UI,RUN,GRADE user
+  class TASKSDB data
+  class P prov
+  class API,FREE,GATE infra
+  class T1,T2,T3 store
 ```
 
 - **Browser-side BYOK.** Your provider key goes from the run form straight to the
